@@ -1,0 +1,74 @@
+[
+  {
+    "title": "From a measurement to a decision",
+    "description": "Trace one reading from its original sensor to the screen or recommendation an engineer sees. Which timestamp and units survive each step?",
+    "reports": [
+      1,
+      7,
+      6
+    ]
+  },
+  {
+    "title": "Where should the well go?",
+    "description": "Compare the interpretation, the drilling decision and the evidence of control. Which records would let a second engineer reconstruct the decision?",
+    "reports": [
+      5,
+      2,
+      8
+    ]
+  },
+  {
+    "title": "How much warning is enough?",
+    "description": "Compare the time available to detect a change with the time needed to act. A useful forecast has to reach the right team before the decision.",
+    "reports": [
+      3,
+      4,
+      1
+    ]
+  },
+  {
+    "title": "What did the model learn?",
+    "description": "Look for the data used to develop each model. Which wells, surveys or operating periods could provide an independent test?",
+    "reports": [
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "title": "Who could intervene?",
+    "description": "Follow the operating limits, the source of each recommendation and the record of who acted. Where could the crew override an automated decision?",
+    "reports": [
+      2,
+      8,
+      3
+    ]
+  },
+  {
+    "title": "What connects the records?",
+    "description": "Check how teams identify equipment and match readings across systems. Which identifiers and timestamps would you keep in a field trial?",
+    "reports": [
+      7,
+      1,
+      3
+    ]
+  },
+  {
+    "title": "Which result would change the plan?",
+    "description": "Pick an engineering decision before comparing models. Which observation would give you a reason to revise the forecast or well plan?",
+    "reports": [
+      5,
+      4,
+      2
+    ]
+  },
+  {
+    "title": "Where does the software have authority?",
+    "description": "Check what the software can read, what it can recommend and what it can change. Look for the corresponding permissions and event logs.",
+    "reports": [
+      6,
+      7,
+      8
+    ]
+  }
+]

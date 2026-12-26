@@ -1,0 +1,26 @@
+{
+  "week": "2026-12-14",
+  "title": "Who made the decision?",
+  "description": "In two simulations, the answer depends on a command log and a pump tag. In the YPF case, the maintenance record identifies who found the fault.",
+  "items": [
+    {
+      "report": 8,
+      "heading": "Who changed W-17? A synthetic exercise",
+      "title": "Who changed the setpoint?",
+      "summary": "A rise in production after a recommendation tells us little about who acted. The command log records the sender."
+    },
+    {
+      "report": 7,
+      "heading": "Identifying the right pump",
+      "title": "Which P-101 did the agent find?",
+      "summary": "In this exercise two pumps share a tag. The same query can return 25 or 31.8 bar until the site is specified."
+    },
+    {
+      "report": 3,
+      "heading": "05. AspenTech · Mtell at YPF",
+      "title": "Who identified the valve?",
+      "summary": "At YPF, software flagged rising temperatures. The maintenance crew found the stuck valve while working on the oil exchanger."
+    }
+  ],
+  "releases": []
+}

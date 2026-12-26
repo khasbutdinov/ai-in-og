@@ -1,0 +1,102 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="light" name="color-scheme" />
+    <title>Two-day water cut · AI Radar 06</title>
+    <link rel="stylesheet" href="../assets/styles/lab-6.css" />
+    <link rel="stylesheet" href="../assets/styles/lab-theme.css" />
+  </head>
+  <body data-lab="6">
+    <main>
+      <header>
+        <div class="eyebrow">AI Radar   /   06   /   Production data</div>
+        <h1>What is the water cut over two days?</h1>
+        <p>
+          Synthetic well VM-17. Choose a missing, duplicate or revised reading.
+          Compare water cut over two days with the mean of the daily
+          percentages.
+        </p>
+      </header>
+      <noscript
+        ><p>
+          Enable JavaScript to try different records. In the original example,
+          water accounts for 130 m³ of the 1,000 m³ produced over two days
+          (13%). The mean daily water cut is 25%.
+        </p></noscript
+      >
+      <section>
+        <h2>1. What happened to the data?</h2>
+        <div aria-label="Script" id="choices" role="group"></div>
+        <p id="hint"></p>
+        <label for="metric">2. What did the engineer ask?</label>
+        <select id="metric">
+          <option value="total">Water cut over the full period</option>
+          <option value="avg">Mean daily water cut</option>
+        </select>
+      </section>
+      <div aria-atomic="true" aria-live="polite" class="cards">
+        <article id="picked"></article>
+        <article id="other"></article>
+        <p id="verdict"></p>
+      </div>
+      <section>
+        <h2>3. Which records count?</h2>
+        <div class="legend">
+          <span><i class="oil"></i>Oil</span
+          ><span><i class="water"></i>Water</span><span>Volumes in m³</span>
+        </div>
+        <div id="bars"></div>
+        <table aria-label="Record history">
+          <thead>
+            <tr>
+              <th>Record</th>
+              <th>Oil</th>
+              <th>Water</th>
+              <th>Decision</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p id="why"></p>
+        <div id="log"></div>
+      </section>
+      <section>
+        <h2>Test your agent</h2>
+        <p>
+          Send the question and the records in <b>input</b> to the agent. Keep
+          <b>expected</b> for scoring.
+        </p>
+        <details>
+          <summary>View the current test in JSON</summary>
+          <pre id="preview"></pre>
+        </details>
+        <a class="download" download="VM17-water-cut-tests.json" id="save"
+          >Download 7 test cases as JSON</a
+        >
+      </section>
+      <footer>
+        <p>
+          <b>Training example · 18.12.2026.</b> All the data is fictional. Oil
+          and water volumes use the same reference conditions. Gas is excluded.
+          Each record has its own day and version number. The latest version
+          replaces the previous one. Missing values stay blank.
+        </p>
+        <p>
+          The calculation runs locally in your browser.
+          <a
+            href="https://glossary.slb.com/en/terms/w/water_cut"
+            rel="noreferrer"
+            target="_blank"
+            >Water cut in SLB Energy Glossary</a
+          >.
+        </p>
+      </footer>
+    </main>
+    <script src="../generated/lab-6.js"></script>
+    <script src="../assets/scripts/lab-6.js"></script>
+    <script src="../assets/scripts/lab-frame.js"></script>
+  </body>
+</html>

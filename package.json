@@ -1,0 +1,22 @@
+{
+  "name": "ai-in-og",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pdf": "node scripts/print.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "stage": "node scripts/stage.mjs",
+    "weekly": "node scripts/weekly.mjs",
+    "check": "npm test && npm run build && npm run stage"
+  },
+  "devDependencies": {
+    "marked": "17.0.5",
+    "playwright-core": "1.62.1",
+    "prettier": "3.6.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

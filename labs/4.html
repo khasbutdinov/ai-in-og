@@ -1,0 +1,157 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="#112e42" name="theme-color" />
+    <title>Two measurements. Two predictions. Arps curves · AI Radar 04</title>
+    <link rel="stylesheet" href="../assets/styles/lab-4.css" />
+    <link rel="stylesheet" href="../assets/styles/lab-theme.css" />
+  </head>
+  <body data-lab="4">
+    <header>
+      <div>
+        <div class="tag">AI RADAR / 04 / ARPS DECLINE CURVES</div>
+        <h1>Two measurements. Two predictions.</h1>
+        <p>
+          Synthetic well. Both curves fit the first two readings. Add a third
+          reading to compare forecast errors. The fitted curves stay fixed.
+        </p>
+      </div>
+    </header>
+    <main>
+      <noscript>Enable JavaScript to recalculate the forecasts.</noscript>
+      <div class="grid">
+        <section aria-label="Oil rate forecast">
+          <div class="row">
+            <h2 id="title">Oil rate at month 24</h2>
+            <small>bbl/d</small>
+          </div>
+          <div aria-atomic="true" aria-live="polite" class="results">
+            <div class="metric exp">
+              <span>Exponential</span><b id="ev">130</b>
+            </div>
+            <div class="metric har">
+              <span>Harmonic</span><b id="hv">273</b>
+            </div>
+          </div>
+          <svg
+            aria-label="Oil rate forecasts for a synthetic well"
+            id="graph"
+            role="img"
+          ></svg>
+          <div class="caption">Months from first measurement</div>
+        </section>
+        <aside>
+          <div class="row">
+            <h2>Synthetic well</h2>
+            <button id="reset">Reset</button>
+          </div>
+          <div>
+            <div class="row">
+              <label for="q">Initial oil rate (bbl/d)</label
+              ><output for="q" id="qo"></output>
+            </div>
+            <input
+              aria-describedby="unit"
+              id="q"
+              max="3000"
+              min="200"
+              step="100"
+              type="range"
+              value="1000"
+            /><small id="unit">Barrels of oil per day</small>
+          </div>
+          <div>
+            <div class="row">
+              <label for="r">Oil rate at month 6 (% of initial rate)</label
+              ><output for="q r" id="ro"></output>
+            </div>
+            <input
+              aria-describedby="fraction"
+              id="r"
+              max="95"
+              min="20"
+              step="1"
+              type="range"
+              value="60"
+            /><small id="fraction"></small>
+          </div>
+          <div>
+            <div class="cap" id="step">Forecast month</div>
+            <div aria-labelledby="step" class="picks" role="group">
+              <button>9</button><button>12</button><button>18</button
+              ><button aria-pressed="true">24</button><button>36</button
+              ><button>48</button>
+            </div>
+            <small id="ahead"></small>
+          </div>
+          <p id="note"></p>
+        </aside>
+      </div>
+      <details id="test">
+        <summary>Compare forecasts with a third reading</summary>
+        <p>
+          Set the measured oil rate for the forecast month. A diamond marks it
+          on the chart.
+        </p>
+        <div id="compare">
+          <div class="row">
+            <label for="actual" id="fl">Third reading</label
+            ><output for="actual" id="av"></output>
+          </div>
+          <input
+            id="actual"
+            max="600"
+            min="0"
+            step="1"
+            type="range"
+            value="200"
+          />
+        </div>
+        <p aria-live="polite" class="score" id="errors"></p>
+        <p>
+          A third reading compares the errors at one date. Repeat the test
+          across wells and forecast horizons before choosing a method.
+        </p>
+      </details>
+      <details>
+        <summary>How the calculation works</summary>
+        <p>
+          Let q0 and q6 be the measured oil rates at months 0 and 6. The
+          fraction remaining is r = q6/q0. Time t counts months from the first
+          reading.
+        </p>
+        <div class="math">
+          <span class="exp">Exponential q(t) = q0 × r<sup>t / 6</sup></span
+          ><span class="har">Harmonic q(t) = q0/[1+ (1/r − 1) × t/6]</span>
+        </div>
+        <p>
+          Exponential decline removes the same fraction of the current rate in
+          each equal time interval. With harmonic decline, that fraction
+          decreases over time.
+        </p>
+        <p>
+          Both Arps curves fit the same two readings. The calculation excludes
+          downtime, operating changes and interference between wells. Errors use
+          unrounded oil rates.
+        </p>
+        <p>
+          <a
+            href="https://manual.whitson.com/modules/well-performance/decline-curve-analysis/"
+            rel="noopener noreferrer"
+            target="_blank"
+            >Decline curve equations in whitson+</a
+          >
+        </p>
+      </details>
+      <footer>
+        AI Radar　/　Reservoir Engineering &amp; Production
+        Forecasting　/　18.12.2026
+      </footer>
+    </main>
+    <script src="../assets/scripts/lab-4.js"></script>
+    <script src="../assets/scripts/lab-frame.js"></script>
+  </body>
+</html>

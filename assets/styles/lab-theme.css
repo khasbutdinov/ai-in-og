@@ -1,0 +1,617 @@
+:root {
+  color-scheme: light;
+  --page: #faf9f5;
+  --fg: #1c2223;
+  --secondary: #586162;
+  --edge: #d4d5cf;
+  --surface: #eeeee7;
+  --orange: #c43e0b;
+  --lightorange: #ffe9dc;
+  --series: #4d6967;
+  --series2: #d9551b;
+  --soft: #d5e2dd;
+  --neutral: #9faeaa;
+}
+:root.dark {
+  color-scheme: dark;
+  --page: #12181b;
+  --fg: #edf0eb;
+  --secondary: #b0b9ba;
+  --edge: #3e4648;
+  --surface: #1c2528;
+  --orange: #ff8755;
+  --lightorange: #44281d;
+  --series: #83bdb1;
+  --series2: #ff945d;
+  --soft: #243e3b;
+  --neutral: #6c8888;
+}
+:root {
+  --ink: var(--fg);
+  --base: var(--fg);
+  --text: var(--fg);
+  --nav: var(--fg);
+  --dim: var(--secondary);
+  --slate: var(--secondary);
+  --cream: var(--page);
+  --paper: var(--page);
+  --ice: var(--page);
+  --bg: var(--page);
+  --pale: var(--page);
+  --line: var(--edge);
+  --grid: var(--edge);
+  --light: var(--edge);
+  --sea: var(--orange);
+  --teal: var(--orange);
+  --mint: var(--orange);
+  --blue: var(--orange);
+  --sand: var(--lightorange);
+  --orange-ink: var(--orange);
+  --tint: var(--surface);
+  --water: var(--series);
+  --oil: var(--series2);
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--page);
+  color: var(--fg);
+  font:
+    16px/1.5 Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+body {
+  display: flow-root;
+  overflow-wrap: anywhere;
+}
+body main,
+body header > div.wrap,
+body header > div.shell,
+body > header > div,
+body .shell,
+body main > section:not(.controls) {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+body main,
+body header > div.shell,
+body header > div.wrap,
+body > header > div {
+  padding: 0;
+}
+body header {
+  padding: 0 0 20px;
+  background: transparent;
+  border-radius: 0;
+  border-bottom: 1px solid var(--edge);
+  color: var(--fg);
+}
+body header h1,
+header .nav,
+header .tag,
+header .eyebrow,
+header small {
+  display: none;
+}
+body header p {
+  font:
+    17px/1.55 Arial,
+    sans-serif;
+  margin: 0;
+  color: var(--secondary);
+  max-width: 76ch;
+}
+html:fullscreen header h1,
+body.expanded header h1 {
+  display: block;
+  font:
+    normal 38px/1.12 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 0 0 12px;
+}
+body.expanded {
+  padding: clamp(12px, 3vw, 42px);
+  max-width: 1170px;
+  margin: auto;
+}
+body h2,
+body h3,
+body .entry h2 {
+  font:
+    normal 27px/1.16 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  color: var(--fg);
+}
+body h3 {
+  font-size: 22px;
+}
+body a,
+body .src,
+body .totop,
+body .entry summary,
+body summary,
+body output,
+body time,
+body .eyebrow,
+body .meta b,
+body .warn .eyebrow,
+body article.bad .eyebrow {
+  color: var(--orange);
+}
+body :is(.eyebrow, .score, .meta b, #count, .tag) {
+  font: 600 12px/1.45 monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+body :is(button, input, select, .save, .download) {
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.32;
+  color: var(--fg);
+  border-color: var(--edge);
+  border-radius: 5px;
+  box-shadow: none;
+}
+body
+  :is(
+    button,
+    select,
+    input:not([type="range"], [type="checkbox"]),
+    .save,
+    .download
+  ) {
+  background: var(--page);
+  min-height: 44px;
+}
+body
+  :is(
+    button[aria-pressed="true"],
+    .picks button[aria-pressed="true"],
+    .save,
+    .download,
+    #next
+  ) {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--page);
+}
+body :is(button, .download, .save):hover:not(:disabled) {
+  border-color: var(--orange);
+  color: var(--orange);
+  background: var(--lightorange);
+}
+body #revert,
+body .reset {
+  color: var(--fg);
+  background: var(--surface);
+}
+body input {
+  accent-color: var(--orange);
+}
+body :focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+body select {
+  width: 100%;
+  max-width: 100%;
+  font-size: 16px;
+}
+body
+  :is(
+    article,
+    aside,
+    details,
+    section,
+    .entry,
+    .guide,
+    .metric,
+    .score,
+    .cat,
+    #outcome,
+    pre,
+    .math
+  ) {
+  border-radius: 6px;
+  box-shadow: none;
+  border-color: var(--edge);
+}
+body :is(article, section, aside, details, .entry, .guide, .cat) {
+  background: var(--page);
+  color: var(--fg);
+}
+body
+  :is(article, aside, details, .controls, .grid section, .entry, .guide, .cat) {
+  border: 1px solid var(--edge);
+}
+body :is(.entry details, section details) {
+  border: 0;
+  border-top: 1px solid var(--edge);
+  border-radius: 0;
+  padding-top: 12px;
+}
+body
+  :is(
+    .metric,
+    pre,
+    .math,
+    .score,
+    th,
+    .explain,
+    #outcome,
+    article.target,
+    article.bad,
+    .guide,
+    .hint
+  ) {
+  background: var(--surface);
+  color: var(--fg);
+}
+body
+  :is(
+    .muted,
+    .meta,
+    .sub,
+    .hint,
+    .task,
+    .nr,
+    .line,
+    .entry .meta,
+    .entry .task,
+    .small,
+    .legend,
+    .caption,
+    footer,
+    small,
+    #hint,
+    #log,
+    .cat small,
+    .entry p,
+    .entry details p,
+    .tools,
+    .barline,
+    .cap,
+    .measure,
+    .error,
+    .descs p
+  ) {
+  color: var(--secondary);
+}
+body :is(td, th, li, tr, .entry, .line, pre, .cell, .measure, .error) {
+  border-color: var(--edge);
+}
+body :is(.explain, #outcome, article.target, article.bad, #outcome.warn) {
+  border: 0;
+  border-radius: 0;
+  border-left: 3px solid var(--orange);
+  background: var(--surface);
+}
+body
+  :is(
+    .explain strong,
+    .measure b,
+    .num,
+    .metric b,
+    .error b.miss,
+    .peak b,
+    .bad b,
+    #value
+  ) {
+  color: var(--orange);
+}
+body :is(.metric b, .num, #value) {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+body .har b,
+body .har {
+  color: var(--series);
+}
+body .exp {
+  color: var(--orange);
+}
+body .metric span:before {
+  background: var(--series);
+  border-color: var(--series);
+}
+body .exp span:before {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+body .dot {
+  background: var(--series);
+}
+body .dot.b {
+  background: var(--series2);
+}
+body .dot.c {
+  background: var(--fg);
+}
+body .sample .bar {
+  background: var(--neutral);
+}
+body .peak .bar {
+  background: var(--series2);
+}
+body .bad .bar {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--neutral) 0 4px,
+    var(--edge) 4px 8px
+  );
+}
+body tr.peak,
+body tr.bad {
+  background: var(--lightorange);
+}
+body .cards + section .bar {
+  background: var(--edge);
+}
+body section .on {
+  border-color: var(--orange);
+}
+body #cats {
+  margin: 20px auto 16px;
+  width: 100%;
+}
+body .cat,
+body .pill {
+  --a: var(--fg);
+  --b: var(--surface);
+}
+body .cat[aria-pressed="true"] {
+  background: var(--lightorange);
+  border-color: var(--orange);
+  color: var(--fg);
+}
+body .cat[aria-pressed="true"] i {
+  color: var(--orange);
+}
+body .entry h2 {
+  font-size: 24px;
+}
+body .filters input {
+  font-size: 16px;
+  min-width: 0;
+}
+body .tools input {
+  min-height: 0;
+}
+body .totop {
+  position: static;
+  background: none;
+  box-shadow: none;
+}
+body .entry table,
+body .tab {
+  max-width: 100%;
+}
+body footer {
+  font:
+    14px/1.5 Arial,
+    sans-serif;
+  background: transparent;
+  color: var(--secondary);
+  border-color: var(--edge);
+}
+body footer p {
+  color: var(--secondary);
+}
+body .math span,
+body pre {
+  background: var(--surface);
+  color: var(--fg);
+}
+body pre {
+  max-width: 100%;
+  overflow: auto;
+}
+body :is(.grid, section, .entry, .cards, .cols, article, aside, details) {
+  min-width: 0;
+}
+body #choices button,
+body #examples button {
+  font-weight: 400;
+}
+@media (max-width: 600px) {
+  body header p {
+    font-size: 16px;
+  }
+  body h2,
+  body .entry h2 {
+    font-size: 23px;
+  }
+  body :is(.grid section, article, aside, section.controls, .entry) {
+    padding: 14px;
+  }
+  body #cats .cat {
+    padding: 11px;
+  }
+  body .cat strong {
+    font-size: 14px;
+  }
+  body :is(button, .save, .download) {
+    font-size: 14px;
+  }
+  body .metric span {
+    font-size: 12px;
+  }
+  body .grid {
+    gap: 14px;
+  }
+  body .picks button {
+    padding-inline: 1px;
+  }
+  body .score {
+    font-size: 12px;
+  }
+  body .measure b {
+    font-size: 18px;
+  }
+}
+body time {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 13px;
+}
+body .metric.exp b,
+body .metric.exp span {
+  color: var(--series);
+}
+body .metric.har b,
+body .metric.har span {
+  color: var(--orange);
+}
+body .metric.exp span:before {
+  border-color: var(--series);
+  background: transparent;
+}
+body .metric.har span:before {
+  border-color: var(--orange);
+  background: transparent;
+}
+body .line span,
+body .src span,
+body .sub span,
+body .entry span:not(.pill),
+body .bar span {
+  color: var(--secondary);
+}
+body #graph .sample b {
+  color: var(--fg);
+}
+body #graph .peak b {
+  color: var(--orange);
+}
+body .hint {
+  background: none;
+}
+body .guide > summary {
+  color: var(--orange);
+}
+body .cat[aria-pressed="true"] .num {
+  color: var(--orange);
+}
+body .save,
+body .download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+body #examples,
+body #inputs,
+body #choices,
+body #bars,
+body #rowsbox {
+  background: transparent;
+}
+body #controls,
+body #examples,
+body #inputs {
+  min-width: 0;
+}
+body #inputs label {
+  min-width: 0;
+}
+body #count {
+  color: var(--orange);
+}
+body #log {
+  background: var(--surface);
+  border-radius: 5px;
+  color: var(--secondary);
+}
+body tr.off {
+  color: var(--secondary);
+}
+
+/* Lab 0 */
+body:where([data-lab="0"]) #out .entry {
+  box-shadow: none;
+}
+body:where([data-lab="0"]) .bar {
+  background: transparent;
+}
+body:where([data-lab="0"]) .tools {
+  background: transparent;
+}
+body:where([data-lab="0"]) main > section {
+  padding: 0;
+}
+body:where([data-lab="0"]) .tab td button {
+  background: none;
+  color: var(--orange);
+}
+
+/* Lab 4 */
+body:where([data-lab="4"]) #graph {
+  background: var(--page);
+}
+body:where([data-lab="4"]) .grid aside {
+  background: var(--surface);
+}
+body:where([data-lab="4"]) .math {
+  background: transparent;
+}
+body:where([data-lab="4"]) .grid {
+  margin-top: 20px;
+}
+
+/* Lab 5 */
+body:where([data-lab="5"]) .cols article {
+  background: var(--page);
+}
+body:where([data-lab="5"]) .measure b {
+  color: var(--fg);
+}
+
+/* Lab 6 */
+body:where([data-lab="6"]) main > section,
+body:where([data-lab="6"]) article {
+  border: 1px solid var(--edge);
+}
+body:where([data-lab="6"]) .cards article {
+  background: var(--surface);
+}
+body:where([data-lab="6"]) .cards article.target {
+  border-left: 3px solid var(--orange);
+}
+body:where([data-lab="6"]) #bars .bar {
+  background: var(--edge);
+}
+
+/* Lab 7 */
+body:where([data-lab="7"]) main > section {
+  border: 1px solid var(--edge);
+}
+body:where([data-lab="7"]) #graph .cell {
+  background: none;
+}
+body:where([data-lab="7"]) #graph .sample {
+  background: none;
+}
+:where([data-lab="7"]) #extra {
+  margin-top: 12px;
+}
+
+/* Lab 8 */
+body:where([data-lab="8"]) aside {
+  background: var(--surface);
+  border-left: 3px solid var(--orange);
+}
+body:where([data-lab="8"]) article section {
+  gap: 10px;
+}
+body:where([data-lab="8"]) article section div {
+  background: var(--surface);
+  border-color: var(--edge);
+}
+body:where([data-lab="8"]) article section .on {
+  border-color: var(--orange);
+}

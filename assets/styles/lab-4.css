@@ -1,0 +1,364 @@
+:root {
+  --ink: #112e42;
+  --dim: #466373;
+  --teal: #00675d;
+  --sand: #a0440c;
+  --grid: #c6d9de;
+  --pale: #edf4f5;
+  --mint: #a3edd4;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    16px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  background: var(--pale);
+  font-variant-numeric: tabular-nums;
+}
+main {
+  margin: auto;
+  width: min(calc(100% - 44px), 1060px);
+}
+header {
+  background: var(--ink);
+  color: white;
+  padding: 25px 0 23px;
+}
+header div {
+  width: min(calc(100% - 44px), 1060px);
+  margin: auto;
+}
+sup,
+sub {
+  line-height: 0;
+}
+.tag {
+  letter-spacing: 0.13em;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mint);
+}
+h1 {
+  font-size: clamp(25px, 4.4vw, 40px);
+  line-height: 1.12;
+  letter-spacing: -0.038em;
+  margin: 10px 0 8px;
+}
+p {
+  margin: 0;
+}
+header p {
+  color: #dfebee;
+}
+section,
+aside,
+details {
+  background: white;
+  border-radius: 17px;
+  min-width: 0;
+  padding: 24px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  gap: 16px;
+  margin: 18px 0 14px;
+}
+aside {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+section {
+  grid-column: 2;
+  grid-row: 1;
+}
+h2 {
+  font-size: 19px;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.row,
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+label,
+.cap {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+}
+output {
+  white-space: nowrap;
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 18px;
+}
+small,
+.caption {
+  font-size: 13px;
+  color: var(--dim);
+}
+button {
+  border: 0;
+  background: #e9f3f3;
+  color: var(--teal);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button:hover {
+  background: #d9eee9;
+}
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #2187ac;
+  outline-offset: 3px;
+}
+.picks {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+  margin: 10px 0 5px;
+}
+.picks button {
+  padding: 10px 0;
+  font-size: 15px;
+}
+.picks [aria-pressed="true"] {
+  background: var(--teal);
+  color: white;
+}
+input {
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin: 4px 0 0;
+  cursor: pointer;
+  accent-color: var(--teal);
+}
+.results {
+  display: grid;
+  gap: 11px;
+  grid-template-columns: 1fr 1fr;
+  margin: 15px 0 12px;
+}
+.metric {
+  padding: 11px 16px;
+  border-radius: 11px;
+  line-height: 1.1;
+  font-weight: 600;
+  font-size: 14px;
+}
+.metric b {
+  display: block;
+  font-size: 32px;
+  margin-top: 7px;
+  letter-spacing: -0.04em;
+}
+.exp {
+  background: #fff1e7;
+  color: var(--sand);
+}
+.har {
+  background: #dff5ef;
+  color: var(--teal);
+}
+.metric span:before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 24px;
+  margin-right: 7px;
+  border-top: 3px solid;
+}
+.exp span:before {
+  border-top-style: dashed;
+}
+#graph {
+  width: 100%;
+  height: 235px;
+  display: block;
+}
+.caption {
+  margin: 2px 0 0;
+  justify-content: center;
+}
+#note {
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.45;
+}
+details {
+  padding: 16px 24px;
+  margin: 10px 0;
+}
+summary {
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 700;
+}
+details p {
+  margin: 10px 0 3px;
+  max-width: 78ch;
+}
+.math {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.math span {
+  border-radius: 9px;
+  padding: 10px;
+  overflow-wrap: anywhere;
+}
+a {
+  color: var(--teal);
+  text-underline-offset: 3px;
+}
+footer {
+  font-size: 13px;
+  color: var(--dim);
+  margin: 17px 0 24px;
+}
+#compare {
+  margin-top: 14px;
+  max-width: 560px;
+}
+.score {
+  border-left: 3px solid var(--teal);
+  padding-left: 12px;
+}
+@media (max-width: 900px) {
+  section,
+  aside {
+    padding: 17px;
+  }
+  .grid {
+    grid-template-columns: 36% 1fr;
+    gap: 11px;
+  }
+  .metric {
+    padding: 10px;
+    font-size: 13px;
+  }
+  #graph {
+    height: 211px;
+  }
+  h2 {
+    font-size: 17px;
+  }
+}
+@media (max-width: 760px) {
+  main,
+  header div {
+    width: min(calc(100% - 22px), 540px);
+  }
+  header {
+    padding: 16px 4px 17px;
+  }
+  .grid {
+    display: flex;
+    flex-direction: column;
+    margin: 11px 0;
+  }
+  .tag {
+    font-size: 10px;
+  }
+  header p {
+    font-size: 14px;
+  }
+  h1 {
+    margin: 7px 0;
+  }
+  section,
+  aside,
+  details {
+    padding: 15px;
+    border-radius: 13px;
+  }
+  aside {
+    gap: 10px;
+  }
+  #graph {
+    height: clamp(155px, 46vw, 220px);
+  }
+  .metric b {
+    font-size: 26px;
+  }
+  .metric span:before {
+    width: 16px;
+    margin-right: 6px;
+  }
+  .results {
+    margin: 10px 0;
+    gap: 8px;
+  }
+  .row small {
+    font-size: 12px;
+  }
+  .caption {
+    font-size: 12px;
+  }
+  details {
+    font-size: 15px;
+  }
+  .picks {
+    margin: 8px 0 4px;
+  }
+  label,
+  .cap {
+    font-size: 14px;
+  }
+  output {
+    font-size: 16px;
+  }
+}
+@media (max-width: 369px) {
+  section,
+  aside,
+  details {
+    padding: 12px;
+  }
+  .metric {
+    font-size: 12px;
+    padding: 9px;
+  }
+  .metric span:before {
+    display: block;
+    margin-bottom: 6px;
+  }
+  .row {
+    flex-wrap: wrap;
+    gap: 2px 5px;
+  }
+  h2 {
+    font-size: 16px;
+  }
+  .picks button {
+    font-size: 14px;
+  }
+  .tag {
+    letter-spacing: 0.08em;
+  }
+}

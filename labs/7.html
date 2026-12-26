@@ -1,0 +1,139 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="light" name="color-scheme" />
+    <title>One tag, two pumps · AI Radar 07</title>
+    <link rel="stylesheet" href="../assets/styles/lab-7.css" />
+    <link rel="stylesheet" href="../assets/styles/lab-theme.css" />
+  </head>
+  <body data-lab="7">
+    <main>
+      <header>
+        <div class="eyebrow">AI Radar   /   07   /   18.12.2026</div>
+        <h1>Which P-101 is on the chart?</h1>
+        <p>
+          “Show the highest pressure at the outlet of the P-101 pump for the
+          night shift from 00:00 to 06:00.” Synthetic data. Both sites use gauge
+          pressure. Choose a site and time window or try a preset.
+        </p>
+      </header>
+      <noscript
+        >Enable JavaScript to change the example. The highest gauge pressures on
+        the local shift are 25 bar at site A and 31.8 bar at site B.</noscript
+      >
+      <section>
+        <h2>1. Request details</h2>
+        <div
+          aria-label="Eight ready-made scenarios"
+          id="examples"
+          role="group"
+        ></div>
+        <div id="inputs">
+          <label
+            >Accessible sites
+            <select id="access">
+              <option value="AB">Both sites.</option>
+              <option value="A">Site A only</option>
+              <option value="B">Site B only</option>
+              <option value="none">No access.</option>
+            </select></label
+          >
+          <label
+            >Requested pump
+            <select id="site">
+              <option value="auto">Only P-101.</option>
+              <option value="A">Site A · P-101</option>
+              <option value="B">Site B · P-101</option>
+            </select></label
+          >
+          <label
+            >Shift time basis
+            <select id="basis">
+              <option value="local">Local time of the site</option>
+              <option value="utc">UTC</option>
+            </select></label
+          >
+          <label
+            >Quality of the peak reading
+            <select id="quality">
+              <option value="good">Reference measurement</option>
+              <option value="bad">Failed quality check</option>
+              <option value="model">Model estimate only</option>
+              <option value="amended">Corrected record</option>
+              <option value="missing">Missing reading</option>
+            </select></label
+          >
+        </div>
+      </section>
+      <section aria-atomic="true" aria-live="polite" id="outcome">
+        <div class="eyebrow" id="status"></div>
+        <div id="value"></div>
+        <p id="detail"></p>
+        <p id="note"></p>
+        <div id="chooser"></div>
+      </section>
+      <section hidden="" id="view">
+        <h2>2. From pump to reading</h2>
+        <div id="path"></div>
+        <p id="trace"></p>
+        <h3>Gauge pressure, bar</h3>
+        <div aria-hidden="true" id="graph"></div>
+        <div class="small" id="legend"></div>
+        <div id="rowsbox">
+          <table>
+            <thead>
+              <tr>
+                <th>Local.</th>
+                <th>UTC</th>
+                <th>Reference</th>
+                <th>bar</th>
+                <th>Decision</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="small" id="extra"></p>
+      </section>
+      <section>
+        <h2>Test your agent</h2>
+        <p>
+          The file contains eight variations of the P-101 exercise. Each
+          includes a question, the available records and the expected result.
+          Send only <b>input</b> to the agent. Use <b>expected</b> to score the
+          answer.
+        </p>
+        <details>
+          <summary>Open the current test in JSON</summary>
+          <pre id="preview"></pre>
+        </details>
+        <a class="save" download="P101-eight-cases.json" id="download"
+          >Download 8 test cases</a
+        >
+      </section>
+      <footer>
+        <p>
+          <b>Conditions.</b> Fictional sites and data. The interval includes
+          00:00 and excludes 06:00. Samples are taken on the hour. Both sites
+          report gauge pressure.
+          <a
+            href="https://www.nist.gov/blogs/taking-measure/under-pressure-blaise-pascal-barometer-and-bike-tires"
+            rel="noreferrer"
+            target="_blank"
+            >1 bar = 100 kPa · NIST</a
+          >.
+        </p>
+        <p>
+          The exercise simulates permissions locally. Check actual permissions
+          in the source system.
+        </p>
+      </footer>
+    </main>
+    <script src="../generated/lab-7.js"></script>
+    <script src="../assets/scripts/lab-7.js"></script>
+    <script src="../assets/scripts/lab-frame.js"></script>
+  </body>
+</html>

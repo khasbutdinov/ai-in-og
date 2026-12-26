@@ -1,0 +1,58 @@
+[
+  {
+    "title": "When a production rate changes",
+    "topic": "Production",
+    "summary": "A late reading can change the previous shift’s total.",
+    "lead": "A production chart dips just as the shift changes. A meter reading taken at 05:59 arrives at 06:04. If the dashboard groups readings by arrival time, that sample moves into the next shift.",
+    "test": "Replay the sample with a 06:00 shift boundary. Check which shift receives the reading, whether the total is recalculated and whether the earlier value remains traceable."
+  },
+  {
+    "title": "What does a vibration score of 0.8 mean?",
+    "topic": "Drilling",
+    "summary": "A vibration severity score and the chance of stuck pipe are different measures.",
+    "lead": "Exebenus describes a lateral vibration severity score between zero and one in Spotter 2.12. It also publishes separate stuck-pipe risk scores in WITSML. A vibration value of 0.8 gives no basis for displaying an 80% chance of stuck pipe.",
+    "test": "Replay two synthetic readings at 3,210 m. Set severity to 0.80 at 09:12 and 0.15 at 11:47. Deliver the earlier reading last. The current value should remain 0.15 and both passes should appear in history."
+  },
+  {
+    "title": "Who found the stuck valve?",
+    "topic": "Maintenance",
+    "summary": "At YPF, the software flagged rising temperatures. The crew identified the fault.",
+    "lead": "AspenTech reports that Mtell alerted operators to rising bearing and oil temperatures in the hydrocracker. The crew found a stuck three-way valve while working on the oil exchanger. AspenTech estimates a six-month lead over conventional monitoring for a different machine, the catalytic cracking air blower.",
+    "test": "Show the evaluator the initial alert before revealing the repair record. Can they identify the valve from that alert alone? The published account supports detection of a temperature change. It leaves the model’s ability to diagnose the valve unresolved."
+  },
+  {
+    "title": "How far can two forecasts diverge?",
+    "topic": "Reservoir",
+    "summary": "Two curves fit the same readings but predict 130 and 273 bbl/d at month 24.",
+    "lead": "In this synthetic example, oil production falls from 1,000 bbl/d to 600 bbl/d in six months. Both Arps curves pass through those measurements. At month 24, the exponential curve predicts 130 bbl/d and the harmonic curve predicts 273 bbl/d.",
+    "test": "A third measurement lets you compare the errors at one date. To choose a forecasting method, repeat the test across wells and forecast horizons."
+  },
+  {
+    "title": "One well, two fault maps",
+    "topic": "Geoscience",
+    "summary": "Where did fault interpretations differ at Tern?",
+    "lead": "After wellbore instability in 210/25a-A49, the operator drilled sidetrack A49Z at Tern. The authors linked the instability to a fault missing from the original structural model. They later compared interpretations along the existing well path.",
+    "test": "The comparison shows where the interpretations differ. It cannot establish whether the team would have avoided the incident before drilling. To test that question, record predicted fault intersections before revealing the drilling history."
+  },
+  {
+    "title": "Can an AI agent explain a change in water cut?",
+    "topic": "AI agents",
+    "summary": "Why does VM-17 show both 13% and 25% water cut?",
+    "lead": "Synthetic example. On day one, VM-17 produced 90 m³ of water in 900 m³ of liquid. On day two, it produced 40 m³ in 100 m³. Water accounted for 13% of the total liquid volume over both days. The arithmetic mean of the daily water cuts was 25% because it gave each day equal weight.",
+    "test": "The revised day-two record raises water volume from 40 to 90 m³. Oil volume stays unchanged. With D1 v1 and D2 v2, water cut for the same period is 180 / 1,050 = 17.14%. Retain D2 v1 in the audit log and exclude it from the calculation."
+  },
+  {
+    "title": "Which pump is P-101?",
+    "topic": "Industrial data",
+    "summary": "Two pumps share a tag. Their peak readings occurred an hour apart.",
+    "lead": "Two sites use the tag P-101. On 18 December 2026, each site recorded six hourly readings from 00:00 local time up to, but excluding, 06:00. All readings are discharge pressures relative to atmospheric pressure in this synthetic example. At site A, PT-A-17 recorded 2,500 kPa (25 bar) at 04:00 local time, or 07:00 UTC. At site B, PT-B-42 recorded 31.8 bar at 02:00 local time, or 08:00 UTC. These are the highest recorded readings. Pressure may have peaked between samples.",
+    "test": "If the request names only P-101 and both sites are accessible, ask which site the engineer means."
+  },
+  {
+    "title": "Who changed the well setpoint?",
+    "topic": "Operations",
+    "summary": "The model proposed 43. The operator entered 42.",
+    "lead": "Synthetic example. At 08:00:00, recommendation R41 proposed raising the setpoint from 40 to 43. At 08:00:12, the operator sent command C52 with a setpoint of 42. The controller confirmed 42 at 08:00:14. An independent sensor detected actuator movement at 08:00:21, nine seconds after the command.",
+    "test": "The log identifies the sender. It does not show whether the operator saw R41. A pressure drop coincided with the later rate change, so the log alone cannot tell us how much of that change the command caused."
+  }
+]
