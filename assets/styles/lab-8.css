@@ -1,0 +1,143 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #edf3f3;
+  color: #102e43;
+  margin: 0;
+  font: 16px/1.5 system-ui;
+}
+main {
+  max-width: 940px;
+  margin: auto;
+  padding: 28px 18px;
+}
+header {
+  background: #102e43;
+  color: white;
+  padding: 26px;
+  border-radius: 20px;
+}
+small {
+  font-weight: 750;
+  letter-spacing: 1.2px;
+  color: #98e8cd;
+}
+h1 {
+  font-size: clamp(26px, 5vw, 43px);
+  line-height: 1.12;
+  margin: 18px 0;
+}
+p {
+  margin: 8px 0;
+}
+nav,
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+button {
+  background: white;
+  border: 1px solid #b8cdce;
+  border-radius: 12px;
+  padding: 11px 14px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  color: inherit;
+}
+button[aria-pressed="true"],
+#next {
+  background: #006f65;
+  color: white;
+}
+article,
+aside {
+  background: white;
+  border-radius: 16px;
+  padding: 22px;
+}
+aside {
+  background: #d5ede6;
+  margin-top: 14px;
+}
+h2 {
+  font-size: 20px;
+  margin: 0 0 9px;
+}
+section {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+section div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  border-top: 4px solid #b8cdce;
+  background: #f2f6f7;
+  padding: 10px;
+  font-size: 14px;
+}
+section .on {
+  border-color: #008675;
+}
+b {
+  display: block;
+  font-size: 18px;
+}
+ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+li {
+  border-top: 1px solid #dce5e7;
+  display: flex;
+  gap: 16px;
+  padding: 10px 0;
+}
+time {
+  font: bold 14px monospace;
+  color: #006f65;
+  padding-top: 4px;
+}
+input {
+  width: 100%;
+  accent-color: #006f65;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+footer {
+  align-items: center;
+}
+#counter {
+  margin-left: auto;
+}
+@media (max-width: 590px) {
+  section {
+    grid-template-columns: 1fr 1fr;
+  }
+  main {
+    padding: 12px;
+  }
+  article,
+  header,
+  aside {
+    padding: 16px;
+  }
+  nav button {
+    flex: 1 1 40%;
+    font-size: 14px;
+  }
+  li {
+    gap: 10px;
+  }
+  #counter {
+    font-size: 14px;
+  }
+}

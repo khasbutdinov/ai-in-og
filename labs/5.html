@@ -1,0 +1,1755 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+      name="viewport"
+    />
+    <meta content="#112e42" name="theme-color" />
+    <title>
+      Where does salt start? Synthetic seismic section · AI Radar 05
+    </title>
+    <link rel="stylesheet" href="../assets/styles/lab-5.css" />
+    <link rel="stylesheet" href="../assets/styles/lab-theme.css" />
+  </head>
+  <body data-lab="5">
+    <header>
+      <div class="wrap">
+        <div class="tag">AI RADAR / 05 / Geophysics</div>
+        <h1>Where does salt start?</h1>
+        <p>
+          Move the well across the synthetic section. Both models miss the same
+          number of cells. Which one places the top of salt closer to the
+          reference depth at this well?
+        </p>
+      </div>
+    </header>
+    <main>
+      <noscript><p>Enable JavaScript to move the well.</p></noscript>
+      <section aria-label="Incision parameters">
+        <div class="controls">
+          <div>
+            <div class="row">
+              <label for="col">Well position</label
+              ><output for="col" id="x">10 out of 40</output>
+            </div>
+            <input
+              aria-label="Well column number"
+              id="col"
+              max="40"
+              min="1"
+              step="1"
+              type="range"
+              value="10"
+            />
+          </div>
+          <div>
+            <div class="row">
+              <label for="height">Missed thickness</label
+              ><output for="height" id="size">40 m</output>
+            </div>
+            <input
+              aria-label="Pass thickness with 10 meters increments"
+              id="height"
+              max="6"
+              min="0"
+              step="1"
+              type="range"
+              value="4"
+            />
+          </div>
+        </div>
+        <div aria-label="Examples of provisions" class="chips" role="group">
+          <button aria-pressed="true" data-x="10">Left</button
+          ><button data-x="20">Center</button><button data-x="30">Right</button
+          ><button id="revert">Reset</button>
+        </div>
+      </section>
+      <div class="cols">
+        <article>
+          <div class="row">
+            <h2>Model A</h2>
+            <span class="score" id="score1">IoU 0.90</span>
+          </div>
+          <svg
+            aria-label="Salt body and well position"
+            id="plane1"
+            role="img"
+            viewbox="0 0 380 159"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect fill="var(--page)" height="159" width="380"></rect>
+            <path d="M44 20.0H368" fill="none" stroke="var(--edge)"></path>
+            <text
+              fill="var(--secondary)"
+              font-size="12.2"
+              text-anchor="end"
+              x="38"
+              y="24.0"
+            >
+              2 000
+            </text>
+            <path d="M44 56.5H368" fill="none" stroke="var(--edge)"></path>
+            <text
+              fill="var(--secondary)"
+              font-size="12.2"
+              text-anchor="end"
+              x="38"
+              y="60.5"
+            >
+              2 050
+            </text>
+            <path d="M44 93.0H368" fill="none" stroke="var(--edge)"></path>
+            <text
+              fill="var(--secondary)"
+              font-size="12.2"
+              text-anchor="end"
+              x="38"
+              y="97.0"
+            >
+              2 100
+            </text>
+            <path d="M44 129.5H368" fill="none" stroke="var(--edge)"></path>
+            <text
+              fill="var(--secondary)"
+              font-size="12.2"
+              text-anchor="end"
+              x="38"
+              y="133.5"
+            >
+              2 150
+            </text>
+            <rect
+              fill="var(--series)"
+              height="36.50"
+              width="8"
+              x="48"
+              y="100.30"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="36.50"
+              width="8"
+              x="56"
+              y="100.30"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="43.80"
+              width="8"
+              x="64"
+              y="93.00"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="43.80"
+              width="8"
+              x="72"
+              y="93.00"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="51.10"
+              width="8"
+              x="80"
+              y="85.70"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="51.10"
+              width="8"
+              x="88"
+              y="85.70"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="58.40"
+              width="8"
+              x="96"
+              y="78.40"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="58.40"
+              width="8"
+              x="104"
+              y="78.40"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="65.70"
+              width="8"
+              x="112"
+              y="71.10"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="65.70"
+              width="8"
+              x="120"
+              y="71.10"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="80.30"
+              width="8"
+              x="128"
+              y="56.50"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="80.30"
+              width="8"
+              x="136"
+              y="56.50"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="87.60"
+              width="8"
+              x="144"
+              y="49.20"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="87.60"
+              width="8"
+              x="152"
+              y="49.20"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="94.90"
+              width="8"
+              x="160"
+              y="41.90"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="94.90"
+              width="8"
+              x="168"
+              y="41.90"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="102.20"
+              width="8"
+              x="176"
+              y="34.60"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="102.20"
+              width="8"
+              x="184"
+              y="34.60"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="109.50"
+              width="8"
+              x="192"
+              y="27.30"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="109.50"
+              width="8"
+              x="200"
+              y="27.30"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="109.50"
+              width="8"
+              x="208"
+              y="27.30"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="109.50"
+              width="8"
+              x="216"
+              y="27.30"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="102.20"
+              width="8"
+              x="224"
+              y="34.60"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="102.20"
+              width="8"
+              x="232"
+              y="34.60"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="94.90"
+              width="8"
+              x="240"
+              y="41.90"
+            ></rect>
+            <rect
+              class="cut"
+              fill="var(--series2)"
+              height="29.2"
+              width="8"
+              x="240"
+              y="41.90"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="94.90"
+              width="8"
+              x="248"
+              y="41.90"
+            ></rect>
+            <rect
+              class="cut"
+              fill="var(--series2)"
+              height="29.2"
+              width="8"
+              x="248"
+              y="41.90"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="87.60"
+              width="8"
+              x="256"
+              y="49.20"
+            ></rect>
+            <rect
+              class="cut"
+              fill="var(--series2)"
+              height="29.2"
+              width="8"
+              x="256"
+              y="49.20"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="87.60"
+              width="8"
+              x="264"
+              y="49.20"
+            ></rect>
+            <rect
+              class="cut"
+              fill="var(--series2)"
+              height="29.2"
+              width="8"
+              x="264"
+              y="49.20"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="80.30"
+              width="8"
+              x="272"
+              y="56.50"
+            ></rect>
+            <rect
+              class="cut"
+              fill="var(--series2)"
+              height="29.2"
+              width="8"
+              x="272"
+              y="56.50"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="80.30"
+              width="8"
+              x="280"
+              y="56.50"
+            ></rect>
+            <rect
+              class="cut"
+              fill="var(--series2)"
+              height="29.2"
+              width="8"
+              x="280"
+              y="56.50"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="65.70"
+              width="8"
+              x="288"
+              y="71.10"
+            ></rect>
+            <rect
+              class="cut"
+              fill="var(--series2)"
+              height="29.2"
+              width="8"
+              x="288"
+              y="71.10"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="65.70"
+              width="8"
+              x="296"
+              y="71.10"
+            ></rect>
+            <rect
+              class="cut"
+              fill="var(--series2)"
+              height="29.2"
+              width="8"
+              x="296"
+              y="71.10"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="58.40"
+              width="8"
+              x="304"
+              y="78.40"
+            ></rect>
+            <rect
+              class="cut"
+              fill="var(--series2)"
+              height="29.2"
+              width="8"
+              x="304"
+              y="78.40"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="58.40"
+              width="8"
+              x="312"
+              y="78.40"
+            ></rect>
+            <rect
+              class="cut"
+              fill="var(--series2)"
+              height="29.2"
+              width="8"
+              x="312"
+              y="78.40"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="51.10"
+              width="8"
+              x="320"
+              y="85.70"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="51.10"
+              width="8"
+              x="328"
+              y="85.70"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="43.80"
+              width="8"
+              x="336"
+              y="93.00"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="43.80"
+              width="8"
+              x="344"
+              y="93.00"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="36.50"
+              width="8"
+              x="352"
+              y="100.30"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="36.50"
+              width="8"
+              x="360"
+              y="100.30"
+            ></rect>
+            <path
+              d="M56 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M64 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M72 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M80 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M88 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M96 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M104 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M112 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M120 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M128 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M136 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M144 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M152 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M160 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M168 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M176 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M184 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M192 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M200 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M208 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M216 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M224 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M232 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M240 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M248 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M256 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M264 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M272 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M280 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M288 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M296 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M304 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M312 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M320 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M328 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M336 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M344 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M352 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M360 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 27.30h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 34.60h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 41.90h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 49.20h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 56.50h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 63.80h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 71.10h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 78.40h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 85.70h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 93.00h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 100.30h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 107.60h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 114.90h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 122.20h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 129.50h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <text
+              fill="var(--secondary)"
+              font-size="12"
+              text-anchor="middle"
+              x="52.0"
+              y="153"
+            >
+              1
+            </text>
+            <text
+              fill="var(--secondary)"
+              font-size="12"
+              text-anchor="middle"
+              x="124.0"
+              y="153"
+            >
+              10
+            </text>
+            <text
+              fill="var(--secondary)"
+              font-size="12"
+              text-anchor="middle"
+              x="204.0"
+              y="153"
+            >
+              20
+            </text>
+            <text
+              fill="var(--secondary)"
+              font-size="12"
+              text-anchor="middle"
+              x="284.0"
+              y="153"
+            >
+              30
+            </text>
+            <text
+              fill="var(--secondary)"
+              font-size="12"
+              text-anchor="middle"
+              x="364.0"
+              y="153"
+            >
+              40
+            </text>
+            <text
+              fill="var(--secondary)"
+              font-size="11.5"
+              text-anchor="end"
+              x="38"
+              y="12"
+            >
+              m
+            </text>
+            <g id="shaft1" transform="translate(124,0)">
+              <path
+                d="M0 6V139M-5 6H5"
+                fill="none"
+                stroke="var(--fg)"
+                stroke-width="2.2"
+              ></path>
+              <circle
+                cx="0"
+                cy="71.10"
+                fill="var(--fg)"
+                id="cap1"
+                r="5"
+                stroke="var(--page)"
+                stroke-width="1.6"
+              ></circle>
+            </g>
+          </svg>
+          <div class="measure">
+            <div class="small">Top of salt (m)<b id="result1">2,070 m</b></div>
+            <div class="small error">
+              Depth error at the well (m)<b class="" id="err1">0 m</b>
+            </div>
+          </div>
+        </article>
+        <article>
+          <div class="row">
+            <h2>Model B</h2>
+            <span class="score" id="score2">IoU 0.90</span>
+          </div>
+          <svg
+            aria-label="Salt body and well position"
+            id="plane2"
+            role="img"
+            viewbox="0 0 380 159"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect fill="var(--page)" height="159" width="380"></rect>
+            <path d="M44 20.0H368" fill="none" stroke="var(--edge)"></path>
+            <text
+              fill="var(--secondary)"
+              font-size="12.2"
+              text-anchor="end"
+              x="38"
+              y="24.0"
+            >
+              2 000
+            </text>
+            <path d="M44 56.5H368" fill="none" stroke="var(--edge)"></path>
+            <text
+              fill="var(--secondary)"
+              font-size="12.2"
+              text-anchor="end"
+              x="38"
+              y="60.5"
+            >
+              2 050
+            </text>
+            <path d="M44 93.0H368" fill="none" stroke="var(--edge)"></path>
+            <text
+              fill="var(--secondary)"
+              font-size="12.2"
+              text-anchor="end"
+              x="38"
+              y="97.0"
+            >
+              2 100
+            </text>
+            <path d="M44 129.5H368" fill="none" stroke="var(--edge)"></path>
+            <text
+              fill="var(--secondary)"
+              font-size="12.2"
+              text-anchor="end"
+              x="38"
+              y="133.5"
+            >
+              2 150
+            </text>
+            <rect
+              fill="var(--series)"
+              height="36.50"
+              width="8"
+              x="48"
+              y="100.30"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="36.50"
+              width="8"
+              x="56"
+              y="100.30"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="43.80"
+              width="8"
+              x="64"
+              y="93.00"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="43.80"
+              width="8"
+              x="72"
+              y="93.00"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="51.10"
+              width="8"
+              x="80"
+              y="85.70"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="51.10"
+              width="8"
+              x="88"
+              y="85.70"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="58.40"
+              width="8"
+              x="96"
+              y="78.40"
+            ></rect>
+            <rect
+              class="cut"
+              fill="var(--series2)"
+              height="29.2"
+              width="8"
+              x="96"
+              y="78.40"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="58.40"
+              width="8"
+              x="104"
+              y="78.40"
+            ></rect>
+            <rect
+              class="cut"
+              fill="var(--series2)"
+              height="29.2"
+              width="8"
+              x="104"
+              y="78.40"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="65.70"
+              width="8"
+              x="112"
+              y="71.10"
+            ></rect>
+            <rect
+              class="cut"
+              fill="var(--series2)"
+              height="29.2"
+              width="8"
+              x="112"
+              y="71.10"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="65.70"
+              width="8"
+              x="120"
+              y="71.10"
+            ></rect>
+            <rect
+              class="cut"
+              fill="var(--series2)"
+              height="29.2"
+              width="8"
+              x="120"
+              y="71.10"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="80.30"
+              width="8"
+              x="128"
+              y="56.50"
+            ></rect>
+            <rect
+              class="cut"
+              fill="var(--series2)"
+              height="29.2"
+              width="8"
+              x="128"
+              y="56.50"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="80.30"
+              width="8"
+              x="136"
+              y="56.50"
+            ></rect>
+            <rect
+              class="cut"
+              fill="var(--series2)"
+              height="29.2"
+              width="8"
+              x="136"
+              y="56.50"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="87.60"
+              width="8"
+              x="144"
+              y="49.20"
+            ></rect>
+            <rect
+              class="cut"
+              fill="var(--series2)"
+              height="29.2"
+              width="8"
+              x="144"
+              y="49.20"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="87.60"
+              width="8"
+              x="152"
+              y="49.20"
+            ></rect>
+            <rect
+              class="cut"
+              fill="var(--series2)"
+              height="29.2"
+              width="8"
+              x="152"
+              y="49.20"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="94.90"
+              width="8"
+              x="160"
+              y="41.90"
+            ></rect>
+            <rect
+              class="cut"
+              fill="var(--series2)"
+              height="29.2"
+              width="8"
+              x="160"
+              y="41.90"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="94.90"
+              width="8"
+              x="168"
+              y="41.90"
+            ></rect>
+            <rect
+              class="cut"
+              fill="var(--series2)"
+              height="29.2"
+              width="8"
+              x="168"
+              y="41.90"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="102.20"
+              width="8"
+              x="176"
+              y="34.60"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="102.20"
+              width="8"
+              x="184"
+              y="34.60"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="109.50"
+              width="8"
+              x="192"
+              y="27.30"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="109.50"
+              width="8"
+              x="200"
+              y="27.30"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="109.50"
+              width="8"
+              x="208"
+              y="27.30"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="109.50"
+              width="8"
+              x="216"
+              y="27.30"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="102.20"
+              width="8"
+              x="224"
+              y="34.60"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="102.20"
+              width="8"
+              x="232"
+              y="34.60"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="94.90"
+              width="8"
+              x="240"
+              y="41.90"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="94.90"
+              width="8"
+              x="248"
+              y="41.90"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="87.60"
+              width="8"
+              x="256"
+              y="49.20"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="87.60"
+              width="8"
+              x="264"
+              y="49.20"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="80.30"
+              width="8"
+              x="272"
+              y="56.50"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="80.30"
+              width="8"
+              x="280"
+              y="56.50"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="65.70"
+              width="8"
+              x="288"
+              y="71.10"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="65.70"
+              width="8"
+              x="296"
+              y="71.10"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="58.40"
+              width="8"
+              x="304"
+              y="78.40"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="58.40"
+              width="8"
+              x="312"
+              y="78.40"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="51.10"
+              width="8"
+              x="320"
+              y="85.70"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="51.10"
+              width="8"
+              x="328"
+              y="85.70"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="43.80"
+              width="8"
+              x="336"
+              y="93.00"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="43.80"
+              width="8"
+              x="344"
+              y="93.00"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="36.50"
+              width="8"
+              x="352"
+              y="100.30"
+            ></rect>
+            <rect
+              fill="var(--series)"
+              height="36.50"
+              width="8"
+              x="360"
+              y="100.30"
+            ></rect>
+            <path
+              d="M56 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M64 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M72 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M80 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M88 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M96 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M104 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M112 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M120 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M128 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M136 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M144 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M152 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M160 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M168 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M176 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M184 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M192 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M200 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M208 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M216 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M224 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M232 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M240 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M248 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M256 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M264 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M272 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M280 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M288 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M296 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M304 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M312 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M320 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M328 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M336 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M344 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M352 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M360 20v116.8"
+              stroke="var(--page)"
+              stroke-opacity=".63"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 27.30h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 34.60h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 41.90h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 49.20h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 56.50h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 63.80h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 71.10h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 78.40h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 85.70h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 93.00h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 100.30h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 107.60h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 114.90h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 122.20h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <path
+              d="M48 129.50h320"
+              stroke="var(--page)"
+              stroke-opacity=".60"
+              stroke-width=".42"
+            ></path>
+            <text
+              fill="var(--secondary)"
+              font-size="12"
+              text-anchor="middle"
+              x="52.0"
+              y="153"
+            >
+              1
+            </text>
+            <text
+              fill="var(--secondary)"
+              font-size="12"
+              text-anchor="middle"
+              x="124.0"
+              y="153"
+            >
+              10
+            </text>
+            <text
+              fill="var(--secondary)"
+              font-size="12"
+              text-anchor="middle"
+              x="204.0"
+              y="153"
+            >
+              20
+            </text>
+            <text
+              fill="var(--secondary)"
+              font-size="12"
+              text-anchor="middle"
+              x="284.0"
+              y="153"
+            >
+              30
+            </text>
+            <text
+              fill="var(--secondary)"
+              font-size="12"
+              text-anchor="middle"
+              x="364.0"
+              y="153"
+            >
+              40
+            </text>
+            <text
+              fill="var(--secondary)"
+              font-size="11.5"
+              text-anchor="end"
+              x="38"
+              y="12"
+            >
+              m
+            </text>
+            <g id="shaft2" transform="translate(124,0)">
+              <path
+                d="M0 6V139M-5 6H5"
+                fill="none"
+                stroke="var(--fg)"
+                stroke-width="2.2"
+              ></path>
+              <circle
+                cx="0"
+                cy="100.30"
+                fill="var(--fg)"
+                id="cap2"
+                r="5"
+                stroke="var(--page)"
+                stroke-width="1.6"
+              ></circle>
+            </g>
+          </svg>
+          <div class="measure">
+            <div class="small">Top of salt (m)<b id="result2">2,110 m</b></div>
+            <div class="small error">
+              Depth error at the well (m)<b class="miss" id="err2">40 m</b>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="legend">
+        <span><i class="dot"></i>Overlap</span
+        ><span><i class="dot b"></i>Missed salt cells</span
+        ><span><i class="dot c"></i>Top of salt (m)</span>
+      </div>
+      <section aria-live="polite" class="explain">
+        <strong id="calc">360 / 400 = 0.90</strong>
+        <p id="conclusion">
+          At column 10, model A matches the reference depth of 2,070 m. Model B
+          places the top of salt 40 m too deep.
+        </p>
+      </section>
+      <details>
+        <summary>How to calculate IoU and error at the well</summary>
+        <p>
+          The reference contains 400 salt cells. Model A misses cells at the top
+          of columns 25–34. Model B misses cells at the top of columns 7–16.
+          Neither adds salt outside the reference.
+        </p>
+        <p>
+          Intersection over union (IoU) divides the number of cells in both
+          masks by the number in either mask. If both models miss four rows in
+          ten columns, each scores 360 / 400 = 0.90.
+        </p>
+        <p>
+          The section starts at 2,000 m. Each cell is 10 m thick. Compare the
+          interpreted and reference depths at columns 10, 20 and 30.
+        </p>
+        <p>
+          These hand-drawn masks illustrate the metric. The NCS paper also
+          compares mean IoU across classes and boundary distances using HD95.
+        </p>
+        <p>
+          <a
+            href="https://lightning.ai/docs/torchmetrics/stable/classification/jaccard_index.html"
+            rel="noopener noreferrer"
+            target="_blank"
+            >Definition of IoU</a
+          >　·　<a
+            href="https://arxiv.org/pdf/2603.23211"
+            rel="noopener noreferrer"
+            target="_blank"
+            >NCS study</a
+          >
+        </p>
+      </details>
+      <footer>AI Radar / Educational section / 18.12.2026</footer>
+    </main>
+    <script src="../assets/scripts/lab-5.js"></script>
+    <script src="../assets/scripts/lab-frame.js"></script>
+  </body>
+</html>

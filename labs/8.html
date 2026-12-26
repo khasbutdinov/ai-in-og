@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Who changed the W-17 setpoint?</title>
+    <link rel="stylesheet" href="../assets/styles/lab-8.css" />
+    <link rel="stylesheet" href="../assets/styles/lab-theme.css" />
+  </head>
+  <body data-lab="8">
+    <main>
+      <header>
+        <small>AI RADAR/08 OF 08</small>
+        <h1>Who changed the W-17 setpoint?</h1>
+        <p>
+          Synthetic well. Follow the event log one step at a time. Determine who
+          sent the command and what the sensors confirmed.
+        </p>
+      </header>
+      <nav aria-label="Scenarios"></nav>
+      <article>
+        <section></section>
+        <h2>Event log</h2>
+        <ol></ol>
+        <footer>
+          <button id="back">Back</button><button id="next">Next step</button
+          ><span id="counter"></span>
+        </footer>
+        <input aria-label="The event log step" max="5" min="1" type="range" />
+      </article>
+      <aside aria-live="polite">
+        <h2 id="status"></h2>
+        <p id="detail"></p>
+      </aside>
+      <p>
+        Training example. All events are fictional. Setpoints use arbitrary
+        units. The lab has no connection to field equipment.
+      </p>
+    </main>
+    <script src="../generated/lab-8.js"></script>
+    <script src="../assets/scripts/lab-8.js"></script>
+    <script src="../assets/scripts/lab-frame.js"></script>
+  </body>
+</html>
