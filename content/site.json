@@ -74,7 +74,6 @@
     "report": 5,
     "description": "At Tern, geoscientists compared fault interpretations along an existing well. Where did the interpretations differ?"
   },
-  "issue": "Issue 01",
   "methodology": {
     "lead": "For each claim, identify the source, asset, operating period and comparison. Label estimates and simulations. State what the evidence leaves open.",
     "steps": [

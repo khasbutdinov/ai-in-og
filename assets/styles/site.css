@@ -1264,3 +1264,40 @@ article.wide .actions button:first-child:hover {
   background: var(--accent);
   color: var(--bg);
 }
+#hub .releases {
+  list-style: none;
+  padding: 0;
+  line-height: 1.65;
+}
+#hub .releases li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.7em 0;
+  gap: 0.5em;
+  border-top: 1px solid var(--rule);
+}
+#hub .releases a {
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+#hub .releases time {
+  color: var(--mut);
+  font-size: 0.9em;
+}
+#hub .edition {
+  border-top: 1px solid var(--rule);
+  padding: 1.2em 0;
+}
+#hub .edition summary {
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1.45;
+}
+#hub .edition p {
+  line-height: 1.55;
+}
+#hub .edition h2 {
+  font-size: 1.2em;
+}

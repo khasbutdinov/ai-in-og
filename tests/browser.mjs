@@ -4,7 +4,7 @@ import { statSync } from "node:fs";
 import { chromium } from "playwright-core";
 import { compile, content } from "../scripts/build.mjs";
 
-const { site, cards } = compile();
+const { site, cards, topics, archive } = compile();
 const routes = [
   ...site.navigation.map((n) => n.key),
   ...cards.map((_, i) => "report-" + (i + 1)),
@@ -251,12 +251,15 @@ async function checkViewport(width, height, hosted) {
   await page.locator("#results button").first().click();
   await page.locator("#full h1").waitFor();
   await visit("weekly");
-  await page.locator("#hub .lab").first().click();
-  await page.waitForURL("**#report-8-part-29");
-  assert.match(
-    await page.locator("#full h2,#full h3").nth(29).textContent(),
-    /W-17/,
+  assert.equal(await page.locator("#hub .edition").count(), archive.length);
+  assert.equal(
+    await page.locator("#hub > .releases a").count(),
+    topics.weekly.releases.length,
   );
+  const first = topics.weekly.items[0];
+  await page.locator("#hub .lab").first().click();
+  await page.waitForURL("**#report-" + first.report + "-part-" + first.part);
+  await page.locator("#full h2,#full h3").nth(first.part).waitFor();
   if (width < 700) {
     await page.locator("[data-tab=topics]").click();
     await page.locator("#results button").nth(1).click();

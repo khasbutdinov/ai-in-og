@@ -9,7 +9,7 @@ import {
   register,
   renderMarkdown,
 } from "../scripts/build.mjs";
-const { cards, reports, topics, site } = compile();
+const { cards, reports, topics, site, archive } = compile();
 
 test("Generated pages and data match their editable sources", () => {
   for (const [file, expected] of Object.entries(outputs()))
@@ -51,7 +51,7 @@ test("All section links and all lab files resolve", () => {
   }
   assert.equal(Object.keys(site.labTitles).length, 6);
   for (const [i, expected] of ["W-17", "pump", "YPF"].entries()) {
-    const { report, part } = topics.weekly.items[i];
+    const { report, part } = (archive[0] ?? topics.weekly).items[i];
     const h = reports[report].match(/<h[23]>.*?<\/h[23]>/g)[part];
     assert.ok(h.toLowerCase().includes(expected.toLowerCase()), h);
   }

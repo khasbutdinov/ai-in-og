@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { marked, Renderer } from "marked";
+import { compileIssues } from "./editions.mjs";
 import { renderMap } from "./map.mjs";
 
 export const read = (path) => readFileSync(path, "utf8");
@@ -68,6 +69,9 @@ export function compile() {
       renderMarkdown(read("content/reports/" + (i + 1) + ".md")),
     ),
   ];
+  const archive = compileIssues(reports);
+  topics.weekly = archive.pop();
+  site.issue = topics.weekly.issue;
   for (const { items } of Object.values(topics)) {
     for (const { report, part } of items) {
       const headings = reports[report]?.match(/<h[23]>/g);
@@ -79,7 +83,7 @@ export function compile() {
         throw Error("Missing chapter for report " + report);
     }
   }
-  return { site, cards, topics, reports };
+  return { site, cards, topics, reports, archive };
 }
 export function outputs() {
   const data = compile();

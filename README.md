@@ -6,19 +6,19 @@ Eight English reports on engineering applications of AI, a technology map and fi
 
 1. Update the full text and citations in `content/reports/1.md` through `8.md`. Use one H1 and use H2 and H3 for the sections. Use HTTPS links and plain Markdown.
 2. Edit the matching card in `content/reports/library.json` if the title, summary, lead or test changes. Cards use the report order.
-3. Check related items in `content/topics.json`. A link such as `#report-8-part-29` points to the 30th H2 or H3 in report 8. The index starts at zero. Recheck destinations after adding or moving headings.
+3. Check related items in `content/topics.json` and weekly editions in `content/weekly/`. Weekly editions resolve the exact heading at build time. A link such as `#report-8-part-29` points to the 30th H2 or H3 in report 8. The index starts at zero. Recheck destinations after adding or moving headings.
 4. Rebuild the site and export the PDFs. Run the tests before committing the source files and their generated outputs.
 
 ## Build and verify
 
-Use Node.js 20 or later with npm. The browser tests and PDF export use an installed Chrome browser. Set `CHROME_PATH` to an alternate Chromium executable when needed.
+Use Node.js 20 or later with npm. The publication workflow uses Node.js 24 and Python 3.12. The browser tests and PDF export use an installed Chrome browser. Set `CHROME_PATH` to an alternate Chromium executable when needed.
 
 ```sh
-npm ci
+npm ci --ignore-scripts
 npm run build
 npm run pdf
-npm test
-npm run test:browser
+npm run check
+SITE_ROOT=dist npm run test:browser
 ```
 
 The build compiles Markdown, checks topic targets and writes the data files and the map. Browser data is separate from application logic and loads with ordinary script tags so the site works offline. The browser test runs 26 routes at two widths, from disk and with a simulated HTTPS subdirectory. It checks search, downloads, filters, navigation and example calculations. It makes no live requests to publishers. Set `SITE_ROOT` to test an unpacked copy or `PROOFS` to save screenshots.
@@ -28,7 +28,8 @@ The build compiles Markdown, checks topic targets and writes the data files and 
 | Location | Purpose |
 | --- | --- |
 | `content/site.json` | Section labels, featured research, methodology, about text and collection filenames |
-| `content/topics.json` | Weekly reading list and topic pages |
+| `content/topics.json` | Topic pages |
+| `content/weekly/`, `content/weekly-plan.json` | Weekly editions and the rotation of editorial themes |
 | `content/technology.json`, `content/labs/taxonomy.json` | Technology records, sources and classification rules |
 | `content/register.json` | The 37 product entries in the software guide. A `mapId` reuses the map record and its sources |
 | `content/labs/6.json` through `8.json` | Water cut records, pressure readings and the setpoint event log |
@@ -43,6 +44,8 @@ The workbook is an editorial snapshot. Update it separately when replacing an ed
 
 ## Static copy
 
-Copy `index.html`, `.nojekyll`, `LICENSE`, `assets/`, `generated/`, `labs/`, `downloads/` and the eight Markdown files in `content/reports/`. The site has no runtime dependency on npm. The `.nojekyll` marker keeps Markdown downloads intact on GitHub Pages.
+Use `npm run stage` to assemble the public files in `dist/`. The allowlist is in `scripts/stage.mjs`. Only put generated output in this directory. The site has no runtime dependency on npm. The `.nojekyll` marker keeps Markdown downloads intact on GitHub Pages.
+
+See [Publication and weekly reviews](PUBLICATION.md) for CI, branch rules, review and recovery.
 
 Each web lab runs in a sandboxed frame. The parent accepts sizing messages from the active frame only. When opened directly from disk, the bundled lab also needs local access to its sibling styles and scripts. The exception applies only to `file:` URLs.

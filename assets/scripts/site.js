@@ -448,6 +448,55 @@ const method =
     .map(([t, p]) => "<h3>" + t + "</h3><p>" + p + "</p>")
     .join("") +
   '<button class=cta data-go="labs">Try the exercises →</button>';
+function weeklyContent(edition) {
+  const releases = edition.releases
+    .map(
+      ({ name, tag, url, date }) =>
+        '<li><a href="' +
+        url +
+        '" rel="noopener noreferrer" target="_blank">' +
+        name +
+        " · " +
+        tag +
+        ' ↗</a> <time datetime="' +
+        date +
+        '">' +
+        date +
+        "</time></li>",
+    )
+    .join("");
+  return (
+    (releases
+      ? '<h2>Latest releases by project</h2><ul class="releases">' +
+        releases +
+        "</ul>"
+      : "") +
+    "<h2>From the research library</h2>" +
+    edition.items.map(item).join("")
+  );
+}
+function previousIssues() {
+  if (!library.archive.length) return "";
+  return (
+    "<h2>Previous issues</h2>" +
+    library.archive
+      .slice()
+      .reverse()
+      .map(
+        (edition) =>
+          '<details class="edition"><summary>' +
+          edition.label +
+          " · " +
+          edition.title +
+          "</summary><p>" +
+          edition.description +
+          "</p>" +
+          weeklyContent(edition) +
+          "</details>",
+      )
+      .join("")
+  );
+}
 function renderPage() {
   let k = location.hash.slice(1) || "home",
     entry = sections.find((x) => x[0] === k),
@@ -491,7 +540,9 @@ function renderPage() {
               .join("") +
             "</div>"
           : "") +
-        items.map(item).join("") +
+        (k === "weekly"
+          ? weeklyContent(topics.weekly) + previousIssues()
+          : items.map(item).join("")) +
         '<br><button class=textlink data-go="research">Open research library →</button>';
     }
   } else {

@@ -1,0 +1,65 @@
+name: Weekly Intelligence
+on:
+  schedule:
+    # Monday at 09:17 in Buenos Aires. The previous local Monday–Sunday is closed.
+    - cron: "17 12 * * 1"
+  workflow_dispatch:
+    inputs:
+      week:
+        description: "Optional Monday of a completed week (YYYY-MM-DD)"
+        type: string
+        required: false
+      preview:
+        description: "Run checks without creating a branch or pull request"
+        type: boolean
+        default: true
+
+permissions: {}
+concurrency:
+  group: weekly-intelligence
+  cancel-in-progress: false
+
+jobs:
+  weekly:
+    name: Prepare an issue for owner review
+    if: github.ref == 'refs/heads/main' && github.repository == 'khasbutdinov/ai-in-og'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Prepare a dated edition from reviewed cases and public releases
+        id: issue
+        env:
+          WEEK_START: ${{ inputs.week }}
+          REVIEW_FILE: ${{ runner.temp }}/weekly.md
+        run: |
+          npm ci --ignore-scripts --no-fund --no-audit
+          npm run weekly -- --write
+      - name: Validate the draft before opening a PR
+        if: steps.issue.outputs.created == 'true'
+        env:
+          SITE_ROOT: dist
+        run: |
+          npm run build
+          npm run check
+          python3 -m venv "$RUNNER_TEMP/check"
+          "$RUNNER_TEMP/check/bin/pip" install --require-hashes --only-binary=:all: -r scripts/requirements-checks.txt
+          "$RUNNER_TEMP/check/bin/python" scripts/preflight.py
+          npm run test:browser
+          cat "$RUNNER_TEMP/weekly.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Open one review request for this week
+        if: steps.issue.outputs.created == 'true' && (github.event_name == 'schedule' || !inputs.preview)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WEEK_START: ${{ steps.issue.outputs.week }}
+          REVIEW_FILE: ${{ runner.temp }}/weekly.md
+        run: bash scripts/open-weekly-pr.sh
