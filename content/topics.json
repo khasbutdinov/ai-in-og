@@ -1,0 +1,238 @@
+{
+  "weekly": {
+    "label": "Issue 01 · 14–20 Dec 2026",
+    "title": "Who made the decision?",
+    "description": "In two simulations, the answer depends on a command log and a pump tag. In the YPF case, the maintenance record identifies who found the fault.",
+    "items": [
+      {
+        "report": 8,
+        "title": "Who changed the setpoint?",
+        "summary": "A rise in production after a recommendation tells us little about who acted. The command log records the sender.",
+        "part": 29
+      },
+      {
+        "report": 7,
+        "title": "Which P-101 did the agent find?",
+        "summary": "In this exercise two pumps share a tag. The same query can return 25 or 31.8 bar until the site is specified.",
+        "part": 0
+      },
+      {
+        "report": 3,
+        "title": "Who identified the valve?",
+        "summary": "At YPF, software flagged rising temperatures. The maintenance crew found the stuck valve while working on the oil exchanger.",
+        "part": 11
+      }
+    ]
+  },
+  "ai": {
+    "label": "Research desk / 01",
+    "title": "AI & LLM",
+    "description": "Trace an answer to its source document, production data or simulation run.",
+    "items": [
+      {
+        "report": 6,
+        "title": "Document retrieval and engineering evidence",
+        "summary": "Ask for the document, revision and passage behind an answer. Check whether the cited text supports the conclusion.",
+        "part": 0
+      },
+      {
+        "report": 6,
+        "title": "Language models in the oil field",
+        "summary": "Check what teams trained, the data they used and how they evaluated the result.",
+        "part": 6
+      },
+      {
+        "report": 6,
+        "title": "Agents and delegated work",
+        "summary": "Trace the steps that turn a request into an engineering result.",
+        "part": 22
+      },
+      {
+        "report": 7,
+        "title": "MCP and permissions",
+        "summary": "Inspect the operations exposed to an agent and the boundary between reading and changing project data.",
+        "part": 16
+      }
+    ]
+  },
+  "upstream": {
+    "label": "Research desk / 02",
+    "title": "Upstream",
+    "description": "Choose a task to see the input data, the decision and a field test or worked example.",
+    "items": [
+      {
+        "report": 5,
+        "title": "Seismic interpretation",
+        "summary": "Compare fault maps along a planned well path."
+      },
+      {
+        "report": 2,
+        "title": "Drilling and completions",
+        "summary": "Review the measurements behind steering decisions and frac stage execution."
+      },
+      {
+        "report": 8,
+        "title": "Hydraulic fracturing",
+        "summary": "Follow a pumping schedule from design to execution.",
+        "part": 5
+      },
+      {
+        "report": 4,
+        "title": "Reservoir forecasting",
+        "summary": "Test how a forecast changes when the operating assumptions change."
+      },
+      {
+        "report": 1,
+        "title": "Production surveillance",
+        "summary": "Check the freshness and origin of a production rate."
+      },
+      {
+        "report": 3,
+        "title": "Predictive maintenance",
+        "summary": "Distinguish a detected anomaly from a confirmed failure."
+      }
+    ]
+  },
+  "argentina": {
+    "label": "Regional desk / Argentina",
+    "title": "Argentina",
+    "description": "Vaca Muerta field cases, a development planning exercise and a YPF refinery case.",
+    "items": [
+      {
+        "report": 2,
+        "title": "Vaca Muerta · drilling and frac execution",
+        "summary": "Compare three reported applications, including chemical dosing and automated control.",
+        "part": 1
+      },
+      {
+        "report": 7,
+        "title": "YPF · industrial data",
+        "summary": "Review the scope of two projects and the evidence available for each.",
+        "part": 33
+      },
+      {
+        "report": 8,
+        "title": "YPF · remote fracturing operations",
+        "summary": "Check which parts of the stage the crew directed from Buenos Aires.",
+        "part": 9
+      },
+      {
+        "report": 3,
+        "title": "YPF · refinery maintenance",
+        "summary": "Follow a temperature anomaly from alert to inspection.",
+        "part": 11
+      },
+      {
+        "report": 4,
+        "title": "Planning exercise · Vaca Muerta",
+        "summary": "Test how the timing of a new pad changes the production forecast.",
+        "part": 34
+      }
+    ]
+  },
+  "industrial": {
+    "label": "Research desk / 03",
+    "title": "Industrial Data",
+    "description": "Before comparing two readings, check the asset ID, measurement point, units, timestamp and quality flag.",
+    "items": [
+      {
+        "report": 2,
+        "title": "WITSML · measured or calculated?",
+        "summary": "Trace a derived channel back to the inputs and model behind it.",
+        "part": 29
+      },
+      {
+        "report": 1,
+        "title": "Real-time analytics",
+        "summary": "Compare measurement time with arrival time and screen refresh time.",
+        "part": 0
+      },
+      {
+        "report": 7,
+        "title": "Time series and asset context",
+        "summary": "Connect process tags with equipment and asset hierarchies.",
+        "part": 11
+      },
+      {
+        "report": 7,
+        "title": "Data quality checks",
+        "summary": "Build a test around missing context, inconsistent names and ambiguous equipment tags.",
+        "part": 35
+      }
+    ]
+  },
+  "twins": {
+    "label": "Research desk / 04",
+    "title": "Digital Twins",
+    "description": "Use nearby valves to locate a vessel when the asset register and 3D model disagree.",
+    "items": [
+      {
+        "report": 7,
+        "title": "Aize · Valhall",
+        "summary": "Locate equipment using its surroundings when asset links are incomplete.",
+        "part": 25
+      },
+      {
+        "report": 7,
+        "title": "FutureOn · FieldTwin Operate",
+        "summary": "Inspect the relationship between spatial context and operating data.",
+        "part": 26
+      },
+      {
+        "report": 7,
+        "title": "SLB Olga Online · Equinor",
+        "summary": "Examine the role of an online flow model in an operating decision.",
+        "part": 29
+      },
+      {
+        "report": 7,
+        "title": "Falkor · K-Spice and LedaFlow",
+        "summary": "Compare simulation tools and identify the assumptions behind a scenario.",
+        "part": 30
+      },
+      {
+        "report": 3,
+        "title": "SLB OptiSite · equipment monitoring",
+        "summary": "Compare compressor behavior with a model and investigate deviations.",
+        "part": 20
+      }
+    ]
+  },
+  "technology": {
+    "label": "Product index / December 2026",
+    "title": "Technology Radar",
+    "description": "Browse 60 examples or download the register of 37 products and modules.",
+    "items": [
+      {
+        "report": 2,
+        "title": "Corva · CCL Anomaly Detection",
+        "summary": "Completions and anomaly detection at YPF.",
+        "part": 17
+      },
+      {
+        "report": 7,
+        "title": "Cognite Data Fusion",
+        "summary": "Industrial context and MCP access.",
+        "part": 15
+      },
+      {
+        "report": 7,
+        "title": "whitson+ · AI Connections",
+        "summary": "Analysis tools and project permissions.",
+        "part": 17
+      },
+      {
+        "report": 7,
+        "title": "Seeq Intelligence",
+        "summary": "Time-series analytics through Cloud MCP.",
+        "part": 18
+      },
+      {
+        "report": 8,
+        "title": "Halliburton · ZEUS IQ",
+        "summary": "Automated control during hydraulic fracturing.",
+        "part": 7
+      }
+    ]
+  }
+}

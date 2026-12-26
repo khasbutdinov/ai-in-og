@@ -1,0 +1,1020 @@
+[
+  {
+    "id": 49,
+    "name": "CNPC · Rod-pump diagnostics",
+    "topic": 1,
+    "stage": "field",
+    "tags": "PFS",
+    "added": true,
+    "supportsTuning": false,
+    "task": "Diagnosing rod-pump conditions",
+    "summary": "The CNPC and Xinjiang Oilfield team used 4.5 billion records from 78,000 wells to develop a rod-pump model.",
+    "evidence": "CNPC reported deployment on more than 3,800 wells in Xinjiang. A separate local report describes trials in six production units.",
+    "check": "Request diagnostic results for wells excluded from training.",
+    "sources": [
+      "https://www.kelamayi.com.cn/sy/bd/202607/t20260729_35699610.html",
+      "https://xjrb.ts.cn/xjrb/20260601/258471.html",
+      "https://news.cnpc.com.cn/system/2026/04/15/030190061.shtml"
+    ]
+  },
+  {
+    "id": 50,
+    "name": "NeoLift · ALS autopilot",
+    "topic": 1,
+    "stage": "field",
+    "tags": "S",
+    "added": true,
+    "supportsTuning": false,
+    "task": "Adjusting rod-pump motion",
+    "summary": "Phoenix Global Resources describes working with NeoLift on pumping units for Vaca Muerta.",
+    "evidence": "NeoLift says its controller adjusts stroke length and speed.",
+    "check": "Compare the requested stroke with position feedback and the operator’s limits.",
+    "sources": [
+      "https://es.linkedin.com/posts/phoenix-global-resources-plc_phoenix-vacamuerta-innovaci%C3%B3n-activity-7498467777658130432-0Gjh",
+      "https://www.neolift.com.ar/",
+      "https://mase.lmneuquen.com/vaca-muerta-phoenix-incorporo-bombeo-mecanico-inteligencia-artificial-acelerar-la-produccion-pozos-n1251355/amp"
+    ]
+  },
+  {
+    "id": 31,
+    "name": "SPE and i2k Connect · EnRG-LLM",
+    "topic": 6,
+    "stage": "release",
+    "tags": "PF",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Searching engineering literature",
+    "summary": "i2k Connect reports fine-tuning Llama 3.3 on SPE’s OnePetro library with funding from Aramco Americas.",
+    "evidence": "The developers describe licensed local use. Check the rights to model files and source documents separately.",
+    "check": "Evaluate the base and adapted models on the same passages.",
+    "sources": [
+      "https://huggingface.co/enrgllm",
+      "https://jpt.spe.org/energizing-tomorrow-spe-and-ai",
+      "https://i2kconnect.com/i2k-ai-platform-and-spes-enrg-llm-model/"
+    ]
+  },
+  {
+    "id": 52,
+    "name": "Kellton · Optima Digital Oilfield",
+    "topic": 1,
+    "stage": "field",
+    "tags": "I",
+    "added": true,
+    "supportsTuning": false,
+    "task": "Monitoring wellheads",
+    "summary": "Kellton reports that Optima collects data from 77 Oil India production wells on 46 well plinths.",
+    "evidence": "Those counts measure the extent of the installation. They say little about data freshness.",
+    "check": "Pause one feed during replay and inspect the measurement timestamp.",
+    "sources": [
+      "https://www.kellton.com/news-announcement/oil-india-kellton-digital-wellhead-monitoring"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "ADNOC · AiPSO",
+    "topic": 1,
+    "stage": "field",
+    "tags": "PSI",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Monitoring wells and facilities",
+    "summary": "ADNOC’s AiPSO connects well and facility data to help engineers investigate production constraints.",
+    "evidence": "ADNOC describes network-wide monitoring. Individual operating decisions require a separate record.",
+    "check": "Trace one recommendation to a well, a facility constraint and a measured outcome.",
+    "sources": [
+      "https://www.slb.com/newsroom/updates/2025/2025-adnoc-slb-aipso-update",
+      "https://adnoc.ae/media-center/news/2025/11/ADNOC-and-SLB-Launch-Transformative-AI-Powered-Solution-to-Boost-Upstream-Productivity"
+    ]
+  },
+  {
+    "id": 1,
+    "name": "Quorum Production Analyst",
+    "topic": 1,
+    "stage": "release",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Reconciling production records",
+    "summary": "Quorum Production Analyst can list missing meter readings and rerun a saved query.",
+    "evidence": "A correction can change the result even when the query stays the same.",
+    "check": "Compare both snapshots with meter records and run tickets.",
+    "sources": [
+      "https://www.quorumsoftware.com/blog/posts/introducing-quorum-production-analyst/"
+    ]
+  },
+  {
+    "id": 58,
+    "name": "Petrobras and Deloitte · PetroNeMo",
+    "topic": 6,
+    "stage": "field",
+    "tags": "PFS",
+    "added": true,
+    "supportsTuning": false,
+    "task": "Reviewing maintenance records",
+    "summary": "The PetroNeMo team describes adapting Llama models to Petrobras maintenance and inspection records.",
+    "evidence": "The developers report continued pretraining and supervised fine-tuning. An engineer still has to verify the applicable instruction.",
+    "check": "Check the equipment ID, cited passage and manual revision.",
+    "sources": [
+      "https://www.deloitte.com/br/pt/services/consulting/perspectives/petrobras-inovacao-eficiencia.html",
+      "https://pt.linkedin.com/posts/tim-wiesel-17191b102_genai-nvidiagtc-deloitte-activity-7300935489052663808-mvGj",
+      "https://pt.linkedin.com/posts/jppnavarro_neste-gtc-apresentamos-o-petronemo-activity-7308937293849935872-Vu7j"
+    ]
+  },
+  {
+    "id": 51,
+    "name": "Ambyint · InfinityRL",
+    "topic": 1,
+    "stage": "field",
+    "tags": "S",
+    "added": true,
+    "supportsTuning": false,
+    "task": "Adjusting rod-lift setpoints",
+    "summary": "Ambyint reports deploying InfinityRL on 2,500 rod-lift wells at Chord Energy.",
+    "evidence": "The vendor reports a 38% reduction in failure rates and credits a wider Chord reliability initiative as well.",
+    "check": "Compare similar wells over the same operating period.",
+    "sources": [
+      "https://www.ambyint.com/case-studies/chord-energy-ambyints-infinityrl-saves-an-estimated-1-million-in-operational-costs-and-reduces-failure-rates-by-38-for-2500-rod-lift-wells",
+      "https://www.ambyint.com/solutions/rod-lift-optimization"
+    ]
+  },
+  {
+    "id": 37,
+    "name": "Cognite Data Fusion · Industrial MCP",
+    "topic": 7,
+    "stage": "trial",
+    "tags": "I",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Accessing industrial records",
+    "summary": "Cognite describes Industrial MCP as a way to query data and equipment context from external applications.",
+    "evidence": "The September release identified a public preview. Availability depends on the version and account.",
+    "check": "Check which tags and record revisions a user can retrieve.",
+    "sources": [
+      "https://hub.cognite.com/p/quarterly-release",
+      "https://www.cognite.com/en/company/newsroom/introducing-cognite-flows",
+      "https://www.cognite.com/en/resources/blog/cognite-september-2026-release"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Solution Seeker · Kevin",
+    "topic": 1,
+    "stage": "release",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Reviewing well tests",
+    "summary": "Kevin retrieves oil, gas and water rates and displays trends.",
+    "evidence": "Daily allocations and short well tests cover different intervals.",
+    "check": "Match the well, units and reporting period to the original test.",
+    "sources": [
+      "https://www.solutionseeker.no/journal/2026/02/kevin-delivers/"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "SLB Techlog · Tela Log Prediction",
+    "topic": 5,
+    "stage": "demo",
+    "tags": "PS",
+    "added": false,
+    "supportsTuning": true,
+    "task": "Predicting missing log curves",
+    "summary": "SLB describes a log model trained on public data from more than 18,000 wells.",
+    "evidence": "In one shear velocity example, SLB reports a 50% reduction in median absolute error against other AI methods.",
+    "check": "Ask for the comparison method, units and error on withheld wells.",
+    "sources": [
+      "https://www.slb.com/products-and-services/delivering-digital-at-scale/software/techlog-wellbore-software/techlog-wellbore-software-ai-import-and-log-prediction",
+      "https://www.slb.com/videos/tela-in-techlog-software---log-prediction"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Weatherford · ForeSite and PetroVisor",
+    "topic": 3,
+    "stage": "field",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Forecasting pump failures",
+    "summary": "Weatherford reports that Petroleum Development Oman moved electric submersible pump analytics into operations.",
+    "evidence": "ForeSite integrates with PetroVisor. The software documentation and the field evaluation answer different questions.",
+    "check": "Count timely alarms, missed failures and unnecessary inspections separately.",
+    "sources": [
+      "https://www.weatherford.com/investor-relations/investor-news-and-events/news/news-article/?ItemID=18491",
+      "https://hs.weatherford.com/knowledge/what-is-the-electrical-submersible-pump-failure-prediction-package-in-petrovisor",
+      "https://accounts.eurekamag.com/research/110/391/110391013.php"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Bashneft · Virtual flowmeter",
+    "topic": 1,
+    "stage": "field",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Estimating well rates",
+    "summary": "Bashneft’s virtual flowmeter exchanges data with RN-VEGA.",
+    "evidence": "The estimate depends on the available measurements and operating conditions.",
+    "check": "Compare the estimate with a withheld well test.",
+    "sources": [
+      "https://www.rosneft.com/press/news/item/224728/"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "SLB OptiFlow",
+    "topic": 1,
+    "stage": "release",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Modeling a production network",
+    "summary": "OptiFlow combines physical models and production data to evaluate changes across a network.",
+    "evidence": "A higher rate at one well can reduce output elsewhere.",
+    "check": "Compare total delivery under the same pressure constraints.",
+    "sources": [
+      "https://www.slb.com/newsroom/features/2026/2026-0908-paul-sims-qa",
+      "https://www.slb.com/newsroom/features/2026/2026-0319-optisite-optiflow-feature"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Baker Hughes · Leucipa and Lucy",
+    "topic": 1,
+    "stage": "project",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Planning production work",
+    "summary": "Expand Energy describes deploying Leucipa for production operations and plans to pilot Lucy, a conversational interface.",
+    "evidence": "The rollout and the proposed assistant pilot have different scopes.",
+    "check": "Establish which wells and users participated in each phase.",
+    "sources": [
+      "https://www.expandenergy.com/2026/03/03/exe-announces-strategic-partnerships-to-strengthen-data-driven-operational/"
+    ]
+  },
+  {
+    "id": 53,
+    "name": "Quorum · zdSCADA",
+    "topic": 1,
+    "stage": "field",
+    "tags": "I",
+    "added": true,
+    "supportsTuning": false,
+    "task": "Selecting wells for inspection",
+    "summary": "Faulconer Energy uses exception reports to screen more than 1,000 wells.",
+    "evidence": "Delayed polling can make a normal plunger-lift cycle look unusual.",
+    "check": "Compare pressure at the same point in each cycle.",
+    "sources": [
+      "https://www.quorumsoftware.com/blog/posts/operating-by-exception-efficient-plunger-lift-optimization-at-faulconer-energy/"
+    ]
+  },
+  {
+    "id": 54,
+    "name": "Quorum · Qnect Home",
+    "topic": 1,
+    "stage": "release",
+    "tags": "SI",
+    "added": true,
+    "supportsTuning": false,
+    "task": "Combining production records",
+    "summary": "Qnect Home gives teams a shared view of well information.",
+    "evidence": "A single screen can include readings and calculated values from different reporting periods.",
+    "check": "Open the source row and check its units and revision.",
+    "sources": [
+      "https://www.quorumsoftware.com/blog/posts/introducing-quorum-qnect-home-one-shared-view-of-your-wells/"
+    ]
+  },
+  {
+    "id": 55,
+    "name": "ORTOmation · ORTO",
+    "topic": 1,
+    "stage": "trial",
+    "tags": "S",
+    "added": true,
+    "supportsTuning": false,
+    "task": "Allocating lift gas",
+    "summary": "A five-well Delaware Basin project used produced gas flow as its optimization target.",
+    "evidence": "The system redistributed lift gas among wells. Gas injected and gas produced are separate streams.",
+    "check": "Compare total produced gas at a fixed lift-gas budget.",
+    "sources": [
+      "https://www.ogj.com/drilling-production/article/55376261/closed-loop-optimization-improves-permian-gas-lift"
+    ]
+  },
+  {
+    "id": 56,
+    "name": "Solution Seeker · NeuralCompass",
+    "topic": 1,
+    "stage": "platform",
+    "tags": "PS",
+    "added": true,
+    "supportsTuning": false,
+    "task": "Estimating flow between tests",
+    "summary": "NeuralCompass estimates well flow rates between well tests.",
+    "evidence": "Information from other wells can help until the network configuration changes.",
+    "check": "Hold back the next test and check the error after a routing change.",
+    "sources": [
+      "https://www.solutionseeker.no/products-and-solutions/flow-rates/neuralcompass-dd-vfm/",
+      "https://www.solutionseeker.no/uploads/images/Solution-Seeker_Flow-Package_White-Paper_preprint-1.pdf#page=19",
+      "https://www.solutionseeker.no/journal/2026/02/kevin-delivers/"
+    ]
+  },
+  {
+    "id": 57,
+    "name": "Project Canary · methaneML",
+    "topic": 1,
+    "stage": "field",
+    "tags": "PS",
+    "added": true,
+    "supportsTuning": false,
+    "task": "Estimating methane emissions",
+    "summary": "Project Canary describes using operating data to model methane emissions across hundreds of sites.",
+    "evidence": "An estimate based on SCADA data needs comparison with independent measurements.",
+    "check": "Match estimates and observed releases over the same time window.",
+    "sources": [
+      "https://www.projectcanary.com/oil-gas/",
+      "https://www.linkedin.com/posts/projectcanary_methaneml-is-now-live-in-the-field-across-activity-7439702154048790529-SYvd"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "NOV · Drilling Beliefs & Analytics",
+    "topic": 2,
+    "stage": "field",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Flagging stuck-pipe risk",
+    "summary": "NOV uses a Bayesian model to update risk as drilling signals change.",
+    "evidence": "An Egyptian crew investigated repeated alerts and excessive overpull. The reported avoided cost is an estimate.",
+    "check": "Compare alert timing with the crew’s intervention log.",
+    "sources": [
+      "https://www.nov.com/news/novs-drilling-beliefs-and-analytics-advances-digital-operations-in-egypt",
+      "https://assets.nov.com/NCP4N68N/at/sh3q3jgcwwfncfsn3mbfnpz/Drilling_Beliefs_and_Analytics_Flyer.pdf#page=1"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Exebenus Spotter 2.12",
+    "topic": 2,
+    "stage": "release",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Interpreting vibration scores",
+    "summary": "Spotter 2.12 estimates lateral vibration severity on a scale from 0 to 1.",
+    "evidence": "Separate WITSML channels report stuck-pipe risk. A severity score of 0.8 cannot be read as an 80% probability.",
+    "check": "Check the channel definition and compare with downhole measurements.",
+    "sources": [
+      "https://www.exebenus.com/articles/spotter-release-2-12",
+      "https://www.exebenus.com/articles/stuck-pipe-agent-in-the-gulf-of-mexico-two-hours-of-warning-before-the-salt-transition"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Corva Predictive Drilling",
+    "topic": 2,
+    "stage": "field",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Controlling drilling parameters",
+    "summary": "Corva reports automatic control over 87.5% of lateral footage in a Vaca Muerta deployment.",
+    "evidence": "Stand Ramp controlled the start of a stand before handing control to Predictive Drilling. A separate offshore comparison excluded four underperforming sections.",
+    "check": "Compare footage, time and interventions for all eligible sections.",
+    "sources": [
+      "https://www.corva.ai/blog/a-year-of-firsts-for-corva-predictive-drilling",
+      "https://www.corva.ai/case-studies/predictive-drilling-enables-mile-a-day-performance-in-the-middle-east"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "DrillDocs · CleanSight",
+    "topic": 2,
+    "stage": "field",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Measuring cuttings returns",
+    "summary": "CleanSight uses video at shale shakers to estimate how much rock returns to the surface.",
+    "evidence": "DrillDocs reports installations in Angola and Canada. Installation counts give no estimate of time saved.",
+    "check": "Check how the system distinguishes an obstructed camera from zero returns.",
+    "sources": [
+      "https://www.drilldocs.com/about-us/",
+      "https://www.prnewswire.com/news-releases/drilldocs-and-aker-bp-asa-expand-deployment-of-computer-vision-technology-under-framework-technology-302801145.html"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Corva · CCL Anomaly Detection",
+    "topic": 2,
+    "stage": "field",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Screening for casing restrictions",
+    "summary": "YPF used Corva’s casing collar locator analysis to flag intervals that might restrict access.",
+    "evidence": "The signal supported plug selection and stage spacing. A diameter measurement requires separate evidence.",
+    "check": "Check flagged intervals against independent casing inspections.",
+    "sources": [
+      "https://www.corva.ai/blog/webinar-rewind-ccl-anomaly-detection-in-practice",
+      "https://www.corva.ai/events/hftc-2026-corva-completions"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Corva · Guided Frac",
+    "topic": 2,
+    "stage": "field",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Tracking chemical dosage",
+    "summary": "Corva reports a 29% reduction in powdered friction reducer use per stage in Vaca Muerta.",
+    "evidence": "Delivery fell from 168% to 119% of design. The result applies to one additive. The operator remains unnamed.",
+    "check": "Compare stage designs and fluid volumes before assessing the effect.",
+    "sources": [
+      "https://www.corva.ai/case-studies/guided-frac-improves-stage-execution-in-vaca-muerta-with-29-lower-chemical-consumption",
+      "https://www.corva.ai/blog/webinar-rewind-optimizing-completions-with-guided-frac"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Liberty Energy · FracPulse",
+    "topic": 3,
+    "stage": "field",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Maintaining fracturing equipment",
+    "summary": "FracPulse monitors fleet equipment and alerts mechanics to potential faults.",
+    "evidence": "Liberty reports a 23% reduction in transmission failures over two years and credits FracPulse in part.",
+    "check": "Compare operating hours, fleet composition and repairs across both periods.",
+    "sources": [
+      "https://libertyenergy.com/wp-content/uploads/2026/01/DigitalEcosystem-Jan2026.pdf#page=1",
+      "https://investors.libertyenergy.com/~/media/Files/L/Liberty-Oilfield-IR-V3/financial-information/annual-report-and-10k-2025.pdf#page=14"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Cognite and NVIDIA · NV-Tesseract",
+    "topic": 3,
+    "stage": "project",
+    "tags": "SI",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Investigating equipment anomalies",
+    "summary": "Cognite and NVIDIA describe linking time-series anomalies to equipment records at Aker BP.",
+    "evidence": "NV-Tesseract processes time series. The asset model provides context for investigating an alert.",
+    "check": "Check the selected equipment, the input window and the alert delivery time.",
+    "sources": [
+      "https://resources.cognite.com/en/company/newsroom/cognite-and-nvidia-operationalize-nv-tesseract-with-aker-bp-to-transform-industrial-anomaly"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "C3 AI Reliability",
+    "topic": 3,
+    "stage": "field",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Monitoring equipment at Shell",
+    "summary": "C3 AI reports that its predictive maintenance program with Shell monitors more than 13,000 pieces of equipment.",
+    "evidence": "The figure describes coverage. The agreement also covers further work on diagnosing causes.",
+    "check": "Ask for repair outcomes by equipment class and failure mode.",
+    "sources": [
+      "https://www.c3.ai/news/c3-ai-and-shell-expand-collaboration-scaling-reliability-ai-deployment-across-global-asset-operations"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "SLB OptiSite",
+    "topic": 3,
+    "stage": "release",
+    "tags": "SI",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Comparing operating conditions",
+    "summary": "SLB describes equipment models that compare measured conditions with expected behavior.",
+    "evidence": "A compressor can depart from its expected range after a change in operating conditions.",
+    "check": "Check input quality and load before assigning a fault.",
+    "sources": [
+      "https://www.slb.com/resource-library/article/2026/optisite-interview-with-melody-cao",
+      "https://www.slb.com/newsroom/features/2026/2026-0319-optisite-optiflow-feature"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Baker Hughes · Cordant",
+    "topic": 3,
+    "stage": "release",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Prioritizing maintenance",
+    "summary": "Cordant links failure-mode analysis to equipment health, risk and planning.",
+    "evidence": "An alert can inform a work order without establishing its priority.",
+    "check": "Compare the suggested response with the engineer’s approved action.",
+    "sources": [
+      "https://supplychain.edf.org/news/baker-hughes-expands-cordant-industrial-software-to-deepen-insights-improve-reliability-and-advance-sustainable-operations/"
+    ]
+  },
+  {
+    "id": 60,
+    "name": "ROSEN · NIPA and V-ILI",
+    "topic": 3,
+    "stage": "project",
+    "tags": "PS",
+    "added": true,
+    "supportsTuning": false,
+    "task": "Prioritizing pipeline inspections",
+    "summary": "Amber Grid awarded ROSEN a three-year agreement for pipeline integrity assessment.",
+    "evidence": "ROSEN describes using historical inspection data to estimate pipe condition. The contract does not establish detection accuracy.",
+    "check": "Compare predicted defects with field verification and account for site selection.",
+    "sources": [
+      "https://www.rosen-group.com/en/media-and-events/news-and-media/press-release/amber-grid-awards-three-year-contract-for-nipa-integrity-service",
+      "https://contenthub.rosen-group.com/api/public/content/aad7ce112f2042c3ac5100859840b8a2?v=714b2d27#page=1",
+      "https://ambergrid.lt/amber-grid-ir-inzinerijos-milzine-rosen-pradeda-treju-metu-bendradarbiavima-veikloje-idiegs-tarptautini-apdovanojima-pelniusia-inovacija/1343"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Novi Labs · Novi Insights",
+    "topic": 4,
+    "stage": "platform",
+    "tags": "PS",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Forecasting early production",
+    "summary": "Novi Labs compared six-month forecasts for young Permian wells with Arps decline curves.",
+    "evidence": "The reported reductions in mean absolute percentage error were 3.9 percentage points in Midland and 3.3 in Delaware.",
+    "check": "Repeat the comparison on whole pads held out from training.",
+    "sources": [
+      "https://novilabs.com/news/novi-labs-releases-automated-pdp-forecasts/",
+      "https://novilabs.com/resources/urtec-2024-enhancing-production-forecasting-accuracy-a-machine-learning-approach-in-the-permian-basin/",
+      "https://novilabs.com/resources/webinar-whats-upton-growth-outside-midland-county/"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "CMG · CMOST",
+    "topic": 4,
+    "stage": "platform",
+    "tags": "SI",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Comparing simulation runs",
+    "summary": "CMOST helps engineers match production history and explore uncertainty.",
+    "evidence": "A simulated improvement depends on the baseline model, horizon and constraints.",
+    "check": "Rerun the leading plans in the full simulator.",
+    "sources": [
+      "https://www.cmgl.ca/solutions/software/cmost/",
+      "https://www.cmgl.ca/resources/how-cmg-reduced-co%E2%82%82-storage-simulation-times-by-up-to-80-while-preserving-area-of-review-accuracy-full/",
+      "https://www.cmgl.ca/resources/optimizing-deepwater-production-systems-a-petronas-case-study-using-coflow-and-cmost-full/"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Tachyus · Aqueon",
+    "topic": 4,
+    "stage": "field",
+    "tags": "PS",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Optimizing water injection",
+    "summary": "Tachyus describes combining machine learning and reservoir physics to compare waterflood plans.",
+    "evidence": "Its case examines lower fresh water injection while maintaining oil production. SLB’s acquisition is a separate event.",
+    "check": "Report total water, fresh water and oil over the same period.",
+    "sources": [
+      "https://www.slb.com/newsroom/updates/2026/2026-0528-slb-tachyus-update",
+      "https://www.tachyus.com/projects/optimizing-a-waterflood-using-a-combination-of-machine-learning-and-reservoir-physics.-a-field-application-for-reducing-fresh-water-injection-with-no-impact-on-oil-production-and-improved-carbon-intensity",
+      "https://investorcenter.slb.com/static-files/446a7319-9ca3-495a-83fb-c8afed1f7ebc#page=7"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "SLB Petrel · Property Modeling",
+    "topic": 4,
+    "stage": "demo",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Modeling rock properties",
+    "summary": "Petrel supports machine learning workflows for estimating reservoir properties.",
+    "evidence": "An inferred property between wells carries uncertainty even when the model fits the available logs.",
+    "check": "Reserve wells for validation and compare errors by facies.",
+    "sources": [
+      "https://www.slb.com/videos/machine-learning-ml-property-modeling"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Impronta IT · UFO and Claude",
+    "topic": 4,
+    "stage": "demo",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Planning a Vaca Muerta development",
+    "summary": "Impronta IT demonstrated a scenario with 159 pads, 954 horizontal wells and six plants across 402 km².",
+    "evidence": "The layout for Bajo del Choique–La Invernada is a design option. The sources leave investment approval open.",
+    "check": "Delay plant startup in a test scenario and compare revised production.",
+    "sources": [
+      "https://es.linkedin.com/posts/impronta-it-s-a-_conexplo26-vacamuerta-ufo-activity-7506683497395163138-AZHK",
+      "https://infoenergia.ar/vaca-muerta-incorpora-inteligencia-artificial-conversacional-para-optimizar-el-diseno-de-proyectos-no-convencionales/"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Halliburton · Agile Asset Management",
+    "topic": 4,
+    "stage": "release",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Reviewing development decisions",
+    "summary": "Halliburton describes comparing field development options in Agile Asset Management.",
+    "evidence": "Aker BP’s 50% reduction in time to first oil is a target. The announcement gives no measured project reduction.",
+    "check": "Agree on the start event, scope and comparison projects.",
+    "sources": [
+      "https://halliburton.com/en/about-us/press-release/halliburton-introduces-agile-asset-management-accelerate-capital-investment-decisions"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "SLB Petrel · Raster Digitization",
+    "topic": 5,
+    "stage": "demo",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Digitizing scanned well logs",
+    "summary": "Petrel extracts curves from raster log images.",
+    "evidence": "The result depends on depth ticks, line crossings and scale changes in the original image.",
+    "check": "Retain the scan and mark unreadable intervals.",
+    "sources": [
+      "https://www.slb.com/videos/machine-learning-ml-raster-digitization"
+    ]
+  },
+  {
+    "id": 27,
+    "name": "TGS · Seismic Foundation Model",
+    "topic": 5,
+    "stage": "project",
+    "tags": "P",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Training a seismic model",
+    "summary": "TGS announced a multi-year seismic foundation model contract with an unnamed international oil company.",
+    "evidence": "A separate experiment used 20 TB of seismic data and 1.8 billion trainable parameters. The contract does not identify its delivered architecture.",
+    "check": "Check survey overlap between training and evaluation.",
+    "sources": [
+      "https://www.tgs.com/press-releases/tgs-awarded-multi-year-ai-seismic-foundation-model-contract",
+      "https://www.tgs.com/hubfs/EAGE%202025/EAGE2025_Advances%20in%20Scaling%20and%20Architecture%20of%203D%20Foundation%20Models%20for%20Seismic%20Data.pdf#page=1"
+    ]
+  },
+  {
+    "id": 28,
+    "name": "SLB Tela · Geological Analog Search",
+    "topic": 5,
+    "stage": "demo",
+    "tags": "PS",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Finding geological analogs",
+    "summary": "Tela helps geoscientists search for geological analogs.",
+    "evidence": "An analogous structure can suggest a hypothesis. Local data determine whether it applies to the target.",
+    "check": "Verify depositional setting, scale and source interpretation.",
+    "sources": [
+      "https://www.slb.com/products-and-services/delivering-digital-at-scale/software/tela/tela-catalog/tela-agentic-ai-assistant-for-geological-analog-search"
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Eliis · PaleoScan AI GeoSeg",
+    "topic": 5,
+    "stage": "demo",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Extracting geobodies",
+    "summary": "PaleoScan AI GeoSeg identifies geological objects in seismic volumes.",
+    "evidence": "The supplier demonstrates channel extraction using upper and lower bounding surfaces.",
+    "check": "Move one surface and measure the resulting change in geometry.",
+    "sources": [
+      "https://eliis-geo.com/events/ai-geoseg-to-create-geobodies-based-on-channel-complexes-with-top-and-base-surfaces-for-isoproportional-examination/",
+      "https://eliis-geo.com/patch-release-paleoscan-2026-2-1-now-available/"
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Geoteric · AI Faults and Stratum",
+    "topic": 5,
+    "stage": "release",
+    "tags": "PS",
+    "added": false,
+    "supportsTuning": true,
+    "task": "Mapping faults",
+    "summary": "Geoteric provides fault interpretation tools and supports local fine-tuning.",
+    "evidence": "A model that matches most of a fault surface can still miss a crossing at a planned well.",
+    "check": "Compare predicted crossings with interpretations withheld from adaptation.",
+    "sources": [
+      "https://www.geoteric.com/ai",
+      "https://blog.geoteric.com/latest/software-release-exploration-scaled-up-development-de-risked-with-geoteric-2026.2",
+      "https://blog.geoteric.com/latest/geoteric-stratum-finetuning-addition"
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Gazprom Neft · O1L",
+    "topic": 6,
+    "stage": "field",
+    "tags": "PFS",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Reading engineering documents",
+    "summary": "Gazprom Neft describes O1L as a model for searching documents, extracting data from images and comparing tables.",
+    "evidence": "Press accounts report 95% accuracy without enough detail to reproduce an evaluation for a specific task.",
+    "check": "Score retrieval, extraction and reasoning separately.",
+    "sources": [
+      "https://yamal1.ru/novosti/2026/12/07/ii-model-o1l-reshaet-zadachi-neftegazovoy-otrasli-s-tochnost-95/",
+      "https://itrussia.media/ru/article/ii-model-gazprom-nefti-dostigla-95-protsentnoy-to-01-12-2026"
+    ]
+  },
+  {
+    "id": 33,
+    "name": "ADNOC and AIQ · ENERGYai",
+    "topic": 6,
+    "stage": "project",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Supporting seismic interpretation",
+    "summary": "AIQ and ADNOC describe a trial of ENERGYai followed by plans for wider deployment.",
+    "evidence": "AIQ reports a 70% increase in precision in a two-field test. The absolute precision and number of missed features remain unclear.",
+    "check": "Request the baseline, matching rule and blind evaluation set.",
+    "sources": [
+      "https://aiq.ae/newsroom/adnoc-and-aiq-successfully-complete-trial-phase-of-agentic-ai-solution/",
+      "https://aiq.ae/newsroom/aiq-and-slb-to-advance-development-and-deployment-of-agentic-ai-solution-across-adnoc-s-subsurface-operations/"
+    ]
+  },
+  {
+    "id": 34,
+    "name": "SLB Tela · Production Analytics Advisor",
+    "topic": 6,
+    "stage": "platform",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Investigating a production change",
+    "summary": "Tela’s Production Analytics Advisor helps engineers examine well performance.",
+    "evidence": "A rate change can coincide with a correction, downtime or a facility constraint.",
+    "check": "Check the source readings and compare conditions across the network.",
+    "sources": [
+      "https://www.slb.com/products-and-services/delivering-digital-at-scale/software/tela/tela-catalog/tela-agentic-ai-assistant-for-production-analytics-advisor",
+      "https://www.slb.com/newsroom/features/2026/2026-0319-optisite-optiflow-feature"
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Enverus ONE · Vera",
+    "topic": 6,
+    "stage": "release",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Evaluating an expenditure",
+    "summary": "Enverus ONE combines general models with Vera to support energy workflows such as reviewing an authorization for expenditure.",
+    "evidence": "A cost comparison depends on the wells selected and the adjustments applied.",
+    "check": "Retain the well list, design assumptions and cost basis.",
+    "sources": [
+      "https://www.enverus.com/newsroom/enverus-one-is-live-the-governed-ai-platform-built-for-the-energy-industry/"
+    ]
+  },
+  {
+    "id": 36,
+    "name": "Siemens · Eigen Engineering Agent",
+    "topic": 6,
+    "stage": "release",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Preparing control system engineering work",
+    "summary": "Siemens describes its Eigen Engineering Agent for process industry projects in SIMATIC PCS 7.",
+    "evidence": "The release describes engineering assistance. Runtime control of a plant would require separate evidence.",
+    "check": "Compare the proposed change with the revision an engineer approved.",
+    "sources": [
+      "https://press.siemens.com/global/es/node/7505"
+    ]
+  },
+  {
+    "id": 59,
+    "name": "Aramco · aramcoMETABRAIN",
+    "topic": 6,
+    "stage": "field",
+    "tags": "P",
+    "added": true,
+    "supportsTuning": false,
+    "task": "Searching operator knowledge",
+    "summary": "Aramco described a 70-billion-parameter industrial language model in use at LEAP 2025.",
+    "evidence": "The same speech described a larger model under development. Check which version produced the answer.",
+    "check": "Trace an engineering recommendation to a dated internal record.",
+    "sources": [
+      "https://americas.aramco.com/en/news-media/news/2026/ceraweek-2026",
+      "https://singapore.aramco.com/en/news-media/news/2025/remarks-by-ahmad-al-khowaiter-at-leap-2025"
+    ]
+  },
+  {
+    "id": 38,
+    "name": "Seeq Intelligence · MCP Server",
+    "topic": 7,
+    "stage": "trial",
+    "tags": "I",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Calling time-series tools",
+    "summary": "Seeq’s MCP server connects assistants to analysis tools.",
+    "evidence": "The documentation specifies early access and a Seeq Intelligence license. A platform release alone does not establish server access.",
+    "check": "List the tools exposed to each user and check the scope of the result.",
+    "sources": [
+      "https://support.seeq.com/latest/cloud/mcp-server",
+      "https://www.seeq.com/resources/press-releases/introducing-seeq-intelligence/"
+    ]
+  },
+  {
+    "id": 39,
+    "name": "Corva MCP",
+    "topic": 7,
+    "stage": "demo",
+    "tags": "I",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Connecting an assistant to Corva",
+    "summary": "Corva demonstrates access to well data through MCP.",
+    "evidence": "A separate demonstration of an operator’s predictive model does not establish that MCP ran the model or issued rig commands.",
+    "check": "Record the caller, operation and resulting job ID.",
+    "sources": [
+      "https://www.corva.ai/?p=5530",
+      "https://www.corva.ai/blog/corvacon-nexus"
+    ]
+  },
+  {
+    "id": 40,
+    "name": "SLB Olga Online",
+    "topic": 7,
+    "stage": "field",
+    "tags": "I",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Monitoring multiphase flow",
+    "summary": "SLB describes Olga Online supporting production surveillance at Johan Sverdrup during Phase 2.",
+    "evidence": "The Phase 3 agreement extends monitoring. It has a different scope from the earlier field deployment.",
+    "check": "Align modeled and measured pressures by location, time and reference.",
+    "sources": [
+      "https://www.slb.com/newsroom/features/2026/2026-0916-slb-equinor-johan-sverdrup"
+    ]
+  },
+  {
+    "id": 41,
+    "name": "Applied Computing · Orbital",
+    "topic": 7,
+    "stage": "release",
+    "tags": "SI",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Simulating plant behavior",
+    "summary": "Applied Computing describes Orbital as a model of how a plant responds to operating changes.",
+    "evidence": "The product announcement and partnerships describe capabilities. A field result requires a measured comparison.",
+    "check": "Test a feed change against observations outside the training period.",
+    "sources": [
+      "https://appliedcomputing.com/newsroom/orbital-world-model",
+      "https://appliedcomputing.com/research-and-insights/world-model-part-2-inside-the-world-model",
+      "https://www.seeq.com/resources/press-releases/seeq-and-applied-computing-partner-to-advance-industrial-ai-for-energy-operations/"
+    ]
+  },
+  {
+    "id": 42,
+    "name": "KBC · Petro-SIM 7.7",
+    "topic": 7,
+    "stage": "release",
+    "tags": "I",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Building hybrid process models",
+    "summary": "KBC’s Petro-SIM 7.7 includes an ML Utility Hub for generating synthetic data and training hybrid models.",
+    "evidence": "The release does not establish which plant models customers trained or deployed.",
+    "check": "Compare results with the underlying process simulation on a new operating regime.",
+    "sources": [
+      "https://www.kbc.global/about/news/petro-sim-7.7-advances-process-simulation-with-ai/ml-enabled-hybrid-modeling/"
+    ]
+  },
+  {
+    "id": 43,
+    "name": "ANYbotics · ANYmal X and Shift",
+    "topic": 8,
+    "stage": "trial",
+    "tags": "SI",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Inspecting offshore equipment",
+    "summary": "ANYmal X collects inspection data on industrial routes. Shift organizes the observations.",
+    "evidence": "ANYbotics describes a test at Valhall with Aker BP and Cognite. The robot and the inspection platform perform different tasks.",
+    "check": "Check route coverage, asset identity and human confirmation of findings.",
+    "sources": [
+      "https://www.anybotics.com/news/anymal-x-launch/",
+      "https://www.anybotics.com/news/anybotics-shift-launch/",
+      "https://www.anybotics.com/news/anymal-closes-the-remote-inspection-loop-with-aker-bp-and-cognite/"
+    ]
+  },
+  {
+    "id": 44,
+    "name": "AIQ · RoboWell",
+    "topic": 8,
+    "stage": "field",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Managing lift gas",
+    "summary": "AIQ reports an initial RoboWell deployment on ten wells at NASR.",
+    "evidence": "The vendor’s figure of up to 30% concerns optimization of gas lift consumption. Oil production requires a separate measure.",
+    "check": "Compare gas injected per unit of produced liquid under similar network constraints.",
+    "sources": [
+      "https://aiq.ae/our-models/production/robowell/",
+      "https://aiq.ae/newsroom/aiq-and-siemens-energy-announce-collaboration-to-advance-autonomous-digital-capabilities-for-energy-process-industries/",
+      "https://aiq.ae/newsroom/adnoc-deploys-aiq-s-world-first-robowell-ai-solution-in-offshore-operations/",
+      "https://aiq.ae/case-studies/robowell-autonomous-well-operations/"
+    ]
+  },
+  {
+    "id": 45,
+    "name": "Ambyint · InfinityPL",
+    "topic": 8,
+    "stage": "field",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Adjusting plunger lift",
+    "summary": "Ambyint describes autonomous setpoint changes for plunger-lift wells at Encino Energy.",
+    "evidence": "The supplier reports 344 wells on the platform and a 7% improvement in annual production decline for a pilot group versus manual optimization.",
+    "check": "Ask for the pilot size, comparison wells and definition of decline.",
+    "sources": [
+      "https://www.ambyint.com/case-studies/enhancing-efficiency-and-sustainability-ambyints-infinitypl-drives-measurable-gains-for-encino-energy",
+      "https://www.ngif.ca/ambyint-to-deploy-ai-driven-methane-reduction-for-canadas-oil-and-gas-wells-with-ngif-accelerator-support/"
+    ]
+  },
+  {
+    "id": 46,
+    "name": "SLB Neuro · Autonomous Geosteering",
+    "topic": 8,
+    "stage": "field",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Updating a well path",
+    "summary": "SLB reports 25 autonomous trajectory changes in a 2,392 ft lateral for Shaya Ecuador.",
+    "evidence": "The reported decision time ends before a survey can confirm the physical response.",
+    "check": "Compare the target, command and subsequent directional survey on one depth reference.",
+    "sources": [
+      "https://investorcenter.slb.com/static-files/7045f96e-ee28-4096-934c-49eb4b37e66f#page=15",
+      "https://www.slb.com/newsroom/press-release/2024/slb-adds-ai-geosteering",
+      "https://investorcenter.slb.com/news-releases/news-release-details/slb-adds-ai-driven-geosteering-its-autonomous-drilling-solutions/"
+    ]
+  },
+  {
+    "id": 47,
+    "name": "Imubit · DLPC",
+    "topic": 8,
+    "stage": "field",
+    "tags": "S",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Optimizing refinery yields",
+    "summary": "Imubit describes a controller changing coil outlet temperature while an operator holds feed rate constant.",
+    "evidence": "A Canadian refinery case reports average catalytic gasoline yield of 53.6% at baseline and 54.2% under control.",
+    "check": "Compare the full product slate using consistent prices and feed assumptions.",
+    "sources": [
+      "https://imubit.com/blog/answering-the-important-questions",
+      "https://tiche.org/wp-content/uploads/2026/07/D2_11.50_Imubit_Abstract.pdf#page=1",
+      "https://insight.imubit.com/hubfs/Marketing%20Collateral/FCC_CaseStudy_8%20%281%29.pdf?hsLang=en#page=1"
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Yokogawa · CENTUM R7.02",
+    "topic": 8,
+    "stage": "release",
+    "tags": "SI",
+    "added": false,
+    "supportsTuning": false,
+    "task": "Estimating and controlling process variables",
+    "summary": "Yokogawa’s CENTUM R7.02 announcement separates AI Estimation from AI Control.",
+    "evidence": "A soft sensor estimates a value from other inputs. A control action requires an accepted command.",
+    "check": "Check estimates against samples and commands against independent feedback.",
+    "sources": [
+      "https://www.yokogawa.com/mea/news/press-releases/2026/2026-11-17/"
+    ]
+  }
+]

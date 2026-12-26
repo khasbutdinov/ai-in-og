@@ -1,0 +1,108 @@
+{
+  "navigation": [
+    {
+      "key": "home",
+      "label": "Overview",
+      "description": "Highlights and recent research"
+    },
+    {
+      "key": "weekly",
+      "label": "Weekly Intelligence",
+      "description": "Weekly reading list and key findings"
+    },
+    {
+      "key": "ai",
+      "label": "AI & LLM",
+      "description": "Agents, retrieval and MCP"
+    },
+    {
+      "key": "upstream",
+      "label": "Upstream",
+      "description": "Drilling, completions and production"
+    },
+    {
+      "key": "argentina",
+      "label": "Argentina",
+      "description": "Vaca Muerta and YPF projects"
+    },
+    {
+      "key": "industrial",
+      "label": "Industrial Data",
+      "description": "WITSML, time series and quality"
+    },
+    {
+      "key": "twins",
+      "label": "Digital Twins",
+      "description": "3D assets and simulation"
+    },
+    {
+      "key": "technology",
+      "label": "Technology Radar",
+      "description": "Products and interactive map"
+    },
+    {
+      "key": "research",
+      "label": "Research Library",
+      "description": "All eight reports and downloads"
+    },
+    {
+      "key": "labs",
+      "label": "Labs",
+      "description": "Five exercises and a technology map"
+    },
+    {
+      "key": "methodology",
+      "label": "Methodology",
+      "description": "Sources and evaluation criteria"
+    },
+    {
+      "key": "about",
+      "label": "About",
+      "description": "Why we examine field evidence"
+    }
+  ],
+  "labTitles": {
+    "0": "Technology map · 60 examples",
+    "4": "Compare two decline curves",
+    "5": "Measure seismic overlap",
+    "6": "Check an agent’s water cut calculation",
+    "7": "Identify the right pump",
+    "8": "Trace a setpoint change"
+  },
+  "about": "AI in OG examines how oil and gas engineers use AI, what the field evidence shows and what to test before a pilot.",
+  "featured": {
+    "report": 5,
+    "description": "At Tern, geoscientists compared fault interpretations along an existing well. Where did the interpretations differ?"
+  },
+  "issue": "Issue 01",
+  "methodology": {
+    "lead": "For each claim, identify the source, asset, operating period and comparison. Label estimates and simulations. State what the evidence leaves open.",
+    "steps": [
+      [
+        "01 · Source",
+        "The maintenance report links to the AspenTech case study on YPF. It describes two separate incidents. The account comes from the software vendor."
+      ],
+      [
+        "02 · Equipment",
+        "One incident involved a catalytic cracking air blower. The other involved a lubricating oil system in a hydrocracking unit. Treat each as a separate record."
+      ],
+      [
+        "03 · Signal",
+        "The blower showed a change in vibration. In the hydrocracker, the warning concerned rising bearing and oil temperatures. The crew found the stuck valve during maintenance."
+      ],
+      [
+        "04 · Comparison",
+        "AspenTech estimates that conventional monitoring would have detected the blower anomaly six months later. The case study gives no comparable lead time for the valve."
+      ],
+      [
+        "05 · Missing evidence",
+        "To evaluate component diagnosis, request the original alert with its timestamp. A later repair record identifies the fault but cannot establish what the model identified at the time."
+      ]
+    ]
+  },
+  "collection": [
+    "Oil-Gas-AI-8-Topics.pdf",
+    "Oil-Gas-AI-Guide-2026-12-17.pdf",
+    "Oil-Gas-AI-Radar-2026-12-17.xlsx"
+  ]
+}

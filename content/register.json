@@ -1,0 +1,564 @@
+[
+  {
+    "id": "01",
+    "name": "EnRG-LLM",
+    "stage": "License",
+    "domain": "Knowledge",
+    "delivery": "License",
+    "team": "SPE · i2k Connect · Aramco",
+    "method": "LLM fine-tuning",
+    "mapId": 31,
+    "sources": [
+      "https://jpt.spe.org/energizing-tomorrow-spe-and-ai",
+      "https://huggingface.co/enrgllm",
+      "https://i2kconnect.com/domain-specific-llm-for-oil-and-gas-explained-in-spe-webinar/"
+    ]
+  },
+  {
+    "id": "02",
+    "name": "aramcoMETABRAIN",
+    "stage": "Operator report",
+    "domain": "Knowledge",
+    "delivery": "Internal",
+    "team": "Saudi Aramco",
+    "method": "Industrial language model",
+    "mapId": 59,
+    "sources": [
+      "https://americas.aramco.com/en/news-media/news/2026/ceraweek-2026",
+      "https://singapore.aramco.com/en/news-media/news/2025/remarks-by-ahmad-al-khowaiter-at-leap-2025",
+      "https://www.aramco.com/en/news-media/speeches/2026/remarks-by-ahmad-o-al-khowaiter-at-leap-2026"
+    ]
+  },
+  {
+    "id": "03",
+    "name": "Kunlun",
+    "stage": "Program update",
+    "domain": "Platforms",
+    "delivery": "Corporate",
+    "team": "CNPC · China Mobile · Huawei · iFLYTEK",
+    "method": "Language, vision and multimodal models",
+    "task": "Coordinating industry models",
+    "summary": "CNPC’s Kunlun program includes language, vision and multimodal models.",
+    "evidence": "Xinhua reported 152 applications across the program. The figure includes refining and management workflows.",
+    "check": "Identify the specific model and task before evaluating performance.",
+    "sources": [
+      "https://www.news.cn/energy/20260720/84daa84f41ac48b98f675b5fc12b2764/c.html",
+      "https://www.nea.gov.cn/20250530/9431f59ac81f49c1a3839d7e066c4073/c.html"
+    ]
+  },
+  {
+    "id": "04",
+    "name": "O1L",
+    "stage": "Press report",
+    "domain": "Knowledge",
+    "delivery": "Internal",
+    "team": "Gazprom Neft",
+    "method": "Domain adaptation",
+    "mapId": 32,
+    "sources": [
+      "https://yamal1.ru/novosti/2026/12/07/ii-model-o1l-reshaet-zadachi-neftegazovoy-otrasli-s-tochnost-95/",
+      "https://itrussia.media/ru/article/ii-model-gazprom-nefti-dostigla-95-protsentnoy-to-01-12-2026",
+      "https://itrussia.media/ru/article/v-rossii-sozdana-neyroset-dlya-neftyanoy-otrasli-04-12-2026"
+    ]
+  },
+  {
+    "id": "05",
+    "name": "Enverus ONE / Vera",
+    "stage": "Release",
+    "domain": "Analytics",
+    "delivery": "Product",
+    "team": "Enverus",
+    "method": "Language and energy models",
+    "mapId": 35,
+    "sources": [
+      "https://www.enverus.com/newsroom/enverus-one-is-live-the-governed-ai-platform-built-for-the-energy-industry/",
+      "https://www.enverus.com/products/ai/one/",
+      "https://www.enverus.com/newsroom/enverus-one-delivers-new-ai-capabilities-turning-complex-questions-into-power-market-decision-ready-insights/"
+    ]
+  },
+  {
+    "id": "06",
+    "name": "ENERGYai",
+    "stage": "Trial and contract",
+    "domain": "Geology",
+    "delivery": "Corporate",
+    "team": "AIQ · ADNOC · G42 · Microsoft",
+    "method": "Agents and language models",
+    "mapId": 33,
+    "sources": [
+      "https://aiq.ae/newsroom/adnoc-and-aiq-successfully-complete-trial-phase-of-agentic-ai-solution/",
+      "https://aiq.ae/newsroom/aiq-announces-340-million-contract-for-large-scale-deployment-of-agentic-ai-across-adnoc-operations/",
+      "https://aiq.ae/newsroom/aiq-and-slb-to-advance-development-and-deployment-of-agentic-ai-solution-across-adnoc-s-subsurface-operations/",
+      "https://stockanalysis.com/quote/adx/PRESIGHT/transcripts/729109-q3-2026/"
+    ]
+  },
+  {
+    "id": "07",
+    "name": "TGS Seismic Foundation Model",
+    "stage": "Contract",
+    "domain": "Seismic",
+    "delivery": "Service",
+    "team": "TGS",
+    "method": "Seismic foundation model",
+    "mapId": 27,
+    "sources": [
+      "https://www.tgs.com/press-releases/tgs-awarded-multi-year-ai-seismic-foundation-model-contract",
+      "https://www.tgs.com/hubfs/EAGE%202025/EAGE2025_Advances%20in%20Scaling%20and%20Architecture%20of%203D%20Foundation%20Models%20for%20Seismic%20Data.pdf"
+    ]
+  },
+  {
+    "id": "08",
+    "name": "Techlog / Tela Log Prediction",
+    "stage": "Demonstration",
+    "domain": "Logging",
+    "delivery": "Product",
+    "team": "SLB",
+    "method": "Well log foundation model",
+    "mapId": 26,
+    "sources": [
+      "https://www.slb.com/videos/tela-in-techlog-software---log-prediction",
+      "https://www.slb.com/products-and-services/delivering-digital-at-scale/software/techlog-wellbore-software/techlog-wellbore-software-ai-import-and-log-prediction"
+    ]
+  },
+  {
+    "id": "09",
+    "name": "Tela / Geological Analog Search",
+    "stage": "Demonstration",
+    "domain": "Seismic",
+    "delivery": "Product",
+    "team": "SLB",
+    "method": "Geological analog search",
+    "mapId": 28,
+    "sources": [
+      "https://www.slb.com/products-and-services/delivering-digital-at-scale/software/tela/tela-catalog/tela-agentic-ai-assistant-for-geological-analog-search",
+      "https://www.slb.com/products-and-services/delivering-digital-at-scale/software/tela"
+    ]
+  },
+  {
+    "id": "10",
+    "name": "Aqueon",
+    "stage": "Field case",
+    "domain": "Development",
+    "delivery": "Product",
+    "team": "Tachyus · SLB",
+    "method": "Reservoir physics and machine learning",
+    "mapId": 21,
+    "sources": [
+      "https://www.slb.com/newsroom/updates/2026/2026-0528-slb-tachyus-update",
+      "https://investorcenter.slb.com/static-files/b5738fb2-b121-489f-b699-0238f706e554",
+      "https://www.tachyus.com/projects/optimizing-a-waterflood-using-a-combination-of-machine-learning-and-reservoir-physics.-a-field-application-for-reducing-fresh-water-injection-with-no-impact-on-oil-production-and-improved-carbon-intensity"
+    ]
+  },
+  {
+    "id": "11",
+    "name": "Novi Insights / PDP Forecasts",
+    "stage": "Demonstration",
+    "domain": "Production forecast",
+    "delivery": "Product",
+    "team": "Novi Labs",
+    "method": "Autoregressive forecasting",
+    "mapId": 19,
+    "sources": [
+      "https://novilabs.com/resources/webinar-whats-upton-growth-outside-midland-county/",
+      "https://novilabs.com/news/novi-labs-releases-automated-pdp-forecasts/",
+      "https://novilabs.com/resources/urtec-2024-enhancing-production-forecasting-accuracy-a-machine-learning-approach-in-the-permian-basin/",
+      "https://jpt.spe.org/twa/ai-in-action-how-ai-and-digital-technology-companies-are-reshaping-oilfield-operations"
+    ]
+  },
+  {
+    "id": "12",
+    "name": "Well placement agent",
+    "stage": "Press report",
+    "domain": "Development",
+    "delivery": "Internal",
+    "team": "Gazprom Neft",
+    "method": "Well placement",
+    "task": "Generating candidate well locations",
+    "summary": "Reports describe a Gazprom Neft planning agent generating up to 1,000 candidate well designs per hour.",
+    "evidence": "The candidate count does not show how many locations passed engineering review.",
+    "check": "Apply spacing, collision and surface constraints to the candidates.",
+    "sources": [
+      "https://neftegaz.ru/news/tsifrovizatsiya/921611-gazprom-neft-vnedrila-ii-agenta-dlya-uskorennogo-proektirovaniya-skvazhin/"
+    ]
+  },
+  {
+    "id": "13",
+    "name": "UFO + Claude",
+    "stage": "Demonstration",
+    "domain": "Development",
+    "delivery": "Product",
+    "team": "Impronta IT · Anthropic",
+    "method": "Language model and optimizer",
+    "mapId": 23,
+    "sources": [
+      "https://infoenergia.ar/vaca-muerta-incorpora-inteligencia-artificial-conversacional-para-optimizar-el-diseno-de-proyectos-no-convencionales/",
+      "https://es.linkedin.com/posts/impronta-it-s-a-_conexplo26-vacamuerta-ufo-activity-7506683497395163138-AZHK"
+    ]
+  },
+  {
+    "id": "14",
+    "name": "Genesis + tNavigator",
+    "stage": "Announcement",
+    "domain": "Development",
+    "delivery": "Product",
+    "team": "AIQ · Rock Flow Dynamics",
+    "method": "Agents and simulation",
+    "task": "Connecting an assistant to a simulator",
+    "summary": "AIQ and Rock Flow Dynamics announced plans to integrate tNavigator with Genesis.",
+    "evidence": "The announcement describes intended integration. Available tools depend on the installed version.",
+    "check": "Check permissions and whether an engineer can reproduce the run.",
+    "sources": [
+      "https://aiq.ae/newsroom/aiq-to-integrate-rock-flow-dynamics-tnavigator-into-genesis-ai-native-energy-operating-system/"
+    ]
+  },
+  {
+    "id": "15",
+    "name": "Corva 4.0 / Ask Corva",
+    "stage": "Demonstration",
+    "domain": "Drilling data",
+    "delivery": "Product",
+    "team": "Corva",
+    "method": "Retrieval and analysis",
+    "task": "Reviewing drilling data",
+    "summary": "Corva describes answering questions about drilling data and showing the records used.",
+    "evidence": "YPF’s renewed agreement covers several workflows. It does not establish use of every feature at each rig.",
+    "check": "Inspect the source, time window and calculation behind an answer.",
+    "sources": [
+      "https://www.corva.ai/blog/corvacon-nexus",
+      "https://www.corva.ai/blog/ypf-corva-real-time-well-construction",
+      "https://jpt.spe.org/twa/ai-in-action-how-ai-and-digital-technology-companies-are-reshaping-oilfield-operations",
+      "https://www.corva.ai/"
+    ]
+  },
+  {
+    "id": "16",
+    "name": "Predictive Drilling",
+    "stage": "Field case",
+    "domain": "Drilling",
+    "delivery": "Product",
+    "team": "Corva",
+    "method": "Drilling optimization",
+    "mapId": 9,
+    "sources": [
+      "https://www.corva.ai/blog/a-year-of-firsts-for-corva-predictive-drilling",
+      "https://www.corva.ai/case-studies/predictive-drilling-enables-mile-a-day-performance-in-the-middle-east"
+    ]
+  },
+  {
+    "id": "17",
+    "name": "DrillOps / RTOC",
+    "stage": "Operator project",
+    "domain": "Drilling data",
+    "delivery": "Product",
+    "team": "SLB · ADNOC",
+    "method": "Real-time drilling analytics",
+    "task": "Monitoring drilling operations",
+    "summary": "SLB describes using DrillOps with ADNOC’s real-time operations center.",
+    "evidence": "Remote visibility and authority to issue a command require different evidence.",
+    "check": "Match a rig event with the response recorded at the center.",
+    "sources": [
+      "https://www.slb.com/newsroom/updates/2026/2026-0804-slb-adnoc-rtoc",
+      "https://investorcenter.slb.com/news-releases/news-release-details/slb-announces-third-quarter-2026-results"
+    ]
+  },
+  {
+    "id": "18",
+    "name": "LOGIX Automated Geosteering",
+    "stage": "Field case",
+    "domain": "Geosteering",
+    "delivery": "Service",
+    "team": "Halliburton",
+    "method": "Geosteering and automation",
+    "task": "Connecting interpretation and rig control",
+    "summary": "Halliburton reports using LOGIX with EarthStar and Sekal DrillTronics in Guyana.",
+    "evidence": "The account describes integration across subsurface interpretation and rig automation.",
+    "check": "Identify which component generated each change and who could override it.",
+    "sources": [
+      "https://www.halliburton.com/en/about-us/press-release/exxonmobil-halliburton-worlds-first-fully-closed-loop-automated-well-placement-guyana",
+      "https://www.halliburton.com/en/about-us/press-release/halliburton-sets-standard-digital-operations-logix-automated-geosteering"
+    ]
+  },
+  {
+    "id": "19",
+    "name": "Neuro Autonomous Geosteering",
+    "stage": "Field case",
+    "domain": "Geosteering",
+    "delivery": "Service",
+    "team": "SLB",
+    "method": "Autonomous geosteering",
+    "mapId": 46,
+    "sources": [
+      "https://investorcenter.slb.com/news-releases/news-release-details/slb-announces-third-quarter-2026-results",
+      "https://www.slb.com/newsroom/press-release/2024/slb-adds-ai-geosteering",
+      "https://investorcenter.slb.com/news-releases/news-release-details/slb-adds-ai-driven-geosteering-its-autonomous-drilling-solutions/"
+    ]
+  },
+  {
+    "id": "20",
+    "name": "Kantori",
+    "stage": "Field case",
+    "domain": "Drilling",
+    "delivery": "Service",
+    "team": "Baker Hughes",
+    "method": "Physics and AI",
+    "task": "Planning a sidetrack",
+    "summary": "Baker Hughes combines physics, rig data and AI in Kantori.",
+    "evidence": "An Egyptian project also used Corva for performance analysis and AutoTrak for steering.",
+    "check": "Separate planning time from drilling speed and total delivery time.",
+    "sources": [
+      "https://drillingcontractor.org/intelligent-scalable-digital-service-puts-industry-closer-to-autonomous-well-construction-78867",
+      "https://2026.otcnet.org/awards/spotlight-on-new-technology-award-program",
+      "https://www.corva.ai/case-studies/corva-and-baker-hughes-accelerate-well-delivery-in-high-collision-risk-conditions-with-integrated-drilling-optimization"
+    ]
+  },
+  {
+    "id": "21",
+    "name": "CleanSight",
+    "stage": "Field case",
+    "domain": "Drilling",
+    "delivery": "Service",
+    "team": "DrillDocs",
+    "method": "Computer vision",
+    "mapId": 10,
+    "sources": [
+      "https://www.drilldocs.com/about-us/",
+      "https://www.prnewswire.com/news-releases/drilldocs-and-aker-bp-asa-expand-deployment-of-computer-vision-technology-under-framework-technology-302801145.html"
+    ]
+  },
+  {
+    "id": "22",
+    "name": "CCL Anomaly Detection",
+    "stage": "Field case",
+    "domain": "Completion",
+    "delivery": "Product",
+    "team": "Corva",
+    "method": "Anomaly detection",
+    "mapId": 11,
+    "sources": [
+      "https://www.corva.ai/blog/webinar-rewind-ccl-anomaly-detection-in-practice",
+      "https://www.corva.ai/events/hftc-2026-corva-completions",
+      "https://www.corva.ai/blog/ypf-corva-real-time-well-construction"
+    ]
+  },
+  {
+    "id": "23",
+    "name": "FracPulse",
+    "stage": "Field case",
+    "domain": "Hydraulic fracturing",
+    "delivery": "Service",
+    "team": "Liberty Energy",
+    "method": "Telemetry analysis",
+    "mapId": 14,
+    "sources": [
+      "https://libertyenergy.com/wp-content/uploads/2026/01/DigitalEcosystem-Jan2026.pdf",
+      "https://investors.libertyenergy.com/~/media/Files/L/Liberty-Oilfield-IR-V3/financial-information/annual-report-and-10k-2025.pdf",
+      "https://libertyenergy.com/technology/maintenance-emissions/"
+    ]
+  },
+  {
+    "id": "24",
+    "name": "AiPSO",
+    "stage": "Operator report",
+    "domain": "Production",
+    "delivery": "Internal",
+    "team": "ADNOC · SLB · Cognite",
+    "method": "Machine learning and network data",
+    "mapId": 5,
+    "sources": [
+      "https://www.slb.com/newsroom/updates/2025/2025-adnoc-slb-aipso-update",
+      "https://adnoc.ae/media-center/news/2025/11/ADNOC-and-SLB-Launch-Transformative-AI-Powered-Solution-to-Boost-Upstream-Productivity"
+    ]
+  },
+  {
+    "id": "25",
+    "name": "RoboWell",
+    "stage": "Field deployment",
+    "domain": "Production",
+    "delivery": "Product",
+    "team": "AIQ",
+    "method": "Lift optimization",
+    "mapId": 44,
+    "sources": [
+      "https://aiq.ae/newsroom/aiq-and-siemens-energy-announce-collaboration-to-advance-autonomous-digital-capabilities-for-energy-process-industries/",
+      "https://aiq.ae/our-models/production/robowell/",
+      "https://aiq.ae/newsroom/adnoc-deploys-aiq-s-world-first-robowell-ai-solution-in-offshore-operations/",
+      "https://aiq.ae/case-studies/robowell-autonomous-well-operations/"
+    ]
+  },
+  {
+    "id": "26",
+    "name": "InfinityPL",
+    "stage": "Field pilot",
+    "domain": "Production",
+    "delivery": "Product",
+    "team": "Ambyint",
+    "method": "Cycle analysis and setpoint control",
+    "mapId": 45,
+    "sources": [
+      "https://www.ngif.ca/ambyint-to-deploy-ai-driven-methane-reduction-for-canadas-oil-and-gas-wells-with-ngif-accelerator-support/",
+      "https://www.ambyint.com/case-studies/enhancing-efficiency-and-sustainability-ambyints-infinitypl-drives-measurable-gains-for-encino-energy",
+      "https://www.ambyint.com/solutions/plunger-lift-optimization"
+    ]
+  },
+  {
+    "id": "27",
+    "name": "ForeSite / PetroVisor ESP Prediction",
+    "stage": "Field case",
+    "domain": "Production",
+    "delivery": "Product",
+    "team": "Weatherford",
+    "method": "Pump failure prediction",
+    "mapId": 13,
+    "sources": [
+      "https://www.weatherford.com/investor-relations/investor-news-and-events/news/news-article/?ItemID=18491",
+      "https://hs.weatherford.com/knowledge/what-is-the-electrical-submersible-pump-failure-prediction-package-in-petrovisor",
+      "https://accounts.eurekamag.com/research/110/391/110391013.php"
+    ]
+  },
+  {
+    "id": "28",
+    "name": "Leucipa / Lucy",
+    "stage": "Rollout and pilot",
+    "domain": "Production",
+    "delivery": "Product",
+    "team": "Baker Hughes",
+    "method": "Field analytics and generative AI",
+    "mapId": 6,
+    "sources": [
+      "https://www.expandenergy.com/2026/03/03/exe-announces-strategic-partnerships-to-strengthen-data-driven-operational/",
+      "https://www.marketscreener.com/news/baker-hughes-expand-energy-to-deploy-leucipaa-across-us-natural-gas-fields-ce7e5bdedd80f125",
+      "https://jpt.spe.org/artificial-lifts-new-adaptive-era"
+    ]
+  },
+  {
+    "id": "29",
+    "name": "Rod-pump optimization model",
+    "stage": "Field deployment",
+    "domain": "Production",
+    "delivery": "Internal",
+    "team": "CNPC · Research and Development Institute · Xinjiang Oilfield",
+    "method": "Contrastive learning and fine-tuning",
+    "mapId": 49,
+    "sources": [
+      "https://xjrb.ts.cn/xjrb/20260601/258471.html",
+      "https://www.news.cn/energy/20260720/84daa84f41ac48b98f675b5fc12b2764/c.html",
+      "https://www.kelamayi.com.cn/sy/bd/202607/t20260729_35699610.html",
+      "https://news.cnpc.com.cn/system/2026/04/15/030190061.shtml"
+    ]
+  },
+  {
+    "id": "30",
+    "name": "Cognite AI and Data Platform / NV-Tesseract",
+    "stage": "Project announcement",
+    "domain": "Reliability",
+    "delivery": "Product",
+    "team": "Cognite · NVIDIA",
+    "method": "Time-series model",
+    "mapId": 15,
+    "sources": [
+      "https://resources.cognite.com/en/company/newsroom/cognite-and-nvidia-operationalize-nv-tesseract-with-aker-bp-to-transform-industrial-anomaly",
+      "https://developer.nvidia.com/blog/?p=106736"
+    ]
+  },
+  {
+    "id": "31",
+    "name": "C3 AI Reliability",
+    "stage": "Field case",
+    "domain": "Reliability",
+    "delivery": "Product",
+    "team": "C3 AI",
+    "method": "Predictive maintenance",
+    "mapId": 16,
+    "sources": [
+      "https://www.c3.ai/news/c3-ai-and-shell-expand-collaboration-scaling-reliability-ai-deployment-across-global-asset-operations",
+      "https://www.c3.ai/news/shell-achieves-major-milestone-scales-artificial-intelligence-predictive-maintenance-to-10000-pieces-of-equipment-using-c3-ai"
+    ]
+  },
+  {
+    "id": "32",
+    "name": "NIPA / V-ILI",
+    "stage": "Contract",
+    "domain": "Pipelines",
+    "delivery": "Service",
+    "team": "ROSEN",
+    "method": "Pipeline condition prediction",
+    "mapId": 60,
+    "sources": [
+      "https://www.rosen-group.com/en/media-and-events/news-and-media/press-release/amber-grid-awards-three-year-contract-for-nipa-integrity-service",
+      "https://contenthub.rosen-group.com/api/public/content/aad7ce112f2042c3ac5100859840b8a2?v=714b2d27"
+    ]
+  },
+  {
+    "id": "33",
+    "name": "methaneML",
+    "stage": "Field case",
+    "domain": "Methane",
+    "delivery": "Product",
+    "team": "Project Canary",
+    "method": "SCADA-based emissions model",
+    "mapId": 57,
+    "sources": [
+      "https://www.linkedin.com/posts/projectcanary_methaneml-is-now-live-in-the-field-across-activity-7439702154048790529-SYvd",
+      "https://www.projectcanary.com/oil-gas/"
+    ]
+  },
+  {
+    "id": "34",
+    "name": "Imubit DLPC",
+    "stage": "Field case",
+    "domain": "Refinery",
+    "delivery": "Product",
+    "team": "Imubit",
+    "method": "Deep learning process control",
+    "mapId": 47,
+    "sources": [
+      "https://tiche.org/wp-content/uploads/2026/07/D2_11.50_Imubit_Abstract.pdf",
+      "https://imubit.com/blog/answering-the-important-questions",
+      "https://imubit.com/proof-from-production",
+      "https://insight.imubit.com/hubfs/Marketing%20Collateral/FCC_CaseStudy_8%20%281%29.pdf?hsLang=en#page=1"
+    ]
+  },
+  {
+    "id": "35",
+    "name": "Orbital",
+    "stage": "Release",
+    "domain": "Refinery",
+    "delivery": "Product",
+    "team": "Applied Computing",
+    "method": "Plant model",
+    "mapId": 41,
+    "sources": [
+      "https://appliedcomputing.com/newsroom/orbital-world-model",
+      "https://appliedcomputing.com/research-and-insights/ai-driven-process-optimisation"
+    ]
+  },
+  {
+    "id": "36",
+    "name": "Aspen Hybrid Models",
+    "stage": "Supplier report",
+    "domain": "Refinery",
+    "delivery": "Product",
+    "team": "Emerson · AspenTech",
+    "method": "Hybrid process models",
+    "task": "Forecasting refinery yields",
+    "summary": "Emerson describes deploying Aspen Hybrid Models with Aramco to predict refinery yields and product quality.",
+    "evidence": "The announced accuracy applies to selected units and targets. A plant-wide estimate needs a separate evaluation.",
+    "check": "Request errors by product, time window and operating regime.",
+    "sources": [
+      "https://www.emerson.com/en/corporate/news/2026/emerson-aramco-deploy-ai-solution-higher-refinery-yield-volume"
+    ]
+  },
+  {
+    "id": "37",
+    "name": "Petro-SIM 7.7 / ML Utility Hub",
+    "stage": "Release",
+    "domain": "Refinery",
+    "delivery": "Product",
+    "team": "KBC · Yokogawa",
+    "method": "Model development tools",
+    "mapId": 42,
+    "sources": [
+      "https://www.kbc.global/about/news/petro-sim-7.7-advances-process-simulation-with-ai/ml-enabled-hybrid-modeling/"
+    ]
+  }
+]

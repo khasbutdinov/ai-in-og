@@ -1,0 +1,42 @@
+{
+  "categories": {
+    "P": [
+      "Proprietary AI models",
+      "Model development",
+      "The supplier or operator describes developing a model. Check the training data and ownership of the underlying weights separately."
+    ],
+    "F": [
+      "Fine-tuned models",
+      "Fine-tuning",
+      "The source reports adapting a trained model to a specific task. The separate capability filter identifies software that supports local tuning."
+    ],
+    "S": [
+      "AI-powered software",
+      "Applied AI",
+      "The example describes a task such as flagging an anomaly, forecasting a rate or retrieving evidence."
+    ],
+    "I": [
+      "Industrial AI infrastructure",
+      "Infrastructure",
+      "Platforms, simulators and interfaces supply data or connect applications. A particular installation may use only physical models."
+    ]
+  },
+  "topics": [
+    "Production surveillance",
+    "Drilling and completions",
+    "Equipment reliability",
+    "Reservoir engineering and forecasting",
+    "Well logs and seismic interpretation",
+    "Language models and agents",
+    "Data platforms, MCP and digital twins",
+    "Autonomous operations"
+  ],
+  "stages": {
+    "field": "Field use",
+    "release": "Release or documentation",
+    "trial": "Pilot or early access",
+    "project": "Contract or implementation",
+    "demo": "Demonstration or simulation",
+    "platform": "Platform update"
+  }
+}
