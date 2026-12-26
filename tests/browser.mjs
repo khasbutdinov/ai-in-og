@@ -112,8 +112,9 @@ async function checkViewport(width, height, hosted) {
           height,
         );
       };
-      async function press(selector) {
-        const control = lab.locator(selector);
+      async function press(selector, index = 0) {
+        await waitForResize();
+        const control = lab.locator(selector).nth(index);
         // Center the control in the *parent* viewport. The frame grows to the
         // full height of the filtered list and the navigation dock is fixed.
         const box = await control.boundingBox();
@@ -151,8 +152,7 @@ async function checkViewport(width, height, hosted) {
         await waitForResize();
         await press("#reset");
         await waitForResize();
-        for (const tag of ["P", "F"])
-          await lab.locator('[data-cat="' + tag + '"]').click();
+        for (const tag of ["P", "F"]) await press('[data-cat="' + tag + '"]');
         assert.equal(
           await visible.count(),
           content("technology").filter(
@@ -173,7 +173,7 @@ async function checkViewport(width, height, hosted) {
           ["hv", "273"],
         ])
           assert.equal(await lab.locator("#" + key).textContent(), value);
-        await lab.locator(".picks button").first().click();
+        await press(".picks button");
         await waitForResize();
         await press("#reset");
         await waitForResize();
@@ -215,9 +215,18 @@ async function checkViewport(width, height, hosted) {
           "Execution unknown",
           "Stale reading",
         ].entries()) {
-          await lab.locator("nav button").nth(i).click();
-          assert.equal(await lab.locator("li").count(), 1);
+          // The log changes the frame height after each step. Wait for the
+          // parent to catch up before clicking the next scenario on mobile.
+          await press("nav button", i);
+          await lab.locator("ol li").nth(1).waitFor({ state: "detached" });
+          assert.equal(
+            await lab.locator("nav button").nth(i).getAttribute("aria-pressed"),
+            "true",
+          );
+          assert.equal(await lab.locator("ol li").count(), 1);
+          await waitForResize();
           await lab.locator("input").fill("5");
+          await lab.locator("ol li").nth(4).waitFor();
           assert.equal(await lab.locator("#status").textContent(), label);
         }
       }

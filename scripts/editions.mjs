@@ -58,8 +58,12 @@ export function plain(s) {
 }
 export function releaseLink(project, tag) {
   if (
+    typeof project !== "string" ||
     !Object.hasOwn(projects, project) ||
     typeof tag !== "string" ||
+    /(?:^|[._+0-9-])(?:alpha|beta|rc|pre|dev|snapshot)(?:[._+0-9-]|$)/i.test(
+      tag,
+    ) ||
     !/^(?=.{1,48}$)(?=.*\d)[a-z0-9][a-z0-9._+-]*$/i.test(tag)
   )
     throw Error("Unexpected release project or tag");
@@ -113,10 +117,13 @@ export function compileIssues(reports, issues = readIssues()) {
         summary: copy(summary),
       };
     });
+    if (new Set(releases.map((r) => r.project)).size !== releases.length)
+      throw Error("Keep only one stable release per project in " + week);
     const updates = releases.map(({ project, tag, date }) => {
       const url = releaseLink(project, tag);
       if (
         seen.has(url) ||
+        typeof date !== "string" ||
         !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
         date < week ||
         date >= move(week, 7) ||

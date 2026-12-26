@@ -64,7 +64,13 @@ export function selectReleases(project, rows, week) {
       !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(row.published_at)
     )
       continue;
-    const date = localDate(row.published_at);
+    const stamp = Date.parse(row.published_at);
+    if (
+      !Number.isFinite(stamp) ||
+      new Date(stamp).toISOString().replace(".000Z", "Z") !== row.published_at
+    )
+      continue;
+    const date = localDate(stamp);
     if (date < week || date >= end) continue;
     const tag = row.tag_name;
     let link;
@@ -73,11 +79,7 @@ export function selectReleases(project, rows, week) {
     } catch {
       continue;
     }
-    if (
-      link !== row.html_url ||
-      /(?:^|[.-])(?:alpha|beta|rc|pre|dev|snapshot)(?:[.0-9-]|$)/i.test(tag)
-    )
-      continue;
+    if (link !== row.html_url) continue;
     found.push({ project, tag, date });
     break;
   }

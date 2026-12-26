@@ -50,6 +50,9 @@ test("Release dates use publication time, local week boundaries and canonical UR
     { ...b, html_url: "https://example.org" },
     { ...b, published_at: null },
     release("v3-rc1", b.published_at),
+    release("v3.1rc2", b.published_at),
+    release("v3.1.dev1", b.published_at),
+    release("v3", "2026-12-26T26:59:59Z"),
     release("v3<script>", b.published_at),
   ];
   assert.deepEqual(selectReleases(project, excluded, week), []);
@@ -160,4 +163,16 @@ test("The bot can open a PR without pushing to main or merging it", () => {
     read(".github/CODEOWNERS"),
     /^\/content\/weekly\/ @khasbutdinov$/m,
   );
+});
+
+test("Edited drafts enforce the same stable release rules as the collector", () => {
+  const item = { project, tag: "v1.0", date: week };
+  const issue = createIssue(week, [first], reports, [item]);
+  for (const releases of [
+    [item, { ...item, tag: "v1.1" }],
+    [{ ...item, tag: "v1.0-beta.2" }],
+    [{ ...item, project: [project] }],
+  ]) {
+    assert.throws(() => compileIssues(reports, [{ ...issue, releases }]));
+  }
 });
