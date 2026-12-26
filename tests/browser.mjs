@@ -274,6 +274,21 @@ async function checkViewport(width, height, hosted) {
     await page.locator("#results button").nth(1).click();
     await page.waitForURL("**#upstream");
   }
+  // Check the footer with both the report's back-to-top control and mobile dock.
+  await visit("report-1");
+  const profiles = page.getByRole("navigation", { name: "Social profiles" });
+  await profiles.scrollIntoViewIfNeeded();
+  assert.equal(await profiles.innerText(), "@khasbutdinov");
+  const links = profiles.getByRole("link");
+  assert.deepEqual(
+    await links.evaluateAll((items) => items.map((a) => [a.ariaLabel, a.href])),
+    [
+      ["LinkedIn", "https://www.linkedin.com/in/khasbutdinov/"],
+      ["YouTube", "https://www.youtube.com/@khasbutdinov"],
+      ["GitHub", "https://github.com/khasbutdinov"],
+    ],
+  );
+  for (const link of await links.all()) await link.click({ trial: true });
   await page.close();
   console.log(
     hosted ? "Web" : "Local",
