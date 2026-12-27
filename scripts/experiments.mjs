@@ -64,7 +64,7 @@ export function validateSpec(key, spec) {
     typeof source.repository === "string" &&
       typeof source.revision === "string" &&
       /^khasbutdinov\/[A-Za-z0-9][A-Za-z0-9_-]*$/.test(source.repository) &&
-      /^[a-f0-9]{40}$/.test(source.revision) &&
+      /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(source.revision) &&
       ["mcp-code-v1", "paired-v1"].includes(source.format),
     "expected a pinned public experiment",
   );

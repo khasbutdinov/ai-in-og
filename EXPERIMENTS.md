@@ -4,7 +4,7 @@ Each experiment compares two methods on the same tasks with one model. The first
 
 ## Add a study
 
-1. Save the benchmark code, reproduction instructions in `README.md` and a public `results.json` at the root of the benchmark repository. Remove confidential inputs, credentials, logs and private answers before you make any source public. Record the full commit SHA.
+1. Save the benchmark code, reproduction instructions in `README.md` and a public `results.json` at the root of the benchmark repository. Remove confidential inputs, credentials, logs and private answers before you make any source public. Record the full commit ID in lowercase hexadecimal (40 or 64 characters).
 2. On a new branch, copy [the first brief](content/experiments/exp-001.json) to `content/experiments/exp-002.json`. Use the next free identifier, such as `EXP-002`. Replace every study-specific field. Set the date to the editorial date in Buenos Aires, on or after the last run. Set the source repository to a public repository under `khasbutdinov`, pin its commit and use `paired-v1`. The `mcp-code-v1` adapter reads the original EXP-001 capture.
 3. Define two method keys and name each scenario. Match the keys in the capture exactly. Write a question, summary, setup, observations, limits, a concrete upstream follow-up and instructions to rerun the study. Identify which variables changed, how answers were scored and which costs the measurements cover. Keep the copy in plain English.
 4. Run the commands below from the site repository. The first command imports the measurements. The second reads the same public commit and verifies the saved snapshot without writing to it. Both require network access. The build works offline with installed dependencies.

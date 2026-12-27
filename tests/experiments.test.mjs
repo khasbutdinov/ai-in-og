@@ -118,7 +118,7 @@ test("A second paired study can name its methods, include ties and omit private 
     source: {
       repository: "khasbutdinov/example",
       format: "paired-v1",
-      revision: "a".repeat(40),
+      revision: "a".repeat(64),
     },
     scenarios: { sample: "Example" },
     methods: [
@@ -169,6 +169,9 @@ test("A second paired study can name its methods, include ties and omit private 
 test("Reject stale provenance, missing scenarios, duplicate pairs and unsafe fields", () => {
   for (const change of [
     (e) => (e.source.revision = "main"),
+    (e) => (e.source.revision = "a".repeat(7)),
+    (e) => (e.source.revision = "a".repeat(48)),
+    (e) => (e.source.revision = "z".repeat(64)),
     (e) => (e.source.repository = "khasbutdinov/../other"),
     (e) => (e.date = "2026-02-30"),
     (e) => (e.methods[0].key = ["classic"]),
