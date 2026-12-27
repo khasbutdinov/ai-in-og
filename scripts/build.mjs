@@ -4,6 +4,7 @@ import { marked, Renderer } from "marked";
 import { compileIssues } from "./editions.mjs";
 import { renderMap } from "./map.mjs";
 import { catalog } from "./publication.mjs";
+import { readExperiments, experimentCSV } from "./experiments.mjs";
 
 export const read = (path) => readFileSync(path, "utf8");
 export const content = (name) => JSON.parse(read("content/" + name + ".json"));
@@ -70,7 +71,8 @@ export function compile() {
       renderMarkdown(read("content/reports/" + (i + 1) + ".md")),
     ),
   ];
-  const archive = compileIssues(reports);
+  const experiments = readExperiments();
+  const archive = compileIssues(reports, undefined, experiments);
   topics.weekly = archive.pop();
   site.issue = topics.weekly.issue;
   for (const { items } of Object.values(topics)) {
@@ -84,7 +86,7 @@ export function compile() {
         throw Error("Missing chapter for report " + report);
     }
   }
-  const library = { site, cards, topics, reports, archive };
+  const library = { site, cards, topics, reports, archive, experiments };
   return { ...library, pages: catalog(library) };
 }
 export function outputs() {
@@ -103,6 +105,8 @@ export function outputs() {
       ),
     ),
   };
+  for (const experiment of data.experiments)
+    result["generated/" + experiment.key + ".csv"] = experimentCSV(experiment);
   for (const id of [6, 7, 8]) {
     const scenarios = content("labs/" + id);
     if (JSON.stringify(scenarios).includes("<"))

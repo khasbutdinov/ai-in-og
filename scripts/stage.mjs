@@ -15,18 +15,21 @@ import { feed, sitemap } from "./publication.mjs";
 import { prerender } from "./prerender.mjs";
 
 export function manifest() {
-  const { cards, site } = compile();
+  const { cards, site, experiments } = compile();
   const labs = Object.keys(site.labTitles);
   return [
     "index.html",
     ".nojekyll",
     "LICENSE",
     "assets/styles/site.css",
+    "assets/styles/experiments.css",
     "assets/styles/lab-theme.css",
     "assets/scripts/site.js",
     "assets/scripts/pages.js",
+    "assets/scripts/experiments.js",
     "assets/scripts/lab-frame.js",
     "generated/library.js",
+    ...experiments.map((e) => "generated/" + e.key + ".csv"),
     ...[6, 7, 8].map((id) => "generated/lab-" + id + ".js"),
     ...labs.flatMap((id) => [
       "labs/" + id + ".html",

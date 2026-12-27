@@ -42,7 +42,7 @@ test("All eight reports have a title, numbered cases, HTTPS references and a PDF
 });
 test("All section links and all lab files resolve", () => {
   const nav = new Set(site.navigation.map((n) => n.key));
-  assert.equal(nav.size, 12);
+  assert.equal(nav.size, 13);
   for (const key in topics) assert.ok(nav.has(key));
   for (const name of Object.keys(site.labTitles)) {
     const html = read("labs/" + name + ".html");

@@ -1,0 +1,17 @@
+experiment,pair,scenario,captured_utc,method,billed_input,billed_output,total_tokens,latency_ms,reference_match
+EXP-001,1,q4-churn-refund-audit,2026-12-26T19:21:36.140Z,classic,25380,690,26070,6006,false
+EXP-001,1,q4-churn-refund-audit,2026-12-26T19:21:36.140Z,codeMode,2235,972,3207,6703,false
+EXP-001,2,pr-velocity-stale-triage,2026-12-26T19:21:41.319Z,classic,9816,330,10146,4859,true
+EXP-001,2,pr-velocity-stale-triage,2026-12-26T19:21:41.319Z,codeMode,2118,282,2400,3470,true
+EXP-001,3,incident-root-cause,2026-12-26T19:21:48.481Z,classic,8867,324,9191,6842,true
+EXP-001,3,incident-root-cause,2026-12-26T19:21:48.481Z,codeMode,2079,723,2802,6527,true
+EXP-001,4,enterprise-health-scoring,2026-12-26T19:21:55.279Z,classic,29989,357,30346,5678,false
+EXP-001,4,enterprise-health-scoring,2026-12-26T19:21:55.279Z,codeMode,2473,823,3296,6469,true
+EXP-001,5,q4-churn-refund-audit,2026-12-26T19:22:01.947Z,classic,23409,761,24170,6348,false
+EXP-001,5,q4-churn-refund-audit,2026-12-26T19:22:01.947Z,codeMode,2351,720,3071,4999,false
+EXP-001,6,pr-velocity-stale-triage,2026-12-26T19:22:06.151Z,classic,10796,388,11184,3818,true
+EXP-001,6,pr-velocity-stale-triage,2026-12-26T19:22:06.151Z,codeMode,1972,296,2268,2906,true
+EXP-001,7,incident-root-cause,2026-12-26T19:22:11.270Z,classic,8867,324,9191,3952,true
+EXP-001,7,incident-root-cause,2026-12-26T19:22:11.270Z,codeMode,1888,735,2623,4776,true
+EXP-001,8,enterprise-health-scoring,2026-12-26T19:22:16.295Z,classic,36053,385,36438,3989,false
+EXP-001,8,enterprise-health-scoring,2026-12-26T19:22:16.295Z,codeMode,2144,872,3016,4698,true

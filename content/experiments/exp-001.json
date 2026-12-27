@@ -1,0 +1,41 @@
+{
+  "id": "EXP-001",
+  "date": "2026-12-26",
+  "title": "MCP-style tool calling vs. Code Mode",
+  "summary": "Code Mode used fewer tokens in all eight pairs and finished first in four. Only the account health task showed a difference in accuracy.",
+  "question": "Does running tool calls as a short program save tokens, and what happens to accuracy and response time?",
+  "model": "gpt-5.4-mini",
+  "provider": "openai",
+  "source": {
+    "repository": "khasbutdinov/MCP-vs-CodeMode",
+    "revision": "51cf3fa0d9d3d93a17de6bcc3e7a0d415d290e87",
+    "format": "mcp-code-v1"
+  },
+  "methods": [
+    {
+      "key": "classic",
+      "name": "Classic",
+      "setup": "The model receives all 32 tool schemas. It can batch independent calls in one round. Intermediate results stay in the model context."
+    },
+    {
+      "key": "codeMode",
+      "name": "Code Mode",
+      "setup": "The model discovers up to 12 tool signatures, then writes JavaScript to coordinate the calls. A worker executes the program and returns a compact result. The model gets one repair attempt if the script fails."
+    }
+  ],
+  "scenarios": {
+    "q4-churn-refund-audit": "Churn and refund audit",
+    "pr-velocity-stale-triage": "Pull request triage",
+    "incident-root-cause": "Incident diagnosis",
+    "enterprise-health-scoring": "Account health scoring"
+  },
+  "methodology": "The test ran four software tasks twice each with live calls to OpenAI. In each pair, both methods started together and used the same model, question, local dataset and tool handlers. The benchmark checked structured answer fields against a reference computed from the dataset. It ignored free-text summaries.",
+  "findings": [
+    "Code Mode sent far fewer input tokens to the model even though it generated more output tokens. Account health scoring accounted for the largest drop in total tokens.",
+    "Each method matched the reference twice on pull request triage and twice on incident diagnosis. Only Code Mode matched the account health scores. Neither method matched the refund audit in either run.",
+    "On both account health runs, Code Mode reached the reference answer but took longer. A lower token count alone cannot predict which approach finishes first."
+  ],
+  "limits": "Eight paired runs with one model and a fixed dataset give an initial comparison. Tool discovery and execution strategy changed together. The benchmark uses local tool handlers. It measures how the model calls tools and leaves out the network overhead of MCP. Billed tokens include all input and output tokens, including cached input. Actual cost depends on pricing and cache hits.",
+  "upstream": "To test this on a production task, give both approaches the same well records. Ask each to identify the well, reconcile timestamps and calculate water cut from total volumes. Check the well ID, units and result independently. The current test covers software operations only.",
+  "reproduce": "Check out the linked revision in a fresh directory and start the benchmark server. Follow the live capture instructions to run all four scenarios twice with the same model. Live calls require a provider key and may incur charges. Compare the new results.json with the archived data. Model responses and elapsed time can vary."
+}

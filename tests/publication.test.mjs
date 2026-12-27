@@ -10,6 +10,7 @@ test("Each route and weekly edition has a unique public URL and preview", () => 
   const total =
     site.navigation.length +
     cards.length +
+    library.experiments.length +
     Object.keys(site.labTitles).length +
     archive.length +
     1;
@@ -51,11 +52,20 @@ test("Publishing the next week preserves old GUIDs and escapes RSS titles", () =
       (m) => m[1],
     );
   const old = ids(feed(library));
-  assert.equal(old.length, archive.length + 1 + cards.length);
-  assert.deepEqual(ids(xml), [
-    site.url + "weekly-" + next.week + ".html",
-    ...old,
-  ]);
+  assert.equal(
+    old.length,
+    archive.length + 1 + cards.length + library.experiments.length,
+  );
+  assert.ok(old.includes(site.url + "exp-001.html"));
+  assert.match(xml, /<category>Experiments<\/category>/);
+  const nextURL = site.url + "weekly-" + next.week + ".html";
+  const latestWeek = move(next.week, 6);
+  const newer = library.experiments.filter((e) => e.date > latestWeek).length;
+  assert.equal(ids(xml)[newer], nextURL);
+  assert.deepEqual(
+    ids(xml).filter((id) => id !== nextURL),
+    old,
+  );
   assert.equal(new Set(ids(xml)).size, old.length + 1);
   assert.match(xml, /Oil &amp; gas &quot;update&quot;/);
   assert.ok(!xml.includes("#report"));

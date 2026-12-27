@@ -26,7 +26,7 @@ export function drawCard({ entry, brand }) {
       ? library.cards.length + " REPORTS"
       : "RESEARCH LIBRARY";
   label(
-    entry.week || header,
+    entry.experiment ? entry.date : entry.week || header,
     1140,
     74,
     '22px "Courier New", monospace',
@@ -68,9 +68,40 @@ export function drawCard({ entry, brand }) {
     ctx.fillText(line, 58, 227 + size * 0.82 + i * size * 1.06),
   );
 
-  const seismic = document.querySelector("#hero canvas");
   box("#eeeee7", 648, 155, 492, 343);
-  ctx.drawImage(seismic, 160, 0, 1162, 810, 648, 155, 492, 343);
+  if (entry.experiment) {
+    const { methods, stats } = library.experiments.find(
+      (e) => e.key === entry.experiment,
+    );
+    const max = Math.max(...stats.sides.map((s) => s.tokens));
+    label(
+      "BILLED TOKENS",
+      682,
+      206,
+      'bold 21px "Courier New", monospace',
+      muted,
+    );
+    stats.sides.forEach(({ tokens }, i) => {
+      const y = 273 + 112 * i;
+      const total = tokens.toLocaleString("en-US");
+      const font = "bold 26px Arial, sans-serif";
+      ctx.font = font;
+      const space = 424 - ctx.measureText(total).width - 14;
+      let size = 24;
+      do {
+        ctx.font = "bold " + size + "px Arial, sans-serif";
+        size--;
+      } while (size >= 16 && ctx.measureText(methods[i].name).width > space);
+      if (ctx.measureText(methods[i].name).width > space)
+        throw Error("Preview method name too long");
+      label(methods[i].name, 682, y, ctx.font);
+      label(total, 1106, y, font, ink, "right");
+      box(i ? accent : ink, 682, y + 20, (424 * tokens) / max, 24);
+    });
+  } else {
+    const seismic = document.querySelector("#hero canvas");
+    ctx.drawImage(seismic, 160, 0, 1162, 810, 648, 155, 492, 343);
+  }
   box("#b8bcb7", 60, 542, 1080, 1);
   label(
     document.querySelector(".profiles span").textContent,
@@ -80,7 +111,9 @@ export function drawCard({ entry, brand }) {
     muted,
   );
   label(
-    "FIG. 01   /   SEISMIC SECTION",
+    entry.experiment
+      ? "FIG. 01   /   PAIRED RUNS"
+      : "FIG. 01   /   SEISMIC SECTION",
     1140,
     588,
     '19px "Courier New", monospace',
