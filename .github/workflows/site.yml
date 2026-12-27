@@ -22,6 +22,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -33,6 +34,9 @@ jobs:
           npm ci --ignore-scripts --no-fund --no-audit
           python3 -m venv "$RUNNER_TEMP/preflight"
           "$RUNNER_TEMP/preflight/bin/pip" install --require-hashes --only-binary=:all: -r scripts/requirements-checks.txt
+      - name: Verify changed experiments against pinned public data
+        if: github.event_name == 'pull_request'
+        run: npm run experiment -- --changed
       - name: Test sources, rebuild and stage the public files
         run: |
           npm run check

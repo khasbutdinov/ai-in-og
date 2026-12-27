@@ -1,0 +1,159 @@
+{
+  "source": {
+    "repository": "khasbutdinov/MCP-vs-CodeMode",
+    "revision": "51cf3fa0d9d3d93a17de6bcc3e7a0d415d290e87",
+    "format": "mcp-code-v1"
+  },
+  "provider": "openai",
+  "model": "gpt-5.4-mini",
+  "methods": [
+    "classic",
+    "codeMode"
+  ],
+  "runs": [
+    {
+      "scenario": "q4-churn-refund-audit",
+      "at": "2026-12-26T19:21:36.140Z",
+      "measurements": [
+        {
+          "input": 25380,
+          "output": 690,
+          "ms": 6006,
+          "match": false
+        },
+        {
+          "input": 2235,
+          "output": 972,
+          "ms": 6703,
+          "match": false
+        }
+      ]
+    },
+    {
+      "scenario": "pr-velocity-stale-triage",
+      "at": "2026-12-26T19:21:41.319Z",
+      "measurements": [
+        {
+          "input": 9816,
+          "output": 330,
+          "ms": 4859,
+          "match": true
+        },
+        {
+          "input": 2118,
+          "output": 282,
+          "ms": 3470,
+          "match": true
+        }
+      ]
+    },
+    {
+      "scenario": "incident-root-cause",
+      "at": "2026-12-26T19:21:48.481Z",
+      "measurements": [
+        {
+          "input": 8867,
+          "output": 324,
+          "ms": 6842,
+          "match": true
+        },
+        {
+          "input": 2079,
+          "output": 723,
+          "ms": 6527,
+          "match": true
+        }
+      ]
+    },
+    {
+      "scenario": "enterprise-health-scoring",
+      "at": "2026-12-26T19:21:55.279Z",
+      "measurements": [
+        {
+          "input": 29989,
+          "output": 357,
+          "ms": 5678,
+          "match": false
+        },
+        {
+          "input": 2473,
+          "output": 823,
+          "ms": 6469,
+          "match": true
+        }
+      ]
+    },
+    {
+      "scenario": "q4-churn-refund-audit",
+      "at": "2026-12-26T19:22:01.947Z",
+      "measurements": [
+        {
+          "input": 23409,
+          "output": 761,
+          "ms": 6348,
+          "match": false
+        },
+        {
+          "input": 2351,
+          "output": 720,
+          "ms": 4999,
+          "match": false
+        }
+      ]
+    },
+    {
+      "scenario": "pr-velocity-stale-triage",
+      "at": "2026-12-26T19:22:06.151Z",
+      "measurements": [
+        {
+          "input": 10796,
+          "output": 388,
+          "ms": 3818,
+          "match": true
+        },
+        {
+          "input": 1972,
+          "output": 296,
+          "ms": 2906,
+          "match": true
+        }
+      ]
+    },
+    {
+      "scenario": "incident-root-cause",
+      "at": "2026-12-26T19:22:11.270Z",
+      "measurements": [
+        {
+          "input": 8867,
+          "output": 324,
+          "ms": 3952,
+          "match": true
+        },
+        {
+          "input": 1888,
+          "output": 735,
+          "ms": 4776,
+          "match": true
+        }
+      ]
+    },
+    {
+      "scenario": "enterprise-health-scoring",
+      "at": "2026-12-26T19:22:16.295Z",
+      "measurements": [
+        {
+          "input": 36053,
+          "output": 385,
+          "ms": 3989,
+          "match": false
+        },
+        {
+          "input": 2144,
+          "output": 872,
+          "ms": 4698,
+          "match": true
+        }
+      ]
+    }
+  ]
+}

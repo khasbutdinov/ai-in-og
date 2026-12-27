@@ -44,6 +44,7 @@ const icons = {
   twins: "M3 7L12 2L21 7V17L12 22L3 17ZM3 7L12 12L21 7M12 12V22",
   technology: "M21 12A9 9 0 1 1 12 3M17 12A5 5 0 1 1 12 7M12 12L21 3",
   research: "M3 4H8V20H3ZM8 4H13V20H8ZM14 5L18 4L22 19L18 20Z",
+  experiments: "M3 4V21H21M7 16V11M12 16V5M17 16V8",
   labs: "M8 3H16M10 3V10L3 21H21L14 10V3M7 15H17",
   methodology: "M4 3H20V21H4ZM8 8H16M8 14L11 17L16 11",
   about: "M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 11V17M12 7V8",
@@ -177,12 +178,14 @@ const icon = (d) =>
   '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="' +
   d +
   '"/></svg>';
-const groupNames = ["Read", "Explore topics", "Resources"],
-  groups = [
-    [0, 1, 8],
-    [2, 3, 4, 5, 6, 7],
-    [9, 10, 11],
-  ];
+const groupNames = ["Read", "Explore topics", "Resources"];
+const sectionIndex = (key) => sections.findIndex(([k]) => k === key);
+const groups = [
+  ["home", "weekly", "research", "experiments"],
+  ["ai", "upstream", "argentina", "industrial", "twins", "technology"],
+  ["labs", "methodology", "about"],
+].map((keys) => keys.map(sectionIndex));
+const moreSections = [sectionIndex("experiments"), ...groups[2]];
 side.innerHTML = groups
   .map(
     (g, j) =>
@@ -198,9 +201,11 @@ side.innerHTML = groups
             ">" +
             icon(d) +
             t +
-            (i === 8
+            (k === "research"
               ? "<span class=badge>" + library.cards.length + "</span>"
-              : "") +
+              : k === "experiments"
+                ? "<span class=badge>" + library.experiments.length + "</span>"
+                : "") +
             "</a>"
           );
         })
@@ -208,14 +213,14 @@ side.innerHTML = groups
   )
   .join("");
 const tabs = [
-  ["home", "Home", sections[0][2]],
-  ["weekly", "Weekly", sections[1][2]],
+  ["home", "Home", icons.home],
+  ["weekly", "Weekly", icons.weekly],
   [
     "topics",
     "Topics",
     "M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z",
   ],
-  ["research", "Library", sections[8][2]],
+  ["research", "Library", icons.research],
   ["more", "More", "M4 12h.1M12 12h.1M20 12h.1"],
 ];
 dock.innerHTML = tabs
@@ -324,7 +329,7 @@ function populate() {
   }
   if (mode === "contents") {
     document.querySelectorAll("#full h2").forEach((h) =>
-      row(sections[8][2], h.textContent, "", () => {
+      row(icons.research, h.textContent, "", () => {
         h.scrollIntoView();
         h.tabIndex = -1;
         h.focus({ preventScroll: true });
@@ -333,7 +338,11 @@ function populate() {
     return;
   }
   const ids =
-    mode === "topics" ? groups[1] : mode === "more" ? groups[2] : groups.flat();
+    mode === "topics"
+      ? groups[1]
+      : mode === "more"
+        ? moreSections
+        : groups.flat();
   const matches = ids.filter((i) =>
     (sections[i][1] + " " + descriptions[i]).toLowerCase().includes(term),
   );
@@ -343,6 +352,34 @@ function populate() {
     row(d, t, descriptions[i], () => go(k), k === current);
   });
   if (mode !== "search") return;
+  const studies = library.experiments.filter((e) =>
+    [
+      e.id,
+      e.title,
+      e.question,
+      e.summary,
+      e.model,
+      e.methodology,
+      ...e.methods.flatMap((m) => [m.name, m.setup]),
+      ...e.findings,
+      e.limits,
+      e.upstream,
+      e.reproduce,
+      ...Object.values(e.scenarios),
+    ]
+      .join(" ")
+      .toLowerCase()
+      .includes(term),
+  );
+  if (studies.length) label("Experiments · " + studies.length);
+  for (const e of studies)
+    row(
+      icons.experiments,
+      e.title,
+      e.id + " · " + e.model,
+      () => go(e.key),
+      current === e.key,
+    );
   const reportsFound = data
     .map((r, i) => i)
     .filter(
@@ -356,7 +393,7 @@ function populate() {
         term && p >= 0
           ? "…" + plain[i].slice(Math.max(0, p - 22), p + 55).trim() + "…"
           : data[i][1];
-    row(sections[8][2], data[i][0], snippet, () => {
+    row(icons.research, data[i][0], snippet, () => {
       go(i);
       if (p >= 0 && term)
         setTimeout(() => {
@@ -453,7 +490,9 @@ latest.innerHTML =
   linkTo("weekly") +
   ">Weekly Intelligence · " +
   site.issue +
-  " →</a><h2>Latest research</h2>" +
+  " →</a>" +
+  experimentLinks(library.experiments.slice(0, 1), "Latest experiment") +
+  "<h2>Latest research</h2>" +
   library.cards
     .map((_, i) => i + 1)
     .slice(-3)
@@ -496,6 +535,10 @@ function weeklyContent(edition) {
         releases +
         "</ul>"
       : "") +
+    experimentLinks(
+      (edition.experiments || []).map((k) => experimentByKey.get(k)),
+      "New experiments",
+    ) +
     "<h2>From the research library</h2>" +
     edition.items.map(item).join("")
   );
@@ -555,6 +598,14 @@ function renderPage(k) {
   latest.hidden = $("#hero").hidden = k === "research";
   hub.hidden = true;
   hub.replaceChildren();
+  if (k === "experiments" || experimentByKey.has(k)) {
+    $("main").hidden = el.hidden = true;
+    el.replaceChildren();
+    hub.hidden = false;
+    renderExperiments(hub, experimentByKey.get(k));
+    scrollTo(0, 0);
+    return;
+  }
   if (Object.hasOwn(topics, k) || issue || k === "methodology") {
     $("main").hidden = el.hidden = true;
     el.innerHTML = "";
@@ -599,6 +650,12 @@ function renderPage(k) {
               weeklyContent(topics.weekly) +
               previousIssues()
             : items.map(item).join("")) +
+        (k === "ai"
+          ? experimentLinks(
+              library.experiments.slice(0, 3),
+              "Related experiments",
+            )
+          : "") +
         '<br><button class=textlink data-go="research">Open research library →</button>';
     }
   } else {
@@ -626,10 +683,14 @@ function route() {
     savedY = scrollY;
   }
   const parent = inside ? originKey : key;
-  const section = editions.has(parent) ? "weekly" : parent;
+  const section = editions.has(parent)
+    ? "weekly"
+    : experimentByKey.has(parent)
+      ? "experiments"
+      : parent;
   const tab = groups[1].some((i) => sections[i][0] === parent)
     ? "topics"
-    : groups[2].some((i) => sections[i][0] === parent)
+    : moreSections.some((i) => sections[i][0] === section)
       ? "more"
       : section;
   renderPage(key);

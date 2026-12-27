@@ -5,7 +5,7 @@ const library = {
     "name": "AI in oil & gas",
     "author": "Nayil Khasbutdinov",
     "overview": "What does the field evidence show?",
-    "feed": "New research reports and weekly reading lists on AI in oil and gas, with links to field evidence, simulations and software releases.",
+    "feed": "Research reports, experiments and weekly reading lists on AI in oil and gas, with links to field evidence, measurements and software releases.",
     "navigation": [
       {
         "key": "home",
@@ -16,7 +16,7 @@ const library = {
       {
         "key": "weekly",
         "label": "Weekly Intelligence",
-        "summary": "Read the latest Weekly Intelligence issue, browse past reading lists and subscribe to new reports and weekly updates via RSS.",
+        "summary": "Read the latest Weekly Intelligence issue, browse past reading lists and subscribe to reports, experiments and weekly updates via RSS.",
         "description": "Weekly reading list and key findings"
       },
       {
@@ -54,6 +54,12 @@ const library = {
         "label": "Research Library",
         "summary": "Browse eight reports on AI in oil and gas, from drilling to maintenance. Download the research as PDF or Markdown and explore the product index.",
         "description": "All eight reports and downloads"
+      },
+      {
+        "key": "experiments",
+        "label": "Experiments",
+        "summary": "Compare AI systems on the same tasks. Inspect the measurements, download the data and rerun each experiment from its source.",
+        "description": "Original comparisons, measurements and reproducible tests"
       },
       {
         "key": "labs",
@@ -436,6 +442,308 @@ const library = {
     "<h1>Autonomous operations and physical AI</h1>\n<p>19 December 2026</p>\n<h2>Who changes the well setpoint?</h2>\n<p>In a synthetic example at W-17, the model proposes 43, the operator enters 42 and a position sensor detects movement nine seconds after the command. The command log answers who acted. To determine the effect on production, we also need the operating conditions.</p>\n<h2>Research scope</h2>\n<p>For each operation, identify who sets the target, who issues the command, what the controller accepts and how the team verifies a physical response. The answers can change within a single stage. Cases from chemical plants and robotics illustrate specific control questions outside upstream operations.</p>\n<h2>Who controls the well trajectory?</h2>\n<h3>01. SLB · Campos Basin, Brazil</h3>\n<p><strong>Offshore field case</strong> · Steering while drilling</p>\n<p><a href=\"https://www.slb.com/resource-library/case-study-with-navigation/dr/autonomous-rig-operations-equinor-cs\" rel=\"noopener noreferrer\" target=\"_blank\">SLB</a> reports autonomous control over more than 95% of a 2,695.5 m section and 66 of 69 downlinks. The first measure covers drilled distance. The second counts commands sent downhole. Neither measures total rig time.</p>\n<p><strong>Replay test.</strong> Compare the drilling record with hours on bottom, connections and manual interventions. Identify the intervals excluded from each measure.</p>\n<h3>02. SLB Neuro · Shaya Ecuador</h3>\n<p><strong>Field case</strong> · Revising a geological target</p>\n<p><a href=\"https://investorcenter.slb.com/news-releases/news-release-details/slb-adds-ai-driven-geosteering-its-autonomous-drilling-solutions/\" rel=\"noopener noreferrer\" target=\"_blank\">SLB</a> reports 25 autonomous trajectory changes in a 2,392 ft lateral for Shaya Ecuador. The reported seconds refer to interpretation and decision cycles. Directional response takes place over drilled distance. Overlay the planned path, target revisions and surveys on a common depth reference.</p>\n<h2>Who controls the fracturing stage?</h2>\n<h3>03. Coterra · OCTIV Auto Frac</h3>\n<p><strong>Field deployment</strong> · Executing a pumping schedule</p>\n<p><a href=\"https://halliburton.com/en/about-us/press-release/coterra-energy-halliburton-launch-first-fully-automated-hydraulic-fracturing-program\" rel=\"noopener noreferrer\" target=\"_blank\">Coterra and Halliburton</a> report a 17% increase in stage efficiency during the initial rollout. The release gives no formula that would allow a conversion to stage duration or production gain. Compare the planned and actual schedules, transition times and causes of pauses for similar stages.</p>\n<h3>04. Halliburton · ZEUS IQ</h3>\n<p><strong>Product documentation</strong> · Responding to fracture measurements</p>\n<p><a href=\"https://halliburton.com/en/products/zeus-iq-intelligent-fracturing-platform\" rel=\"noopener noreferrer\" target=\"_blank\">Halliburton</a> describes linking OCTIV pumping controls with Sensori fracture measurements. A scheduled rate change can look identical to a response to new data. Find a measurement that arrived after the plan was frozen and trace it to the resulting change.</p>\n<h2>Field deployments</h2>\n<h3>05. YPF · Vaca Muerta</h3>\n<p><strong>Contract and field report</strong> · Separating remote and automatic control</p>\n<p>The <a href=\"https://ir.halliburton.com/news-releases/news-release-details/ypf-awards-halliburton-multibillion-dollar-long-term\" rel=\"noopener noreferrer\" target=\"_blank\">agreement</a> covers ZEUS electric fracturing equipment and OCTIV Auto Frac. <a href=\"https://www.rionegro.com.ar/energia/ypf-puso-en-marcha-en-vaca-muerta-la-primera-tecnologia-de-fractura-electrica-fuera-de-norteamerica-4834400/\" rel=\"noopener noreferrer\" target=\"_blank\">Río Negro</a> reports that YPF’s Buenos Aires center directed and supervised a stage at Loma Campana. The account does not identify the automatic functions active during that stage. Ask for the control mode and sender of each command.</p>\n<h3>06. ADNOC · AIQ RoboWell</h3>\n<p><strong>Offshore deployment</strong> · Managing lift gas</p>\n<p><a href=\"https://aiq.ae/newsroom/adnoc-deploys-aiq-s-world-first-robowell-ai-solution-in-offshore-operations/\" rel=\"noopener noreferrer\" target=\"_blank\">AIQ</a> describes an initial ten wells at NASR. Its <a href=\"https://aiq.ae/case-studies/robowell-autonomous-well-operations/\" rel=\"noopener noreferrer\" target=\"_blank\">case study</a> reports up to 30% optimization in gas lift consumption. That wording leaves the baseline and distribution across wells unclear. It gives no basis for claiming a 30% increase in oil production.</p>\n<p><strong>Replay test.</strong> Compare injected gas per unit of produced liquid at similar network pressures. Check whether the change shifted available gas to neighboring wells.</p>\n<h2>What authority does the algorithm have?</h2>\n<h3>07. Encino Energy · InfinityPL</h3>\n<p><strong>Field pilot</strong> · Adjusting plunger-lift setpoints</p>\n<p><a href=\"https://www.ambyint.com/case-studies/enhancing-efficiency-and-sustainability-ambyints-infinitypl-drives-measurable-gains-for-encino-energy\" rel=\"noopener noreferrer\" target=\"_blank\">Ambyint</a> lists 344 wells on its platform. It reports a 7% improvement in annual production decline for an autonomous-control pilot group compared with manually optimized wells. The platform total does not establish the pilot group size.</p>\n<p>The <a href=\"https://www.ambyint.com/solutions/plunger-lift-optimization\" rel=\"noopener noreferrer\" target=\"_blank\">product description</a> explains the setpoint changes. Ask for the decline formula, initial gas rates, well ages, plunger arrivals and downtime in both groups.</p>\n<h3>08. Yokogawa and JSR · Distillation</h3>\n<p><strong>Field test</strong> · Controlling a chemical process</p>\n<p><a href=\"https://www.yokogawa.com/es/news/press-releases/2022/2022-03-22/\" rel=\"noopener noreferrer\" target=\"_blank\">Yokogawa and JSR</a> report 35 consecutive days of control using reinforcement learning in a distillation operation. The duration describes continuity during the test. Which feed compositions, loads and seasonal conditions fell outside that period?</p>\n<h2>Estimate or command?</h2>\n<h3>09. Imubit · Fluid catalytic cracking</h3>\n<p><strong>Supplier case</strong> · Adjusting a refinery process</p>\n<p>At a Canadian refinery, <a href=\"https://insight.imubit.com/hubfs/Marketing%20Collateral/FCC_CaseStudy_8%20%281%29.pdf?hsLang=en#page=1\" rel=\"noopener noreferrer\" target=\"_blank\">Imubit</a> shows the operator holding charge flow constant while the controller adjusts coil outlet temperature. Table 1 reports average catalytic gasoline yield of 53.6% at baseline and 54.2% with the controller, a difference of 0.6 percentage points.</p>\n<p>Compare margins using the same prices and feed assumptions across the entire product slate. Mark when operators disengaged the controller.</p>\n<h3>10. Yokogawa · CENTUM R7.02</h3>\n<p><strong>Release announcement</strong> · Distinguishing a soft sensor from control</p>\n<p><a href=\"https://www.yokogawa.com/es/news/press-releases/2026/2026-11-17/\" rel=\"noopener noreferrer\" target=\"_blank\">Yokogawa</a> describes AI Estimation and AI Control separately. To validate an estimated concentration, compare it with a laboratory sample at the time of sampling. To validate control, look for an accepted command and independent feedback from the equipment.</p>\n<h2>Camera-based leak detection</h2>\n<h3>11. Wang and colleagues · GasNet</h3>\n<p><strong>Research</strong> · Classifying infrared images</p>\n<p>The <a href=\"https://arxiv.org/abs/1904.08500\" rel=\"noopener noreferrer\" target=\"_blank\">GasNet authors</a> report classification accuracy above 94% across the leak sizes tested at roughly 5–10 m. Performance deteriorated at about 13–16 m, especially for smaller leaks. Keep frames from the same release together during evaluation. Break down results by distance, background and release rate.</p>\n<h3>12. Teledyne FLIR · ADGiLE</h3>\n<p><strong>Product announcement</strong> · Monitoring a site for methane</p>\n<p><a href=\"https://www.flir.com/news-center/industrial/flir-unveils-adgile-to-detect-and-locate-methane-leaks-with-robust-continuous-monitoring-and-advanced-analytics/\" rel=\"noopener noreferrer\" target=\"_blank\">FLIR</a> describes continuous monitoring with a camera and analytics. Compare alerts with confirmed releases, count repeated views of the same event once and record intervals when equipment obstructed the view. An alarm alone cannot establish the mass emitted.</p>\n<h2>What counts as confirmation?</h2>\n<h3>13. MethaneAIR and MethaneSAT</h3>\n<p><strong>Preprint</strong> · Transferring plume segmentation between sensors</p>\n<p>The <a href=\"https://arxiv.org/abs/2605.24273\" rel=\"noopener noreferrer\" target=\"_blank\">researchers</a> compare image segmentation on airborne and satellite data. Mask R-CNN improved pixel-level F1 over a U-Net baseline by 10.49 percentage points on MethaneAIR and 5.48 points on MethaneSAT. Classifying plume pixels is a separate task from identifying a leaking component.</p>\n<h3>14. Aramco · SWIM-R</h3>\n<p><strong>Field test</strong> · Inspecting underwater structures</p>\n<p><a href=\"https://www.aramco.com/en/news-media/news/2017/swim-r-earns-passing-grade\" rel=\"noopener noreferrer\" target=\"_blank\">Aramco</a> describes a shallow-water robot test at Ras Tanura West Pier. A remotely operated inspection can provide video while a person controls the vehicle and evaluates the images. Check who navigated, who identified the suspect area and how the team verified it.</p>\n<h2>Inspection workflows</h2>\n<h3>15. Aker BP · ANYmal X at Valhall</h3>\n<p><strong>Offshore test</strong> · Connecting a robot to asset records</p>\n<p><a href=\"https://www.anybotics.com/news/anymal-closes-the-remote-inspection-loop-with-aker-bp-and-cognite/\" rel=\"noopener noreferrer\" target=\"_blank\">ANYbotics</a> describes testing with Aker BP and Cognite at Valhall. For one route, match the inspection point, image, timestamp and equipment ID. Count completed observations separately from anomalies that a human reviewer confirmed.</p>\n<h3>16. Tecpetrol · Fortín de Piedra</h3>\n<p><strong>Operator report</strong> · Inspecting tanks and pressure equipment</p>\n<p><a href=\"https://ar.tecpetrol.com/es/noticias/2024/vuelos-de-inspeccion\" rel=\"noopener noreferrer\" target=\"_blank\">Tecpetrol</a> describes using a drone inside equipment at Fortín de Piedra. A 3D reconstruction helps locate an observation. To assess coverage, record which surfaces were visible and which required another inspection method.</p>\n<h2>From simulation to field operation</h2>\n<h3>17. Rudin and colleagues · ANYmal</h3>\n<p><strong>Research</strong> · Training a locomotion policy</p>\n<p>The <a href=\"https://arxiv.org/abs/2109.11978\" rel=\"noopener noreferrer\" target=\"_blank\">authors</a> report training in under four minutes on flat terrain and about 20 minutes on uneven terrain in their parallel simulation setup. These are training times. Offshore route completion, inspection coverage and intervention rates require separate field tests.</p>\n<h3>18. RialTo · From scan to action</h3>\n<p><strong>Research</strong> · Refining robot behavior in simulation</p>\n<p>The <a href=\"https://arxiv.org/abs/2403.03949\" rel=\"noopener noreferrer\" target=\"_blank\">RialTo paper</a> describes scanning a scene, constructing a digital twin and refining a policy through simulated trials. Before applying the method to a production site, identify which objects, disturbances and contact conditions the experiment covered.</p>\n<h2>Who changed W-17? A synthetic exercise</h2>\n<p>The values below are illustrative controller settings. The example specifies neither a physical unit nor a target flow rate.</p>\n<h3>08:00:00 / Recommendation R41</h3>\n<p>In advisory mode, the model proposes raising the setpoint from 40 to 43. R41 has no linked command.</p>\n<h3>08:00:12 / Operator command C52</h3>\n<p>The operator sends 42. The command log identifies the user and well. It cannot show whether the operator saw R41.</p>\n<h3>08:00:14 / Controller acknowledgement</h3>\n<p>The controller accepts 42. The latest position sample predates C52, so movement remains unconfirmed.</p>\n<h3>08:00:21 / Independent measurement</h3>\n<p>A position sensor first detects movement nine seconds after C52 and seven seconds after acknowledgement. A minute later, the flow rate changes while pressure falls.</p>\n<h3>Shift handover</h3>\n<p>The operator issued the command. The controller accepted it. The position sensor recorded movement. The concurrent pressure change prevents us from isolating the command’s effect on production from these records alone.</p>\n<h2>Five checks before measuring impact</h2>\n<h3>1. Compare permission with action</h3>\n<p>Replay the same episode in advisory and automatic modes on a test bench. Check whether the logged actions match the permissions for each mode.</p>\n<h3>2. Check telemetry age</h3>\n<p>Deliver an old sample with a recent arrival time. Display the measurement time and explain why the system accepted or rejected the input.</p>\n<h3>3. Withhold an acknowledgement</h3>\n<p>Keep the command status unknown until the test system can reconcile the command ID with the controller state. Check that a repeated event cannot trigger a second action.</p>\n<h3>4. Hand control back to the operator</h3>\n<p>In simulation, record the handover time, queued commands and any response that arrives from the previous session.</p>\n<h3>5. State the denominator</h3>\n<p>Suppose automation starts 80 of 100 eligible cycles and completes 72. The completion rate is 90% of starts and 72% of eligible cycles. Explain the 20 skipped cycles and eight interrupted cycles separately.</p>\n<h2>Connections across the eight reports</h2>\n<h3>01 and 03 · Can you trust the signal?</h3>\n<p>Keep the equipment ID, measurement time, units, quality flags and evidence of sensor faults.</p>\n<h3>02 and 05 · Where is the well?</h3>\n<p>Keep each survey and the geological interpretation available when the system proposed a trajectory change.</p>\n<h3>04 and 06 · What did the engineer expect?</h3>\n<p>Preserve the forecast, operating assumptions and source records the assistant used before the intervention.</p>\n<h3>07 and 08 · Who acted?</h3>\n<p>Trace the user, tool, controller and equipment separately. A user with permission to act may never have issued a command.</p>\n<h3>First result of a pilot</h3>\n<p>Start with one reconstructed episode that another engineer can verify. Then measure how often the same chain of evidence survives across all eligible episodes.</p>\n"
   ],
   "archive": [],
+  "experiments": [
+    {
+      "id": "EXP-001",
+      "date": "2026-12-26",
+      "title": "MCP-style tool calling vs. Code Mode",
+      "summary": "Code Mode used fewer tokens in all eight pairs and finished first in four. Only the account health task showed a difference in accuracy.",
+      "question": "Does running tool calls as a short program save tokens, and what happens to accuracy and response time?",
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "source": {
+        "repository": "khasbutdinov/MCP-vs-CodeMode",
+        "revision": "51cf3fa0d9d3d93a17de6bcc3e7a0d415d290e87",
+        "format": "mcp-code-v1"
+      },
+      "methods": [
+        {
+          "key": "classic",
+          "name": "Classic",
+          "setup": "The model receives all 32 tool schemas. It can batch independent calls in one round. Intermediate results stay in the model context."
+        },
+        {
+          "key": "codeMode",
+          "name": "Code Mode",
+          "setup": "The model discovers up to 12 tool signatures, then writes JavaScript to coordinate the calls. A worker executes the program and returns a compact result. The model gets one repair attempt if the script fails."
+        }
+      ],
+      "scenarios": {
+        "q4-churn-refund-audit": "Churn and refund audit",
+        "pr-velocity-stale-triage": "Pull request triage",
+        "incident-root-cause": "Incident diagnosis",
+        "enterprise-health-scoring": "Account health scoring"
+      },
+      "methodology": "The test ran four software tasks twice each with live calls to OpenAI. In each pair, both methods started together and used the same model, question, local dataset and tool handlers. The benchmark checked structured answer fields against a reference computed from the dataset. It ignored free-text summaries.",
+      "findings": [
+        "Code Mode sent far fewer input tokens to the model even though it generated more output tokens. Account health scoring accounted for the largest drop in total tokens.",
+        "Each method matched the reference twice on pull request triage and twice on incident diagnosis. Only Code Mode matched the account health scores. Neither method matched the refund audit in either run.",
+        "On both account health runs, Code Mode reached the reference answer but took longer. A lower token count alone cannot predict which approach finishes first."
+      ],
+      "limits": "Eight paired runs with one model and a fixed dataset give an initial comparison. Tool discovery and execution strategy changed together. The benchmark uses local tool handlers. It measures how the model calls tools and leaves out the network overhead of MCP. Billed tokens include all input and output tokens, including cached input. Actual cost depends on pricing and cache hits.",
+      "upstream": "To test this on a production task, give both approaches the same well records. Ask each to identify the well, reconcile timestamps and calculate water cut from total volumes. Check the well ID, units and result independently. The current test covers software operations only.",
+      "reproduce": "Check out the linked revision in a fresh directory and start the benchmark server. Follow the live capture instructions to run all four scenarios twice with the same model. Live calls require a provider key and may incur charges. Compare the new results.json with the archived data. Model responses and elapsed time can vary.",
+      "key": "exp-001",
+      "runs": [
+        {
+          "scenario": "q4-churn-refund-audit",
+          "at": "2026-12-26T19:21:36.140Z",
+          "measurements": [
+            {
+              "input": 25380,
+              "output": 690,
+              "ms": 6006,
+              "match": false
+            },
+            {
+              "input": 2235,
+              "output": 972,
+              "ms": 6703,
+              "match": false
+            }
+          ]
+        },
+        {
+          "scenario": "pr-velocity-stale-triage",
+          "at": "2026-12-26T19:21:41.319Z",
+          "measurements": [
+            {
+              "input": 9816,
+              "output": 330,
+              "ms": 4859,
+              "match": true
+            },
+            {
+              "input": 2118,
+              "output": 282,
+              "ms": 3470,
+              "match": true
+            }
+          ]
+        },
+        {
+          "scenario": "incident-root-cause",
+          "at": "2026-12-26T19:21:48.481Z",
+          "measurements": [
+            {
+              "input": 8867,
+              "output": 324,
+              "ms": 6842,
+              "match": true
+            },
+            {
+              "input": 2079,
+              "output": 723,
+              "ms": 6527,
+              "match": true
+            }
+          ]
+        },
+        {
+          "scenario": "enterprise-health-scoring",
+          "at": "2026-12-26T19:21:55.279Z",
+          "measurements": [
+            {
+              "input": 29989,
+              "output": 357,
+              "ms": 5678,
+              "match": false
+            },
+            {
+              "input": 2473,
+              "output": 823,
+              "ms": 6469,
+              "match": true
+            }
+          ]
+        },
+        {
+          "scenario": "q4-churn-refund-audit",
+          "at": "2026-12-26T19:22:01.947Z",
+          "measurements": [
+            {
+              "input": 23409,
+              "output": 761,
+              "ms": 6348,
+              "match": false
+            },
+            {
+              "input": 2351,
+              "output": 720,
+              "ms": 4999,
+              "match": false
+            }
+          ]
+        },
+        {
+          "scenario": "pr-velocity-stale-triage",
+          "at": "2026-12-26T19:22:06.151Z",
+          "measurements": [
+            {
+              "input": 10796,
+              "output": 388,
+              "ms": 3818,
+              "match": true
+            },
+            {
+              "input": 1972,
+              "output": 296,
+              "ms": 2906,
+              "match": true
+            }
+          ]
+        },
+        {
+          "scenario": "incident-root-cause",
+          "at": "2026-12-26T19:22:11.270Z",
+          "measurements": [
+            {
+              "input": 8867,
+              "output": 324,
+              "ms": 3952,
+              "match": true
+            },
+            {
+              "input": 1888,
+              "output": 735,
+              "ms": 4776,
+              "match": true
+            }
+          ]
+        },
+        {
+          "scenario": "enterprise-health-scoring",
+          "at": "2026-12-26T19:22:16.295Z",
+          "measurements": [
+            {
+              "input": 36053,
+              "output": 385,
+              "ms": 3989,
+              "match": false
+            },
+            {
+              "input": 2144,
+              "output": 872,
+              "ms": 4698,
+              "match": true
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "count": 8,
+        "sides": [
+          {
+            "input": 153177,
+            "output": 3559,
+            "tokens": 156736,
+            "matches": 4,
+            "median": 5268.5,
+            "faster": 4
+          },
+          {
+            "input": 17260,
+            "output": 5423,
+            "tokens": 22683,
+            "matches": 6,
+            "median": 4887.5,
+            "faster": 4
+          }
+        ],
+        "reduction": 85.52789403838301
+      },
+      "breakdown": {
+        "q4-churn-refund-audit": {
+          "count": 2,
+          "sides": [
+            {
+              "input": 48789,
+              "output": 1451,
+              "tokens": 50240,
+              "matches": 0,
+              "median": 6177,
+              "faster": 1
+            },
+            {
+              "input": 4586,
+              "output": 1692,
+              "tokens": 6278,
+              "matches": 0,
+              "median": 5851,
+              "faster": 1
+            }
+          ],
+          "reduction": 87.50398089171975
+        },
+        "pr-velocity-stale-triage": {
+          "count": 2,
+          "sides": [
+            {
+              "input": 20612,
+              "output": 718,
+              "tokens": 21330,
+              "matches": 2,
+              "median": 4338.5,
+              "faster": 0
+            },
+            {
+              "input": 4090,
+              "output": 578,
+              "tokens": 4668,
+              "matches": 2,
+              "median": 3188,
+              "faster": 2
+            }
+          ],
+          "reduction": 78.11533052039381
+        },
+        "incident-root-cause": {
+          "count": 2,
+          "sides": [
+            {
+              "input": 17734,
+              "output": 648,
+              "tokens": 18382,
+              "matches": 2,
+              "median": 5397,
+              "faster": 1
+            },
+            {
+              "input": 3967,
+              "output": 1458,
+              "tokens": 5425,
+              "matches": 2,
+              "median": 5651.5,
+              "faster": 1
+            }
+          ],
+          "reduction": 70.48743335872048
+        },
+        "enterprise-health-scoring": {
+          "count": 2,
+          "sides": [
+            {
+              "input": 66042,
+              "output": 742,
+              "tokens": 66784,
+              "matches": 0,
+              "median": 4833.5,
+              "faster": 2
+            },
+            {
+              "input": 4617,
+              "output": 1695,
+              "tokens": 6312,
+              "matches": 2,
+              "median": 5583.5,
+              "faster": 0
+            }
+          ],
+          "reduction": 90.54863440344992
+        }
+      }
+    }
+  ],
   "pages": {
     "home": {
       "title": "What does the field evidence show?",
@@ -446,7 +754,7 @@ const library = {
     },
     "weekly": {
       "title": "Weekly Intelligence",
-      "description": "Read the latest Weekly Intelligence issue, browse past reading lists and subscribe to new reports and weekly updates via RSS.",
+      "description": "Read the latest Weekly Intelligence issue, browse past reading lists and subscribe to reports, experiments and weekly updates via RSS.",
       "section": "Overview",
       "url": "https://khasbutdinov.github.io/ai-in-og/weekly.html",
       "image": "https://khasbutdinov.github.io/ai-in-og/previews/weekly.png"
@@ -500,6 +808,13 @@ const library = {
       "url": "https://khasbutdinov.github.io/ai-in-og/research.html",
       "image": "https://khasbutdinov.github.io/ai-in-og/previews/research.png"
     },
+    "experiments": {
+      "title": "Experiments",
+      "description": "Compare AI systems on the same tasks. Inspect the measurements, download the data and rerun each experiment from its source.",
+      "section": "Overview",
+      "url": "https://khasbutdinov.github.io/ai-in-og/experiments.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/experiments.png"
+    },
     "labs": {
       "title": "Labs",
       "description": "Use synthetic oilfield data to test a forecast, compare readings and trace a control decision. Explore the technology map and five interactive exercises.",
@@ -520,6 +835,15 @@ const library = {
       "section": "Overview",
       "url": "https://khasbutdinov.github.io/ai-in-og/about.html",
       "image": "https://khasbutdinov.github.io/ai-in-og/previews/about.png"
+    },
+    "exp-001": {
+      "title": "MCP-style tool calling vs. Code Mode",
+      "description": "Code Mode used fewer tokens in all eight pairs and finished first in four. Only the account health task showed a difference in accuracy.",
+      "section": "EXP-001 / Experiments",
+      "url": "https://khasbutdinov.github.io/ai-in-og/exp-001.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/exp-001.png",
+      "date": "2026-12-26",
+      "experiment": "exp-001"
     },
     "report-1": {
       "title": "Real-time production intelligence",

@@ -9,6 +9,7 @@
     "test:browser": "node tests/browser.mjs",
     "stage": "node scripts/stage.mjs",
     "weekly": "node scripts/weekly.mjs",
+    "experiment": "node scripts/import-experiment.mjs",
     "check": "npm test && npm run build && npm run stage"
   },
   "devDependencies": {

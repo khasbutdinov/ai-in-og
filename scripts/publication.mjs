@@ -1,6 +1,13 @@
 import { move, plain } from "./editions.mjs";
 
-export function catalog({ site, cards, reports, topics, archive }) {
+export function catalog({
+  site,
+  cards,
+  reports,
+  topics,
+  archive,
+  experiments,
+}) {
   const base = new URL(site.url);
   if (
     base.protocol !== "https:" ||
@@ -38,6 +45,11 @@ export function catalog({ site, cards, reports, topics, archive }) {
       topics[key]?.label && key !== "weekly" ? topics[key].label : "Overview",
     );
   }
+  for (const e of experiments)
+    add(e.key, e.title, e.summary, e.id + " / Experiments", {
+      date: e.date,
+      experiment: e.key,
+    });
   cards.forEach((card, i) => {
     const match = reports[i + 1].match(
       /^<h1>(.+?)<\/h1>\s*<p>(\d{1,2} [A-Za-z]+ \d{4})<\/p>/,
@@ -87,7 +99,7 @@ export function sitemap(pages) {
 }
 export function feed({ site, pages }) {
   // A coverage week is not a publication timestamp. Use its last day for
-  // ordering, and emit pubDate only for reports with an editorial date.
+  // ordering, and emit pubDate only for dated reports and experiments.
   const order = (p) => p.date || move(p.week, 6);
   const entries = Object.values(pages)
     .filter((p) => p.date || p.week)
@@ -105,7 +117,11 @@ export function feed({ site, pages }) {
       '      <guid isPermaLink="true">' + xml(p.url) + "</guid>",
       "      <description>" + xml(p.description) + "</description>",
       "      <category>" +
-        (p.week ? "Weekly Intelligence" : "Research") +
+        (p.week
+          ? "Weekly Intelligence"
+          : p.experiment
+            ? "Experiments"
+            : "Research") +
         "</category>",
       ...(p.date
         ? ["      <pubDate>" + new Date(p.date).toUTCString() + "</pubDate>"]

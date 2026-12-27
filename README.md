@@ -1,6 +1,6 @@
 # AI in oil and gas
 
-Eight English reports on engineering applications of AI, a technology map and five interactive exercises. The site runs from a static directory. Open `index.html` in Chrome or serve the directory from a web server. Keep the relative paths intact.
+Eight English reports on engineering applications of AI, original experiments, a technology map and five interactive exercises. The site runs from a static directory. Open `index.html` in Chrome or serve the directory from a web server. Keep the relative paths intact.
 
 ## Edit a report
 
@@ -8,6 +8,10 @@ Eight English reports on engineering applications of AI, a technology map and fi
 2. Edit the matching card in `content/reports/library.json` if the title, summary, lead or test changes. Cards use the report order.
 3. Check related items in `content/topics.json` and weekly editions in `content/weekly/`. Weekly editions resolve the exact heading at build time. A link such as `#report-8-part-29` points to the 30th H2 or H3 in report 8. The index starts at zero. Recheck destinations after adding or moving headings.
 4. Rebuild the site and export the PDFs. Run the tests before committing the source files and their generated outputs.
+
+## Add an experiment
+
+Start with the [experiment guide](EXPERIMENTS.md). Each study has an English brief, a pinned public source and a snapshot of paired measurements. The build creates its page, CSV, sharing card and RSS entry. The next eligible weekly draft links to it once.
 
 ## Build and verify
 
@@ -21,7 +25,7 @@ npm run check
 SITE_ROOT=dist npm run test:browser
 ```
 
-The build compiles Markdown, checks topic targets and writes the data files and the map. Browser data is separate from application logic and loads with ordinary script tags so the site works offline. The browser test runs 26 routes at two widths, from disk and with a simulated HTTPS subdirectory. It checks search, downloads, filters, navigation and example calculations. It makes no live requests to publishers. Set `SITE_ROOT` to test an unpacked copy or `PROOFS` to save screenshots.
+The build compiles Markdown, checks topic targets and writes the data files and the map. Browser data is separate from application logic and loads with ordinary script tags so the site works offline. The browser test runs all sections, reports, experiments and labs at two widths, from disk and with a simulated HTTPS subdirectory. It checks search, downloads, filters, navigation and example calculations. It makes no live requests to publishers. Set `SITE_ROOT` to test an unpacked copy or `PROOFS` to save screenshots.
 
 ## Where to make changes
 
@@ -29,6 +33,7 @@ The build compiles Markdown, checks topic targets and writes the data files and 
 | --- | --- |
 | `content/site.json` | Public base URL, site name, author, descriptions, section labels, featured research, methodology, about text and collection filenames |
 | `content/topics.json` | Topic pages |
+| `content/experiments/`, `content/experiments/runs/` | Experiment briefs and validated measurements |
 | `content/weekly/`, `content/weekly-plan.json` | Weekly editions and the rotation of editorial themes |
 | `content/technology.json`, `content/labs/taxonomy.json` | Technology records, sources and classification rules |
 | `content/register.json` | The 37 product entries in the software guide. A `mapId` reuses the map record and its sources |
@@ -44,13 +49,13 @@ The workbook is an editorial snapshot. Update it separately when replacing an ed
 
 ## Static copy
 
-Use `npm run stage` to assemble the public files in `dist/`. The allowlist of source files is in `scripts/stage.mjs`. Staging uses Chrome offline to render each page and draw a 1200 × 630 PNG from the site's seismic illustration. Only put generated output in this directory. The site has no runtime dependency on npm. The `.nojekyll` marker keeps Markdown downloads intact on GitHub Pages.
+Use `npm run stage` to assemble the public files in `dist/`. The allowlist of source files is in `scripts/stage.mjs`. Staging uses Chrome offline to render each page and draw a 1200 × 630 PNG with a results chart for each experiment and a seismic illustration for other pages. Only put generated output in this directory. The site has no runtime dependency on npm. The `.nojekyll` marker keeps Markdown downloads intact on GitHub Pages.
 
 ## Sharing and subscriptions
 
 Share the addresses in the published navigation. For example, `report-5.html` has its own title, description, canonical URL, structured data and preview. Old links such as `#report-5-part-2` still open in a browser. For a preview of that report, use `report-5.html#part-2`. Each weekly issue has a permanent `weekly-YYYY-MM-DD.html` address based on its Monday. The latest issue and archive are at `weekly.html`.
 
-Staging builds `sitemap.xml` and `rss.xml` from the same catalog. The feed includes reports and weekly editions, each identified by its permanent URL. Report dates come from the Markdown. A weekly coverage period determines sort order only. Every page advertises the feed and the Weekly page offers a copy button for RSS readers.
+Staging builds `sitemap.xml` and `rss.xml` from the same catalog. The feed includes reports, experiments and weekly editions, each identified by its permanent URL. Report dates come from the Markdown. A weekly coverage period determines sort order only. Every page advertises the feed and the Weekly page offers a copy button for RSS readers.
 
 When moving the site, update `url` in `content/site.json` to the public HTTPS directory with a trailing slash. Run `npm run build` and `npm run check`. To inspect the staged copy locally, serve `dist/` and open the root page. The metadata points to the configured public address.
 

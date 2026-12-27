@@ -3,7 +3,7 @@
   "name": "AI in oil & gas",
   "author": "Nayil Khasbutdinov",
   "overview": "What does the field evidence show?",
-  "feed": "New research reports and weekly reading lists on AI in oil and gas, with links to field evidence, simulations and software releases.",
+  "feed": "Research reports, experiments and weekly reading lists on AI in oil and gas, with links to field evidence, measurements and software releases.",
   "navigation": [
     {
       "key": "home",
@@ -14,7 +14,7 @@
     {
       "key": "weekly",
       "label": "Weekly Intelligence",
-      "summary": "Read the latest Weekly Intelligence issue, browse past reading lists and subscribe to new reports and weekly updates via RSS.",
+      "summary": "Read the latest Weekly Intelligence issue, browse past reading lists and subscribe to reports, experiments and weekly updates via RSS.",
       "description": "Weekly reading list and key findings"
     },
     {
@@ -52,6 +52,12 @@
       "label": "Research Library",
       "summary": "Browse eight reports on AI in oil and gas, from drilling to maintenance. Download the research as PDF or Markdown and explore the product index.",
       "description": "All eight reports and downloads"
+    },
+    {
+      "key": "experiments",
+      "label": "Experiments",
+      "summary": "Compare AI systems on the same tasks. Inspect the measurements, download the data and rerun each experiment from its source.",
+      "description": "Original comparisons, measurements and reproducible tests"
     },
     {
       "key": "labs",

@@ -40,7 +40,11 @@ function setMetadata(key) {
         (p.week ? " · Weekly Intelligence · " + p.week : "") +
         " · " +
         site.name;
-  const alt = p.title + " — illustrated seismic section and well path";
+  const alt =
+    p.title +
+    (p.experiment
+      ? " — billed tokens for both methods"
+      : " — illustrated seismic section and well path");
   document.title = title;
   document.head
     .querySelectorAll("[data-page]")

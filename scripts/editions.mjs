@@ -91,12 +91,32 @@ function copy(text) {
     throw Error("Expected plain editorial text");
   return text;
 }
-export function compileIssues(reports, issues = readIssues()) {
+export function compileIssues(
+  reports,
+  issues = readIssues(),
+  experiments = [],
+) {
   const headings = reports.map((r) =>
     [...r.matchAll(/<h[23]>(.+?)<\/h[23]>/g)].map((m) => plain(m[1])),
   );
   const seen = new Set();
-  return issues.map(({ week, title, description, items, releases }, index) => {
+  const featured = new Set();
+  return issues.map((edition, index) => {
+    const {
+      week,
+      title,
+      description,
+      items,
+      releases,
+      experiments: studies = [],
+    } = edition;
+    if (!Array.isArray(studies)) throw Error("Invalid experiment list");
+    for (const key of studies) {
+      const entry = experiments.find((e) => e.key === key);
+      if (!entry || entry.date >= move(week, 7) || featured.has(key))
+        throw Error("Unknown, future or repeated experiment in " + week);
+      featured.add(key);
+    }
     const issue = "Issue " + String(index + 1).padStart(2, "0");
     if (items.length !== 3 || new Set(items.map((x) => x.report)).size !== 3)
       throw Error("Choose three different reports");
@@ -141,6 +161,7 @@ export function compileIssues(reports, issues = readIssues()) {
       description: copy(description),
       items: links,
       releases: updates,
+      ...(studies.length ? { experiments: studies } : {}),
     };
   });
 }

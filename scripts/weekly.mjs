@@ -123,20 +123,33 @@ export async function collect(week, request = fetch) {
     unavailable,
   };
 }
-export function createIssue(week, history, reports, releases) {
+export function createIssue(
+  week,
+  history,
+  reports,
+  releases,
+  experiments = [],
+) {
   monday(week);
   if (history.at(-1).week >= week)
     throw Error("Only append a new, completed reporting week");
   const plan = content("weekly-plan");
   const theme = plan[(history.length - 1) % plan.length];
+  // An experiment can reach main after the week it was run. Pick it up in
+  // the next draft and keep every already reviewed edition unchanged.
+  const covered = new Set(history.flatMap((issue) => issue.experiments || []));
+  const fresh = experiments
+    .filter((e) => e.date < move(week, 7) && !covered.has(e.key))
+    .map((e) => e.key);
   const issue = {
     week,
     title: theme.title,
     description: theme.description,
     items: readings(reports, history, theme.reports),
     releases,
+    ...(fresh.length ? { experiments: fresh } : {}),
   };
-  compileIssues(reports, [...history, issue]);
+  compileIssues(reports, [...history, issue], experiments);
   return issue;
 }
 
@@ -160,9 +173,9 @@ export async function draft({
     console.log("No new edition for " + week);
     return;
   }
-  const { reports } = compile();
+  const { reports, experiments, pages } = compile();
   const { releases, unavailable } = await collect(week, request);
-  const issue = createIssue(week, history, reports, releases);
+  const issue = createIssue(week, history, reports, releases, experiments);
   const json = JSON.stringify(issue, null, 2) + "\n";
   if (unavailable.length)
     console.warn("Unavailable release sources: " + unavailable.join(", "));
@@ -183,13 +196,20 @@ export async function draft({
     ),
     ...(releases.length
       ? []
-      : [
-          "No eligible stable releases were found in the sources checked. The issue contains a reading list only.",
-        ]),
+      : ["No eligible stable releases were found in the sources checked."]),
     ...(unavailable.length
       ? ["", "Unavailable sources · " + unavailable.join(", ")]
       : []),
     "",
+    ...(issue.experiments
+      ? [
+          "### New experiments",
+          ...issue.experiments.map(
+            (key) => "- [" + key.toUpperCase() + "](" + pages[key].url + ")",
+          ),
+          "",
+        ]
+      : []),
     "### From the research library",
     ...issue.items.map(
       (r) =>

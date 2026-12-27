@@ -4,9 +4,10 @@ import { existsSync, statSync } from "node:fs";
 import { chromium } from "playwright-core";
 import { compile, content } from "../scripts/build.mjs";
 
-const { site, cards, topics, archive, pages } = compile();
+const { site, cards, topics, archive, pages, experiments } = compile();
 const routes = [
   ...site.navigation.map((n) => n.key),
+  ...experiments.map((e) => e.key),
   ...cards.map((_, i) => "report-" + (i + 1)),
   ...Object.keys(site.labTitles).map((n) => "lab-" + n),
 ];
@@ -237,7 +238,37 @@ async function checkViewport(width, height, hosted) {
           assert.equal(await lab.locator("#status").textContent(), label);
         }
       }
-    } else if (["home", "research", "report-2", "weekly"].includes(route))
+    } else if (route === "exp-001") {
+      await screenshot(route);
+      const plot = page.locator(".exp-plot");
+      const values = () => plot.locator(".exp-bar strong").allTextContents();
+      assert.deepEqual(await values(), ["156,736", "22,683"]);
+      assert.match(await plot.innerText(), /85\.5% fewer/);
+      assert.equal(await page.locator(".exp-runs table").count(), 8);
+      await page.locator(".exp-runs summary").click();
+      await overflow(page, "paired runs");
+      const control = page.locator(".exp-controls select");
+      await control.selectOption("enterprise-health-scoring");
+      assert.deepEqual(await values(), ["66,784", "6,312"]);
+      await page.locator("[data-metric=matches]").click();
+      assert.deepEqual(await values(), ["0 / 2", "2 / 2"]);
+      assert.equal(await page.locator(".exp-runs[open] table").count(), 2);
+      await page.locator("[data-metric=median]").click();
+      assert.deepEqual(await values(), ["4.83 s", "5.58 s"]);
+      await control.selectOption("");
+      assert.deepEqual(await values(), ["5.27 s", "4.89 s"]);
+      assert.equal(
+        await page
+          .locator("[data-metric][aria-pressed=true]")
+          .getAttribute("data-metric"),
+        "median",
+      );
+      await page.locator("#theme").click();
+      await overflow(page, "dark results");
+      await page.locator("#theme").click();
+    } else if (
+      ["home", "research", "report-2", "weekly", "experiments"].includes(route)
+    )
       await screenshot(route);
     await overflow(page, route);
     assert.doesNotMatch(
@@ -254,6 +285,38 @@ async function checkViewport(width, height, hosted) {
       .evaluateAll((links) => links.map((link) => link.getAttribute("href"))))
       assert.ok(statSync(root + "/" + path).size);
   }
+  await visit("home");
+  if (width < 700) {
+    await page.locator("[data-tab=more]").click();
+    await page
+      .locator("#results button")
+      .filter({ hasText: "Experiments" })
+      .first()
+      .click();
+  } else {
+    await page.locator("#side a[data-go=experiments]").click();
+  }
+  await page.waitForURL(destination("experiments"));
+  assert.equal(
+    await page.locator("#hub .exp-card").count(),
+    experiments.length,
+  );
+  await page.locator('.exp-card[data-go="exp-001"]').click();
+  await page.waitForURL(destination("exp-001"));
+  assert.equal(
+    await page.locator("#side a[aria-current=page]").getAttribute("data-go"),
+    "experiments",
+  );
+  await page.locator(".exp-detail a[data-go=experiments]").click();
+  await page.waitForURL(destination("experiments"));
+  await page.locator(".searchlink").click();
+  await page.locator("#find").fill("EXP-001");
+  await page
+    .locator("#results button")
+    .filter({ hasText: "EXP-001" })
+    .first()
+    .click();
+  await page.waitForURL(destination("exp-001"));
   await visit("research");
   await page.locator("#archive input").fill("PetroBench");
   assert.equal(await page.locator("#rows .row").count(), 1);
@@ -273,7 +336,7 @@ async function checkViewport(width, height, hosted) {
     topics.weekly.releases.length,
   );
   const first = topics.weekly.items[0];
-  await page.locator("#hub .lab").first().click();
+  await page.locator('#hub .lab[data-go^="report-"]').first().click();
   await page.waitForURL(
     destination("report-" + first.report + "-part-" + first.part),
   );
@@ -336,9 +399,31 @@ async function checkPublication() {
     assert.equal(schema.url, entry.url);
     assert.equal(await page.locator("h1").count(), 1, key);
     assert.ok(await page.locator("h1").isVisible(), key);
+    if (entry.experiment) {
+      const e = experiments.find((e) => e.key === key);
+      assert.equal(
+        await attr(".exp-detail a[download]", "href"),
+        "generated/" + key + ".csv",
+      );
+      assert.ok(
+        (await attr('.exp-detail a[href$="results.json"]', "href")).includes(
+          e.source.revision,
+        ),
+      );
+      assert.equal(
+        await page.locator(".exp-runs table").count(),
+        e.stats.count,
+      );
+      assert.ok(await page.locator(".exp-plot").isVisible());
+      assert.ok(await page.locator(".exp-controls select").isHidden());
+    }
     if (key.startsWith("report-"))
       assert.ok((await page.locator("#full").innerText()).length > 1000);
-    if (entry.week) assert.equal(await page.locator("#hub .lab").count(), 3);
+    if (entry.week)
+      assert.equal(
+        await page.locator('#hub .lab[data-go^="report-"]').count(),
+        3,
+      );
     for (const link of await page
       .locator("a[data-go]")
       .evaluateAll((links) => links.map((l) => l.href.split("#")[0])))
@@ -390,7 +475,7 @@ async function checkPublication() {
     await reader.locator("#hub h1").innerText(),
     topics.weekly.title,
   );
-  await reader.locator("#hub .lab").first().click();
+  await reader.locator('#hub .lab[data-go^="report-"]').first().click();
   const { report, part } = topics.weekly.items[0];
   const path = base + "report-" + report + ".html#part-" + part;
   await reader.waitForURL(path);

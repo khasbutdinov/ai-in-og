@@ -6,6 +6,7 @@ The workflow in [site.yml](.github/workflows/site.yml) runs the **Publication ga
 
 - Check the workflow files with actionlint. Scan the tracked snapshot with Gitleaks and redact matches. This scan does not cover historical commits.
 - Install locked npm packages with lifecycle scripts disabled. Run source and edition tests before regenerating the site so stale committed output fails the check.
+- On PRs, compare each added or modified [experiment](EXPERIMENTS.md) with the public results at the specified commit. A mismatch or unavailable source blocks that change. Unrelated PRs and the production build use local data.
 - Stage the explicit file list in `dist/`. Exclude the source data, tests, build tools and administrator scripts. Inspect public text, PDF text and links, and spreadsheet cells. Compare each numbered PDF with its Markdown render. The language filter recognizes unexpected writing systems and common non-English phrases. Keep editorial review for terminology, names and factual accuracy.
 - Exercise all routes from disk and at a simulated HTTPS subdirectory in Chrome at 390 × 844 and 1360 × 920. The tests check the local destinations, examples and interactions. They do not certify third-party uptime.
 - Upload only the verified artifact from `main`. A failing check stops deployment. GitHub Pages continues to serve the last successful deployment.
@@ -26,7 +27,9 @@ The ruleset requires a pull request, up-to-date checks from GitHub Actions and r
 
 [weekly.yml](.github/workflows/weekly.yml) runs at 12:17 UTC on Mondays, currently 09:17 in Buenos Aires. The time window is the previous local Monday through Sunday. Use **Run workflow** on `main` for a preview. Leave the date blank or choose a Monday in a completed week. Preview defaults to on. A previously issued week is a no-op.
 
-The scheduler reads the public GitHub releases of the seven projects listed in [editions.mjs](scripts/editions.mjs). It checks the most recent 100 releases per project and selects the latest eligible stable release published in the week. It reconstructs the official URL from a known repository and a validated tag. It ignores descriptions, draft releases, prereleases and unrelated URLs. A partial failure is listed for reviewers. If all providers fail, the job stops. If none of the available sources have an eligible release, the edition contains a reading list only.
+The scheduler reads the public GitHub releases of the seven projects listed in [editions.mjs](scripts/editions.mjs). It checks the most recent 100 releases per project and selects the latest eligible stable release published in the week. It reconstructs the official URL from a known repository and a validated tag. It ignores descriptions, draft releases, prereleases and unrelated URLs. A partial failure is listed for reviewers. If all providers fail, the job stops. If no eligible release is available, the draft omits the release list.
+
+Each draft links to experiments already on the main branch and dated on or before the Sunday of the issue. It skips experiments featured in earlier issues. This lets a late addition appear in the next draft while preserving the archive.
 
 Three readings come from existing cited case studies. Eight themes rotate. The least recently used case in each selected report comes first. The dated files provide the archive. These selections do not claim to be new field events. There are no paid model calls, private data connections or social posts.
 
@@ -34,7 +37,7 @@ The bot can propose only one new file in `content/weekly/` and the rebuilt `gene
 
 ### Owner review
 
-1. Open the bot PR and check the three readings, direct release links, dates, missing sources and the two-file diff. If GitHub displays **Approve workflows to run**, authorize the checks. This is separate from editorial approval. [Workflow triggers with GITHUB_TOKEN](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+1. Open the bot PR and check the three readings, any featured experiments, direct release links, dates, missing sources and the two-file diff. If GitHub displays **Approve workflows to run**, authorize the checks. This is separate from editorial approval. [Workflow triggers with GITHUB_TOKEN](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
 2. If edits are necessary, update the dated JSON on the PR branch and rerun `npm run build`. Keep the regenerated file with the edit. Review the new commit.
 3. Approve the final version and merge only after the gate passes. Closing an unwanted PR leaves the current issue in place. There is no auto-merge step.
 4. For a correction after publication, submit a corrective PR and review it through the same gate.
