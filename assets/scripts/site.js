@@ -1,6 +1,10 @@
 "use strict";
 const $ = (s) => document.querySelector(s);
 const { site, reports } = library;
+const feedUrl = site.url + "rss.xml";
+$(".feed-link").href = feedUrl;
+for (const template of document.querySelectorAll("template[data-view]"))
+  template.replaceWith(template.content);
 const titles = site.labTitles,
   collection = site.collection;
 const descriptions = site.navigation.map((x) => x.description);
@@ -19,7 +23,8 @@ $("#feature-label").textContent =
   "Featured research  /  " + String(feature.report).padStart(2, "0");
 $("#hero h1").textContent = data[feature.report][0];
 $("#hero p").textContent = feature.description;
-$("#read-feature").onclick = () => go(feature.report);
+$("#read-feature").dataset.go = "report-" + feature.report;
+$("#read-feature").href = hrefFor("report-" + feature.report);
 $(".logo").onclick = () => go("home");
 $(".searchlink").onclick = () => panel("search");
 $("#theme").onclick = () => {
@@ -46,6 +51,7 @@ const icons = {
 const sections = site.navigation.map((x) => [x.key, x.label, icons[x.key]]);
 const sel = $("#archive select"),
   q = $("#archive input");
+sel.length = 1;
 data.slice(1).forEach((d) => sel.add(new Option(d[1], d[1])));
 function list() {
   let n = 0;
@@ -63,9 +69,9 @@ function list() {
           return "";
         n++;
         return (
-          '<button class=row data-go="report-' +
-          i +
-          '"><span class=num>0' +
+          "<a class=row " +
+          linkTo("report-" + i) +
+          "><span class=num>0" +
           i +
           "</span><span><strong>" +
           t +
@@ -73,7 +79,7 @@ function list() {
           s +
           "</em></span><span class=tag>" +
           c +
-          '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19L19 5M6 5H19V18"/></svg></button>'
+          '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19L19 5M6 5H19V18"/></svg></a>'
         );
       })
       .reverse()
@@ -125,8 +131,19 @@ $("#downloads div").innerHTML = collection
   )
   .join("");
 document.addEventListener("click", (event) => {
-  const button = event.target.closest("button");
+  const button = event.target.closest("button,a[data-go]");
   if (!button) return;
+  if (button.matches("a")) {
+    if (
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.button !== 0
+    )
+      return;
+    event.preventDefault();
+  }
   const { go: destination, panel: name, action } = button.dataset;
   if (destination) go(destination);
   if (name) panel(name);
@@ -134,17 +151,21 @@ document.addEventListener("click", (event) => {
   if (action === "expand") $("iframe")?.requestFullscreen?.();
   if (action === "full") $("#full").scrollIntoView();
   if (action === "reset") clearSearch();
+  if (action === "copy-feed") copyFeed(button);
 });
 function go(i) {
-  const hash = "#" + (typeof i === "number" ? "report-" + i : i);
-  if (location.hash === hash) route();
-  else location.hash = hash;
+  const key = typeof i === "number" ? "report-" + i : i;
+  if (currentKey() === key) return route();
+  if (!published) {
+    location.hash = key;
+    return;
+  }
+  history.pushState(null, "", hrefFor(key));
+  route();
 }
 const side = $("#side"),
   hub = $("#hub"),
-  latest = document.createElement("section");
-latest.id = "latest";
-$("#hero").after(latest);
+  latest = $("#latest");
 const sheet = $("#sheet"),
   find = $("#find"),
   results = $("#results"),
@@ -172,9 +193,9 @@ side.innerHTML = groups
         .map((i) => {
           const [k, t, d] = sections[i];
           return (
-            '<a href="#' +
-            k +
-            '">' +
+            "<a " +
+            linkTo(k) +
+            ">" +
             icon(d) +
             t +
             (i === 8
@@ -403,13 +424,13 @@ function target({ report: n, part }) {
 }
 function item(r) {
   return (
-    '<button class=lab data-go="' +
-    target(r) +
-    '">' +
+    "<a class=lab " +
+    linkTo(target(r)) +
+    ">" +
     r.title +
     "<span>" +
     r.summary +
-    "</span><i>→</i></button>"
+    "</span><i>→</i></a>"
   );
 }
 latest.innerHTML =
@@ -417,9 +438,9 @@ latest.innerHTML =
   topics.weekly.items
     .map(
       (r) =>
-        '<a href="#' +
-        target(r) +
-        '"><small>' +
+        "<a " +
+        linkTo(target(r)) +
+        "><small>" +
         data[r.report][1] +
         "</small><h3>" +
         r.title +
@@ -428,18 +449,22 @@ latest.innerHTML =
         "</p></a>",
     )
     .join("") +
-  '</div><button class=textlink data-go="weekly">Weekly Intelligence · ' +
+  "</div><a class=textlink " +
+  linkTo("weekly") +
+  ">Weekly Intelligence · " +
   site.issue +
-  " →</button><h2>Latest research</h2>" +
+  " →</a><h2>Latest research</h2>" +
   library.cards
     .map((_, i) => i + 1)
     .slice(-3)
     .reverse()
     .map((i) => item({ report: i, ...library.cards[i - 1] }))
     .join("") +
-  '<br><button class=cta data-go="research">All ' +
+  "<br><a class=cta " +
+  linkTo("research") +
+  ">All " +
   (data.length - 1) +
-  " reports →</button>";
+  " reports →</a>";
 const method =
   "<small>Editorial practice</small><h1>Methodology</h1><p>" +
   site.methodology.lead +
@@ -475,6 +500,32 @@ function weeklyContent(edition) {
     edition.items.map(item).join("")
   );
 }
+const editions = new Map(
+  [...library.archive, topics.weekly].map((issue) => [
+    "weekly-" + issue.week,
+    issue,
+  ]),
+);
+function issueLink(edition) {
+  return (
+    '<a class="textlink" ' +
+    linkTo("weekly-" + edition.week) +
+    ">Link to this issue</a>"
+  );
+}
+async function copyFeed(button) {
+  const status = button.nextElementSibling;
+  try {
+    await navigator.clipboard.writeText(feedUrl);
+    status.textContent = "Feed link copied.";
+  } catch {
+    status.textContent = "Copy this link into your RSS reader: " + feedUrl;
+  }
+}
+const subscribe =
+  '<div class="subscribe"><a href="' +
+  feedUrl +
+  '">Subscribe via RSS</a><button data-action="copy-feed">Copy feed link</button><span role="status"></span></div>';
 function previousIssues() {
   if (!library.archive.length) return "";
   return (
@@ -491,34 +542,30 @@ function previousIssues() {
           "</summary><p>" +
           edition.description +
           "</p>" +
+          issueLink(edition) +
           weeklyContent(edition) +
           "</details>",
       )
       .join("")
   );
 }
-function renderPage() {
-  let k = location.hash.slice(1) || "home",
-    entry = sections.find((x) => x[0] === k),
-    tab = entry ? k : k.startsWith("lab-") ? "labs" : "research";
-  side.querySelectorAll("a").forEach((a) => {
-    if (a.hash === "#" + tab) a.setAttribute("aria-current", "page");
-    else a.removeAttribute("aria-current");
-  });
+function renderPage(k) {
+  const issue = editions.get(k);
   $("#archive").hidden = k !== "research";
   latest.hidden = $("#hero").hidden = k === "research";
   hub.hidden = true;
-  if (Object.hasOwn(topics, k) || k === "methodology") {
+  hub.replaceChildren();
+  if (Object.hasOwn(topics, k) || issue || k === "methodology") {
     $("main").hidden = el.hidden = true;
     el.innerHTML = "";
     hub.hidden = false;
-    document.title = entry[1] + " · AI in OG";
     scrollTo(0, 0);
     if (k === "methodology") hub.innerHTML = method;
     else {
-      const { label, title, description: desc, items } = topics[k];
+      const { label, title, description: desc, items } = issue || topics[k];
       hub.innerHTML =
         "<small><i class=dot></i>" +
+        (issue || k === "weekly" ? "Weekly Intelligence · " : "") +
         label +
         "</small><h1>" +
         title +
@@ -540,13 +587,22 @@ function renderPage() {
               .join("") +
             "</div>"
           : "") +
-        (k === "weekly"
-          ? weeklyContent(topics.weekly) + previousIssues()
-          : items.map(item).join("")) +
+        (issue
+          ? '<a class="textlink" ' +
+            linkTo("weekly") +
+            ">All issues</a>" +
+            weeklyContent(issue) +
+            subscribe
+          : k === "weekly"
+            ? issueLink(topics.weekly) +
+              subscribe +
+              weeklyContent(topics.weekly) +
+              previousIssues()
+            : items.map(item).join("")) +
         '<br><button class=textlink data-go="research">Open research library →</button>';
     }
   } else {
-    renderArticle();
+    renderArticle(k);
   }
 }
 
@@ -555,39 +611,42 @@ let current = "",
   savedY = 0;
 history.scrollRestoration = "manual";
 function route() {
-  const key = location.hash.slice(1) || "home",
+  const key = currentKey(),
     report = key.startsWith("report-"),
     lab = key.startsWith("lab-"),
     inside = report || lab,
     wasInside = /^(report|lab)-/.test(current);
+  if (published && location.hash.slice(1) === key)
+    history.replaceState(null, "", hrefFor(key));
   if (sheet.open) dismiss();
   if (inside && !wasInside) {
     originKey =
-      (sections.some((s) => s[0] === current) ? current : null) ||
+      (Object.hasOwn(pages, current) ? current : null) ||
       (lab ? "labs" : "research");
     savedY = scrollY;
   }
   const parent = inside ? originKey : key;
+  const section = editions.has(parent) ? "weekly" : parent;
   const tab = groups[1].some((i) => sections[i][0] === parent)
     ? "topics"
     : groups[2].some((i) => sections[i][0] === parent)
       ? "more"
-      : parent;
-  renderPage();
-  document.title = key === "home" ? "Overview · AI in OG" : document.title;
+      : section;
+  renderPage(key);
+  setMetadata(key);
   dock.querySelectorAll("button").forEach((b) => {
     if (b.dataset.tab === tab) b.setAttribute("aria-current", "page");
     else b.removeAttribute("aria-current");
   });
   side.querySelectorAll("a").forEach((a) => {
-    if (a.hash === "#" + parent) a.setAttribute("aria-current", "page");
+    if (a.dataset.go === section) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
   trail.hidden = !inside;
   if (inside) {
     trail.innerHTML =
       "<button id=return>← " +
-      getTitle(parent) +
+      getTitle(section) +
       "</button>" +
       (report
         ? '<button data-panel="contents">' +
@@ -615,7 +674,10 @@ function progress() {
 }
 addEventListener("scroll", progress, { passive: true });
 
-onhashchange = route;
+addEventListener("popstate", route);
+addEventListener("hashchange", () => {
+  if (currentKey() !== current) route();
+});
 function updateLab() {
   const f = $("article.wide iframe");
   if (f)
@@ -640,9 +702,8 @@ new MutationObserver(updateLab).observe(document.body, {
   attributes: true,
   attributeFilter: ["class"],
 });
-function renderArticle() {
-  const key = location.hash.slice(1),
-    i = Number(key.split("-")[1]),
+function renderArticle(key) {
+  const i = Number(key.split("-")[1]),
     lab = key.startsWith("lab-") && titles[i];
   const active =
     lab ||
@@ -654,22 +715,14 @@ function renderArticle() {
   el.classList.toggle("wide", !!lab);
   el.innerHTML = "";
   scrollTo(0, 0);
-  document.title =
-    "AI in OG · " +
-    (lab ||
-      (!active
-        ? "Research library"
-        : key === "about"
-          ? "About"
-          : key === "labs"
-            ? "Labs"
-            : data[i][0]));
   if (!active) return;
   if (lab) {
     el.innerHTML =
-      "<small>Interactive lab</small><h2>" +
+      "<small>Interactive lab</small><h1>" +
       lab +
-      '</h2><div class=actions><button data-go="' +
+      '</h1><p class="lab-summary">' +
+      pages[key].description +
+      '</p><div class=actions><button data-go="' +
       (i ? "report-" + i : "research") +
       '">' +
       (i ? "Related research" : "All research") +
@@ -691,13 +744,13 @@ function renderArticle() {
       Object.keys(titles)
         .map(
           (n) =>
-            '<button class=lab data-go="lab-' +
-            n +
-            '"><small>0' +
+            "<a class=lab " +
+            linkTo("lab-" + n) +
+            "><small>0" +
             n +
             "</small>" +
             titles[n] +
-            " →</button>",
+            " →</a>",
         )
         .join("");
     return;
@@ -707,6 +760,11 @@ function renderArticle() {
       "<small>About</small><h1>AI in OG</h1><p>" + site.about + "</p>";
     return;
   }
+  const month = new Date(pages[pageKey(key)].date).toLocaleDateString("en-GB", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
   const [t, c, s, a, b] = data[i],
     next = (i % (data.length - 1)) + 1;
   el.innerHTML =
@@ -714,14 +772,16 @@ function renderArticle() {
     c +
     " / 0" +
     i +
-    " · Dec 2026</small><h1>" +
+    " · " +
+    month +
+    '</small><div class="report-intro">' +
     t +
-    "</h1><p class=brief>" +
+    "</div><p class=brief>" +
     s +
     '</p><div class=actions><button class=cta data-action="full">Full report ↓</button>' +
     file(i + ".pdf", "PDF") +
     file(i + ".md", "Markdown") +
-    (titles[i] ? '<button data-go="lab-' + i + '">Open lab →</button>' : "") +
+    (titles[i] ? "<a " + linkTo("lab-" + i) + ">Open lab →</a>" : "") +
     "</div><p>" +
     a +
     "</p><h3>What to check</h3><p>" +
@@ -735,6 +795,9 @@ function renderArticle() {
     '">Next · ' +
     data[next][0] +
     ' →</button><button id=up aria-label="Back to top" data-action="top">↑</button>';
+  el.querySelectorAll("#full h2,#full h3").forEach(
+    (node, idx) => (node.id = "part-" + idx),
+  );
   let headings = [...el.querySelectorAll("#full h2")],
     toc = document.createElement("details");
   toc.innerHTML = "<summary>Contents</summary>";

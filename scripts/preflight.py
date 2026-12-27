@@ -2,8 +2,10 @@
 import html
 import json
 import re
+import struct
 import sys
 import unicodedata
+import zlib
 from pathlib import Path
 from zipfile import ZipFile
 from xml.etree import ElementTree
@@ -59,8 +61,56 @@ def check_report(source, pages, links):
         raise ValueError("report and PDF citations differ")
 
 
+def check_preview(data):
+    """Only accept a 1200x630 canvas PNG, without metadata or trailing bytes."""
+    if not data.startswith(b"\x89PNG\r\n\x1a\n") or len(data) > 5_000_000:
+        raise ValueError("invalid preview")
+    offset = 8
+    tags = []
+    while offset < len(data):
+        size, tag = struct.unpack_from(">I4s", data, offset)
+        end = offset + 8 + size
+        checksum, = struct.unpack_from(">I", data, end)
+        if checksum != zlib.crc32(data[offset + 4:end]):
+            raise ValueError("damaged preview")
+        if tag == b"IHDR" and (size != 13 or struct.unpack_from(">II", data, offset + 8) != (1200, 630)):
+            raise ValueError("incorrect preview size")
+        if tag == b"IEND" and size:
+            raise ValueError("unexpected preview data")
+        tags.append(tag)
+        offset = end + 4
+    if not re.fullmatch(b"IHDR(?:IDAT)+IEND", b"".join(tags)):
+        raise ValueError("unexpected preview metadata")
+
+
+def check_feeds(root, library):
+    pages = library["pages"]
+    sitemap = ElementTree.parse(root / "sitemap.xml")
+    urls = [node.text for node in sitemap.findall("{*}url/{*}loc")]
+    if sorted(urls) != sorted(p["url"] for p in pages.values()):
+        raise ValueError("sitemap differs from the page catalog")
+    feed = ElementTree.parse(root / "rss.xml").getroot()
+    if feed.tag != "rss" or feed.get("version") != "2.0":
+        raise ValueError("invalid RSS channel")
+    items = feed.findall("channel/item")
+    links = [item.findtext("link") for item in items]
+    expected = [p["url"] for p in pages.values() if "date" in p or "week" in p]
+    if sorted(links) != sorted(expected) or any(
+        item.findtext("guid") != item.findtext("link") or not item.findtext("title")
+        or not item.findtext("description") for item in items
+    ):
+        raise ValueError("missing or inconsistent feed items")
+    for key in pages:
+        if not (root / ("index.html" if key == "home" else key + ".html")).is_file():
+            raise ValueError("missing static page")
+        if not (root / "previews" / (key + ".png")).is_file():
+            raise ValueError("missing preview")
+
+
 def inspect_file(path, reports):
-    if path.suffix == ".pdf":
+    if path.suffix == ".png" and path.parent.name == "previews":
+        check_preview(path.read_bytes())
+    elif path.suffix == ".pdf":
         doc = PdfReader(path)
         if doc.is_encrypted or not doc.pages or doc.attachments:
             raise ValueError("unexpected PDF structure")
@@ -108,18 +158,19 @@ def main():
     if not (root / "index.html").is_file():
         sys.exit("Run npm run stage first")
     script = (root / "generated/library.js").read_text(encoding="utf-8")
-    reports = json.loads(script.split("const library = ", 1)[1].strip().removesuffix(";"))["reports"]
+    library = json.loads(script.split("const library = ", 1)[1].strip().removesuffix(";"))
+    check_feeds(root, library)
     failures = []
     for path in sorted(root.rglob("*")):
         if path.is_file():
             try:
-                inspect_file(path, reports)
+                inspect_file(path, library["reports"])
             except Exception as error:
                 reason = str(error) if type(error) is ValueError else type(error).__name__
                 failures.append(f"{path} — {reason}")
     if failures:
         sys.exit("\n".join(failures))
-    print("Checked public text, report text and citations, PDFs and workbook sheets")
+    print("Checked public text, report citations, PDFs, workbook, RSS, sitemap and previews")
 
 if __name__ == "__main__":
     main()

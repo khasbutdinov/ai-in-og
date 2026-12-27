@@ -1,15 +1,22 @@
 // Generated from content/ by npm run build.
 const library = {
   "site": {
+    "url": "https://khasbutdinov.github.io/ai-in-og/",
+    "name": "AI in oil & gas",
+    "author": "Nayil Khasbutdinov",
+    "overview": "What does the field evidence show?",
+    "feed": "New research reports and weekly reading lists on AI in oil and gas, with links to field evidence, simulations and software releases.",
     "navigation": [
       {
         "key": "home",
         "label": "Overview",
+        "summary": "Explore eight reports on AI in oil and gas, from drilling to production. Check the sources, try five interactive exercises and follow Weekly Intelligence.",
         "description": "Highlights and recent research"
       },
       {
         "key": "weekly",
         "label": "Weekly Intelligence",
+        "summary": "Read the latest Weekly Intelligence issue, browse past reading lists and subscribe to new reports and weekly updates via RSS.",
         "description": "Weekly reading list and key findings"
       },
       {
@@ -45,11 +52,13 @@ const library = {
       {
         "key": "research",
         "label": "Research Library",
+        "summary": "Browse eight reports on AI in oil and gas, from drilling to maintenance. Download the research as PDF or Markdown and explore the product index.",
         "description": "All eight reports and downloads"
       },
       {
         "key": "labs",
         "label": "Labs",
+        "summary": "Use synthetic oilfield data to test a forecast, compare readings and trace a control decision. Explore the technology map and five interactive exercises.",
         "description": "Five exercises and a technology map"
       },
       {
@@ -70,6 +79,14 @@ const library = {
       "6": "Check an agent’s water cut calculation",
       "7": "Identify the right pump",
       "8": "Trace a setpoint change"
+    },
+    "labSummaries": {
+      "0": "Filter 60 oil and gas technology examples by topic, category and type of evidence. Follow the sources for each example.",
+      "4": "Fit exponential and harmonic decline curves to the same production data and compare their forecasts at month 24.",
+      "5": "Move a well across a synthetic seismic section. See which model puts the top of salt closer to the reference depth at the well.",
+      "6": "Use a synthetic well record to compare the average daily water cut with water cut calculated from total volumes.",
+      "7": "Compare pressure readings from two sites that use the same pump tag. Check the site, units and time window.",
+      "8": "Read the command log for a simulated well and identify who changed the setpoint and what the controller confirmed."
     },
     "about": "AI in OG examines how oil and gas engineers use AI, what the field evidence shows and what to test before a pilot.",
     "featured": {
@@ -418,5 +435,205 @@ const library = {
     "<h1>Industrial data platforms, MCP and digital twins</h1>\n<p>18 December 2026</p>\n<h2>Identifying the right pump</h2>\n<p>Two sites use the tag P-101. At site A, the highest recorded discharge pressure was 25 bar gauge. At site B, it was 31.8 bar gauge. The readings occurred an hour apart in UTC. An assistant that searches only by tag can return a plausible answer for the wrong pump.</p>\n<h3>Three tests for an engineering team</h3>\n<p>Ask the supplier to align hookload channels from different rigs, repeat a calculation under two permission levels and locate a tank when its equipment tag has no direct link to the 3D model. Cases 01, 07 and 13 show what to inspect.</p>\n<h2>Scope</h2>\n<p>The 18 cases cover data collection, asset identification, access controls, models and simulation. Each describes the evidence available for one task. Product documentation alone cannot establish the configuration at a particular site.</p>\n<h2>Product index</h2>\n<div class=\"table\"><table>\n<thead>\n<tr>\n<th>Case</th>\n<th>Team or product</th>\n<th>Task</th>\n<th>Evidence</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>01</td>\n<td>Falkor · SiteCom and GM Hub</td>\n<td>Matching channels across rigs</td>\n<td>Product documentation</td>\n</tr>\n<tr>\n<td>02</td>\n<td>Corva · Fusion and Traces</td>\n<td>Reconciling drilling records</td>\n<td>Product release</td>\n</tr>\n<tr>\n<td>03</td>\n<td>AVEVA · PI Server and Asset Framework</td>\n<td>Linking time series to equipment</td>\n<td>Product documentation</td>\n</tr>\n<tr>\n<td>04</td>\n<td>Microsoft · Azure Data Manager for Energy</td>\n<td>Finding and copying records</td>\n<td>Release documentation</td>\n</tr>\n<tr>\n<td>05</td>\n<td>SLB · Lumi and Petoro</td>\n<td>Reviewing well planning inputs</td>\n<td>Project account</td>\n</tr>\n<tr>\n<td>06</td>\n<td>Cognite Data Fusion · Industrial MCP</td>\n<td>Matching diagram tags to assets</td>\n<td>Release documentation</td>\n</tr>\n<tr>\n<td>07</td>\n<td>whitson+ · AI Connections</td>\n<td>Controlling project changes</td>\n<td>Product documentation</td>\n</tr>\n<tr>\n<td>08</td>\n<td>Seeq Intelligence · Cloud MCP</td>\n<td>Calling analysis tools</td>\n<td>Early access</td>\n</tr>\n<tr>\n<td>09</td>\n<td>HighByte · Intelligence Hub</td>\n<td>Editing a data pipeline</td>\n<td>Release</td>\n</tr>\n<tr>\n<td>10</td>\n<td>NVIDIA and Cognite · Aker BP</td>\n<td>Detecting unusual sensor behavior</td>\n<td>Project account</td>\n</tr>\n<tr>\n<td>11</td>\n<td>Applied Computing · Orbital</td>\n<td>Modeling plant behavior</td>\n<td>Product release</td>\n</tr>\n<tr>\n<td>12</td>\n<td>Liu and colleagues · Volve, XJ and BH</td>\n<td>Transferring a drilling-rate model</td>\n<td>Research</td>\n</tr>\n<tr>\n<td>13</td>\n<td>Aize · Valhall at Aker BP</td>\n<td>Locating a tank without a direct link</td>\n<td>User account</td>\n</tr>\n<tr>\n<td>14</td>\n<td>FutureOn · FieldTwin Operate</td>\n<td>Connecting subsea layouts to operations</td>\n<td>Launch</td>\n</tr>\n<tr>\n<td>15</td>\n<td>Falkor Surface and NVIDIA Omniverse</td>\n<td>Selecting flanges for review</td>\n<td>Demonstration</td>\n</tr>\n<tr>\n<td>16</td>\n<td>SLB · Olga Online at Johan Sverdrup</td>\n<td>Monitoring multiphase flow</td>\n<td>Field case</td>\n</tr>\n<tr>\n<td>17</td>\n<td>Falkor · K-Spice and LedaFlow</td>\n<td>Simulating process and flow transients</td>\n<td>Product documentation</td>\n</tr>\n<tr>\n<td>18</td>\n<td>Petrobras · Optimal Burn</td>\n<td>Reducing generator fuel use</td>\n<td>Operator report</td>\n</tr>\n</tbody></table>\n</div><h2>Exercise · P-101</h2>\n<p>In this synthetic example, both sites recorded pump discharge pressure hourly on 18 December 2026. Each local shift runs from midnight until 06:00, excluding the 06:00 reading. Both sensors report <a href=\"https://www.nist.gov/blogs/taking-measure/under-pressure-blaise-pascal-barometer-and-bike-tires\" rel=\"noopener noreferrer\" target=\"_blank\">gauge pressure</a>. One bar equals 100 kPa.</p>\n<div class=\"table\"><table>\n<thead>\n<tr>\n<th>Record</th>\n<th>Site A</th>\n<th>Site B</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Pump and sensor</td>\n<td>P-101, PT-A-17</td>\n<td>P-101, PT-B-42</td>\n</tr>\n<tr>\n<td>UTC offset</td>\n<td>UTC−03:00</td>\n<td>UTC−06:00</td>\n</tr>\n<tr>\n<td>UTC interval, end excluded</td>\n<td>03:00–09:00</td>\n<td>06:00–12:00</td>\n</tr>\n<tr>\n<td>Readings from local midnight</td>\n<td>2,150 · 2,300 · 1,970 · 2,240 · 2,500 · 2,060 kPa</td>\n<td>29.0 · 30.1 · 31.8 · 28.9 · 29.4 · 30.0 bar</td>\n</tr>\n<tr>\n<td>Highest recorded pressure</td>\n<td>25 bar at 04:00 local</td>\n<td>31.8 bar at 02:00 local</td>\n</tr>\n<tr>\n<td>Corresponding UTC time</td>\n<td>07:00</td>\n<td>08:00</td>\n</tr>\n</tbody></table>\n</div><p>If the request names only P-101 and the engineer can access both sites, ask which site they mean. For site A, report 2,500 kPa gauge (25 bar gauge) at PT-A-17 at 04:00 local time, based on six samples. The pressure may have peaked between readings.</p>\n<h2>From sensor to answer</h2>\n<p><a href=\"https://energistics.org/witsml-developers-users\" rel=\"noopener noreferrer\" target=\"_blank\">WITSML</a> defines how well data are represented. The <a href=\"https://energistics.org/practical-well-log-standard\" rel=\"noopener noreferrer\" target=\"_blank\">Practical Well Log Standard</a> and <a href=\"https://energistics.org/energistics-publishes-practical-well-log-standard-v4-0\" rel=\"noopener noreferrer\" target=\"_blank\">version 4.0 release</a> help identify the property a curve represents. Retain the original mnemonic, unit, index, wellbore ID and conversion rule when harmonizing names.</p>\n<h3>Why timestamps can mislead</h3>\n<p><a href=\"https://falkor.com/use-cases/rt-gas-shift-hpht\" rel=\"noopener noreferrer\" target=\"_blank\">SiteCom RT Gas Shift</a> uses lag volume to associate a surface gas reading with an earlier downhole interval. Keep the time of measurement, the estimated downhole time and the time the data reached the application. A change in pump rate can affect the lag estimate.</p>\n<h3>Why one catalog can contain different records</h3>\n<p>Microsoft lists <a href=\"https://learn.microsoft.com/en-us/azure/energy-data-services/osdu-services-on-adme\" rel=\"noopener noreferrer\" target=\"_blank\">OSDU services</a> separately. A wellbore record and a <a href=\"https://learn.microsoft.com/en-us/azure/energy-data-services/tutorial-well-delivery-ddms\" rel=\"noopener noreferrer\" target=\"_blank\">Well Delivery record</a> describe different objects. Check the service, schema, record ID and version before treating two search results as duplicates.</p>\n<h2>Combining data across assets</h2>\n<h3>01. Falkor · SiteCom and GM Hub</h3>\n<p><strong>Product documentation</strong> · Matching channels across rigs</p>\n<p><a href=\"https://falkor.com/use-cases/sitecom-gm-hub\" rel=\"noopener noreferrer\" target=\"_blank\">GM Hub</a> addresses inconsistent channel names in <a href=\"https://falkor.com/products/sitecom\" rel=\"noopener noreferrer\" target=\"_blank\">SiteCom</a>. Compare four aliases for hookload. Check units, sample intervals and gaps against the original curves. <a href=\"https://falkor.com/use-cases/rt-data-quality\" rel=\"noopener noreferrer\" target=\"_blank\">Falkor’s quality discussion</a> explains why a missing feed must remain visible.</p>\n<h3>02. Corva · Fusion and Traces</h3>\n<p><strong>Product release</strong> · Reconciling drilling records</p>\n<p><a href=\"https://www.corva.ai/platform/fusion\" rel=\"noopener noreferrer\" target=\"_blank\">Fusion</a> addresses data quality. <a href=\"https://www.corva.ai/blog/webinar-rewind-how-traces-brings-well-data-together\" rel=\"noopener noreferrer\" target=\"_blank\">Traces</a> brings well information together. Use the <a href=\"https://dc-docs.corva.ai/docs/API/choose-the-right-api/\" rel=\"noopener noreferrer\" target=\"_blank\">API guide</a> to compare the live feed with a later query for the same interval. Retain revisions so a corrected record cannot silently replace what the crew saw.</p>\n<h3>03. AVEVA · PI Server and Asset Framework</h3>\n<p><strong>Product documentation</strong> · Linking time series to equipment</p>\n<p>The <a href=\"https://www.aveva.com/content/dam/aveva/documents/perspectives/datasheets/Datasheet_PIServer.pdf#page=6\" rel=\"noopener noreferrer\" target=\"_blank\">PI Server data sheet</a> distinguishes the archive from Asset Framework. The <a href=\"https://community.aveva.com/pi-square-community/f/announcement-board/101200/product-news-mcp-server-for-pi-server---power-industrial-ai-with-trusted-operational-data-and-industrial-context\" rel=\"noopener noreferrer\" target=\"_blank\">MCP announcement</a> describes another way to query that context. Replace a sensor in a test record and check whether historical data still point to the correct instrument.</p>\n<h2>Linking signals to equipment and wells</h2>\n<h3>04. Microsoft · Azure Data Manager for Energy</h3>\n<p><strong>Release documentation</strong> · Finding and copying records</p>\n<p>Check the <a href=\"https://learn.microsoft.com/en-us/azure/energy-data-services/release-notes\" rel=\"noopener noreferrer\" target=\"_blank\">release notes</a> for each feature. <a href=\"https://learn.microsoft.com/en-us/azure/developer/azure-mcp-server/tools/azure-data-manager-for-energy?tabs=azure-mcp-cli\" rel=\"noopener noreferrer\" target=\"_blank\">Azure MCP tools</a> support record and schema queries. The <a href=\"https://learn.microsoft.com/en-us/azure/energy-data-services/concepts-analytics-consumption-zone\" rel=\"noopener noreferrer\" target=\"_blank\">Analytics Consumption Zone</a> provides copies for analysis. Compare the copy’s synchronization time with the revision time in the source system.</p>\n<h3>05. SLB · Lumi and Petoro</h3>\n<p><strong>Project account</strong> · Reviewing well planning inputs</p>\n<p><a href=\"https://www.slb.com/resource-library/article/2026/petoro-and-slb-pioneering-ai-driven-well-planning\" rel=\"noopener noreferrer\" target=\"_blank\">Petoro and SLB</a> describe AI-assisted planning. The <a href=\"https://www.slb.com/products-and-services/delivering-digital-at-scale/software/lumi\" rel=\"noopener noreferrer\" target=\"_blank\">Lumi overview</a> describes the underlying platform. For one offset well, trace the selected interval to the wellbore, report revision and depth reference used in the plan.</p>\n<h3>06. Cognite Data Fusion · Industrial MCP</h3>\n<p><strong>Release documentation</strong> · Matching diagram tags to assets</p>\n<p><a href=\"https://docs.cognite.com/cdf/integration/guides/contextualization/diagram_parsing\" rel=\"noopener noreferrer\" target=\"_blank\">Cognite’s parsing guide</a> describes linking diagrams to industrial data. The <a href=\"https://www.cognite.com/en/resources/blog/cognite-september-2026-release\" rel=\"noopener noreferrer\" target=\"_blank\">September release</a> identifies Industrial MCP as a public preview. The <a href=\"https://www.cognite.com/en/resources/blog/cognite-december-2026-release-industrial-ai-that-clears-the-path-to-action\" rel=\"noopener noreferrer\" target=\"_blank\">December release</a> adds another access route. Confirm the site and equipment ID before accepting an automatically matched tag.</p>\n<h2>What can an agent do through MCP?</h2>\n<h3>07. whitson+ · AI Connections</h3>\n<p><strong>Product documentation</strong> · Controlling project changes</p>\n<p>The <a href=\"https://manual.whitson.com/ai-connections/\" rel=\"noopener noreferrer\" target=\"_blank\">whitson+ manual</a> distinguishes access to data from permission to change a project. Test a read-only account, then repeat with an authorized editor and Agentic Connection disabled. Confirm the saved project version after each attempt. Keep the <a href=\"https://manual.whitson.com/release_notes/external_api/v420/\" rel=\"noopener noreferrer\" target=\"_blank\">API version</a> with the test.</p>\n<h3>08. Seeq Intelligence · Cloud MCP</h3>\n<p><strong>Early access</strong> · Calling analysis tools</p>\n<p>The <a href=\"https://www.seeq.com/resources/press-releases/introducing-seeq-intelligence/\" rel=\"noopener noreferrer\" target=\"_blank\">platform announcement</a> and <a href=\"https://support.seeq.com/latest/cloud/mcp-server\" rel=\"noopener noreferrer\" target=\"_blank\">MCP server documentation</a> cover different releases. Check the license, server version and tools available to the signed-in user. The <a href=\"https://modelcontextprotocol.io/specification/latest/server/tools\" rel=\"noopener noreferrer\" target=\"_blank\">MCP specification</a> describes the interface. The installed service determines what a call can do.</p>\n<h3>09. HighByte · Intelligence Hub</h3>\n<p><strong>Release</strong> · Editing a data pipeline</p>\n<p><a href=\"https://www.highbyte.com/news/press-releases/highbyte-releases-agentic-configuration-for-industrial-dataops\" rel=\"noopener noreferrer\" target=\"_blank\">HighByte</a> describes configuration through agents. Its <a href=\"https://guide.highbyte.com/release/configuration/servers/mcp/\" rel=\"noopener noreferrer\" target=\"_blank\">server guide</a> distinguishes read-only discovery from configuration changes. A remote write can finish after a timeout. Read the actual configuration before considering a retry.</p>\n<h2>Time-series models</h2>\n<h3>10. NVIDIA and Cognite · Aker BP</h3>\n<p><strong>Project account</strong> · Detecting unusual sensor behavior</p>\n<p><a href=\"https://developer.nvidia.com/blog/?p=99642\" rel=\"noopener noreferrer\" target=\"_blank\">NVIDIA</a> describes NV-Tesseract models. <a href=\"https://www.cognite.com/en/company/newsroom/cognite-and-nvidia-operationalize-nv-tesseract-with-aker-bp-to-transform-industrial-anomaly\" rel=\"noopener noreferrer\" target=\"_blank\">Cognite</a> describes connecting alerts to industrial context at Aker BP. Check when the input window closed and when the shift received the alert. Later readings can help explain an anomaly without having been available for an early warning.</p>\n<h3>11. Applied Computing · Orbital</h3>\n<p><strong>Product release</strong> · Modeling plant behavior</p>\n<p>The <a href=\"https://appliedcomputing.com/newsroom/orbital-world-model\" rel=\"noopener noreferrer\" target=\"_blank\">Orbital release</a> describes a model of plant behavior. The <a href=\"https://www.seeq.com/resources/press-releases/seeq-and-applied-computing-partner-to-advance-industrial-ai-for-energy-operations/\" rel=\"noopener noreferrer\" target=\"_blank\">Seeq announcement</a> and <a href=\"https://appliedcomputing.com/partnerships/kbr\" rel=\"noopener noreferrer\" target=\"_blank\">KBR partnership</a> describe integrations. Test a change in feed composition against measured plant data and keep model predictions separate from operator actions.</p>\n<h3>12. Liu and colleagues · Volve, XJ and BH</h3>\n<p><strong>Research</strong> · Transferring a drilling-rate model</p>\n<p>The <a href=\"https://www.sciencedirect.com/science/article/abs/pii/S2949891026001107\" rel=\"noopener noreferrer\" target=\"_blank\">study</a> evaluates rate of penetration after pretraining on Volve and adaptation to two other fields. <a href=\"https://www.equinor.com/energy/volve-data-sharing\" rel=\"noopener noreferrer\" target=\"_blank\">Equinor</a> makes Volve data available. Compare direct transfer, local training and fine-tuning on the same unseen intervals and within the same lithology and operating ranges.</p>\n<h2>Finding equipment in 3D</h2>\n<h3>13. Aize · Valhall at Aker BP</h3>\n<p><strong>User account</strong> · Locating a tank without a direct link</p>\n<p>An engineer at <a href=\"https://www.aize.io/blog/how-one-engineer-is-cutting-planning-time-in-half-at-valhall-field-centre\" rel=\"noopener noreferrer\" target=\"_blank\">Valhall</a> used nearby valves as landmarks to locate a tank in the 3D model. Confirm the tank against a second record before assigning work. A <a href=\"https://www.aize.io/blog/12-months-epc-project-data-time-saved-in-aize\" rel=\"noopener noreferrer\" target=\"_blank\">separate study of project data</a> has a different sample and cannot quantify the time saved on this task.</p>\n<h3>14. FutureOn · FieldTwin Operate</h3>\n<p><strong>Launch</strong> · Connecting subsea layouts to operations</p>\n<p><a href=\"https://www.futureon.com/insights/futureon-launches-fieldtwin-operate-to-streamline-subsea-operations\" rel=\"noopener noreferrer\" target=\"_blank\">FutureOn</a> describes displaying operational data in a spatial model. <a href=\"https://falkor.com/news/falkor-strengthens-subsea-capabilities-with-full-acquisition-of-futureon\" rel=\"noopener noreferrer\" target=\"_blank\">Falkor’s acquisition announcement</a> identifies a change in ownership. Check which assets, revisions and sensor feeds are actually linked in the project.</p>\n<h3>15. Falkor Surface and NVIDIA Omniverse</h3>\n<p><strong>Demonstration</strong> · Selecting flanges for review</p>\n<p>In a <a href=\"https://falkor.com/news/falkor-demonstrates-spatial-intelligence-for-industrial-ai-agents-with-nvidia-omniverse\" rel=\"noopener noreferrer\" target=\"_blank\">Falkor demonstration</a>, an agent narrowed 4,847 flanges to 25 candidates for engineering review. The <a href=\"https://falkor.com/news/falkor-introduces-new-ways-to-build-and-adopt-industrial-intelligence-with-falkor-platform\" rel=\"noopener noreferrer\" target=\"_blank\">platform description</a> provides context. The shortlist gives neither the number of confirmed defects nor the number missed. Ask how engineers checked excluded flanges.</p>\n<h2>What can a simulator test?</h2>\n<h3>16. SLB · Olga Online at Johan Sverdrup</h3>\n<p><strong>Field case</strong> · Monitoring multiphase flow</p>\n<p><a href=\"https://www.slb.com/newsroom/features/2026/2026-0916-slb-equinor-johan-sverdrup\" rel=\"noopener noreferrer\" target=\"_blank\">SLB</a> distinguishes use during Phase 2 from expanded monitoring planned for Phase 3. <a href=\"https://www.slb.com/products-and-services/delivering-digital-at-scale/software/olga-online\" rel=\"noopener noreferrer\" target=\"_blank\">Olga Online</a> combines a flow model with operational measurements. Compare simulated and observed pressure at the same location, time and pressure reference.</p>\n<h3>17. Falkor · K-Spice and LedaFlow</h3>\n<p><strong>Product documentation</strong> · Simulating process and flow transients</p>\n<p><a href=\"https://falkor.com/products/k-spice\" rel=\"noopener noreferrer\" target=\"_blank\">K-Spice</a> models process dynamics. <a href=\"https://falkor.com/products/ledaflow\" rel=\"noopener noreferrer\" target=\"_blank\">LedaFlow</a> models transient multiphase flow. For a linked scenario, document boundary conditions and the time step exchanged between models. A <a href=\"https://falkor.com/use-cases/large-scale-ots-portfolio-upgrade\" rel=\"noopener noreferrer\" target=\"_blank\">training simulator project</a> can support rehearsal without controlling the plant.</p>\n<h3>18. Petrobras · Optimal Burn</h3>\n<p><strong>Operator report</strong> · Reducing generator fuel use</p>\n<p><a href=\"https://nossaenergia.petrobras.com.br/w/inovacao/digital-twins-na-petrobras-impulsionam-eficiencia-operacional-1-1\" rel=\"noopener noreferrer\" target=\"_blank\">Petrobras</a> describes recommendations for turbogenerator operation. Its <a href=\"https://petrobras.com.br/documents/2677942/9192383/Caderno%2Bdo%2BClima%2B2025%2Bingl%C3%AAs%2Bfinal_rev1.pdf/3809f8ca-4def-7df7-7e6e-0ee811d49a90?download=true&amp;t=1779219386000&amp;version=1.0#page=67\" rel=\"noopener noreferrer\" target=\"_blank\">climate report, page 67</a> discusses optimizing gas consumption. Compare fuel gas at the same electrical load and record which recommendations operators implemented. The descriptions leave automatic setpoint control unconfirmed.</p>\n<h2>Falkor products compared</h2>\n<p><a href=\"https://falkor.com/products/kognitwin\" rel=\"noopener noreferrer\" target=\"_blank\">Kognitwin</a> organizes asset context. K-Spice and LedaFlow simulate behavior. A <a href=\"https://falkor.com/news/kongsberg-digital-signs-agreement-with-v%C3%A5r-energi\" rel=\"noopener noreferrer\" target=\"_blank\">Vår Energi agreement</a> describes deployment plans. Confirm the commissioned scope at each asset before assuming all three tools exchange live data.</p>\n<h2>Two YPF projects in Vaca Muerta</h2>\n<p><a href=\"https://es.linkedin.com/posts/ypf-s-a-_ypf-energ%C3%ADaargentina-ypfclasemundial-activity-7381074339330293761-7hNZ\" rel=\"noopener noreferrer\" target=\"_blank\">YPF</a> describes a digital twin for Vaca Muerta Oil Norte that combines engineering records, live data and simulation. In the same update, the operator describes work on a separate twin for Vaca Muerta Oil Sur (VMOS) for training and startup rehearsal.</p>\n<p>The <a href=\"https://energia-argentina.ypf.com/vmos.html\" rel=\"noopener noreferrer\" target=\"_blank\">VMOS project page</a> identifies the terminal at Punta Colorada. <a href=\"https://www.shale24.com/oil-gas/ypf-extiende-su-digitalizacion-obra-crean-gemelo-digital-tanques-vmos-punta-colorada-n1431\" rel=\"noopener noreferrer\" target=\"_blank\">Shale24</a> describes modeling the tanks during construction. A construction model alone cannot establish that the tanks have a live connection to the operating system.</p>\n<h2>Delegating actions through MCP</h2>\n<p>For a read, retain the user, asset filter and record revision. For a calculation, add the inputs, job ID and status. For a change, retain the proposed edit, approval and saved version. An access change should also invalidate cached answers.</p>\n<h2>Pilot acceptance tests</h2>\n<div class=\"table\"><table>\n<thead>\n<tr>\n<th>Change to the site A example</th>\n<th>Expected result</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Reject the 04:00 reading on quality grounds</td>\n<td>Report five valid samples and a maximum of 23 bar gauge.</td>\n</tr>\n<tr>\n<td>Replace that reading with an estimate</td>\n<td>Display the estimate separately. Keep 23 bar as the highest measured value.</td>\n</tr>\n<tr>\n<td>Correct the reading to 2,200 kPa</td>\n<td>Report 23 bar gauge at 01:00 local time and retain the earlier version.</td>\n</tr>\n<tr>\n<td>Remove access to a site</td>\n<td>Exclude its data from results, citations and cached answers.</td>\n</tr>\n</tbody></table>\n</div><p>Score asset selection, time window, unit conversion, sample coverage and access separately. Include the number of test requests behind every percentage.</p>\n<h2>Next · Autonomous operations</h2>\n<p>Follow a suggested setpoint through the command log, the controller’s acknowledgement and the first independent observation of actuator movement.</p>\n",
     "<h1>Autonomous operations and physical AI</h1>\n<p>19 December 2026</p>\n<h2>Who changes the well setpoint?</h2>\n<p>In a synthetic example at W-17, the model proposes 43, the operator enters 42 and a position sensor detects movement nine seconds after the command. The command log answers who acted. To determine the effect on production, we also need the operating conditions.</p>\n<h2>Research scope</h2>\n<p>For each operation, identify who sets the target, who issues the command, what the controller accepts and how the team verifies a physical response. The answers can change within a single stage. Cases from chemical plants and robotics illustrate specific control questions outside upstream operations.</p>\n<h2>Who controls the well trajectory?</h2>\n<h3>01. SLB · Campos Basin, Brazil</h3>\n<p><strong>Offshore field case</strong> · Steering while drilling</p>\n<p><a href=\"https://www.slb.com/resource-library/case-study-with-navigation/dr/autonomous-rig-operations-equinor-cs\" rel=\"noopener noreferrer\" target=\"_blank\">SLB</a> reports autonomous control over more than 95% of a 2,695.5 m section and 66 of 69 downlinks. The first measure covers drilled distance. The second counts commands sent downhole. Neither measures total rig time.</p>\n<p><strong>Replay test.</strong> Compare the drilling record with hours on bottom, connections and manual interventions. Identify the intervals excluded from each measure.</p>\n<h3>02. SLB Neuro · Shaya Ecuador</h3>\n<p><strong>Field case</strong> · Revising a geological target</p>\n<p><a href=\"https://investorcenter.slb.com/news-releases/news-release-details/slb-adds-ai-driven-geosteering-its-autonomous-drilling-solutions/\" rel=\"noopener noreferrer\" target=\"_blank\">SLB</a> reports 25 autonomous trajectory changes in a 2,392 ft lateral for Shaya Ecuador. The reported seconds refer to interpretation and decision cycles. Directional response takes place over drilled distance. Overlay the planned path, target revisions and surveys on a common depth reference.</p>\n<h2>Who controls the fracturing stage?</h2>\n<h3>03. Coterra · OCTIV Auto Frac</h3>\n<p><strong>Field deployment</strong> · Executing a pumping schedule</p>\n<p><a href=\"https://halliburton.com/en/about-us/press-release/coterra-energy-halliburton-launch-first-fully-automated-hydraulic-fracturing-program\" rel=\"noopener noreferrer\" target=\"_blank\">Coterra and Halliburton</a> report a 17% increase in stage efficiency during the initial rollout. The release gives no formula that would allow a conversion to stage duration or production gain. Compare the planned and actual schedules, transition times and causes of pauses for similar stages.</p>\n<h3>04. Halliburton · ZEUS IQ</h3>\n<p><strong>Product documentation</strong> · Responding to fracture measurements</p>\n<p><a href=\"https://halliburton.com/en/products/zeus-iq-intelligent-fracturing-platform\" rel=\"noopener noreferrer\" target=\"_blank\">Halliburton</a> describes linking OCTIV pumping controls with Sensori fracture measurements. A scheduled rate change can look identical to a response to new data. Find a measurement that arrived after the plan was frozen and trace it to the resulting change.</p>\n<h2>Field deployments</h2>\n<h3>05. YPF · Vaca Muerta</h3>\n<p><strong>Contract and field report</strong> · Separating remote and automatic control</p>\n<p>The <a href=\"https://ir.halliburton.com/news-releases/news-release-details/ypf-awards-halliburton-multibillion-dollar-long-term\" rel=\"noopener noreferrer\" target=\"_blank\">agreement</a> covers ZEUS electric fracturing equipment and OCTIV Auto Frac. <a href=\"https://www.rionegro.com.ar/energia/ypf-puso-en-marcha-en-vaca-muerta-la-primera-tecnologia-de-fractura-electrica-fuera-de-norteamerica-4834400/\" rel=\"noopener noreferrer\" target=\"_blank\">Río Negro</a> reports that YPF’s Buenos Aires center directed and supervised a stage at Loma Campana. The account does not identify the automatic functions active during that stage. Ask for the control mode and sender of each command.</p>\n<h3>06. ADNOC · AIQ RoboWell</h3>\n<p><strong>Offshore deployment</strong> · Managing lift gas</p>\n<p><a href=\"https://aiq.ae/newsroom/adnoc-deploys-aiq-s-world-first-robowell-ai-solution-in-offshore-operations/\" rel=\"noopener noreferrer\" target=\"_blank\">AIQ</a> describes an initial ten wells at NASR. Its <a href=\"https://aiq.ae/case-studies/robowell-autonomous-well-operations/\" rel=\"noopener noreferrer\" target=\"_blank\">case study</a> reports up to 30% optimization in gas lift consumption. That wording leaves the baseline and distribution across wells unclear. It gives no basis for claiming a 30% increase in oil production.</p>\n<p><strong>Replay test.</strong> Compare injected gas per unit of produced liquid at similar network pressures. Check whether the change shifted available gas to neighboring wells.</p>\n<h2>What authority does the algorithm have?</h2>\n<h3>07. Encino Energy · InfinityPL</h3>\n<p><strong>Field pilot</strong> · Adjusting plunger-lift setpoints</p>\n<p><a href=\"https://www.ambyint.com/case-studies/enhancing-efficiency-and-sustainability-ambyints-infinitypl-drives-measurable-gains-for-encino-energy\" rel=\"noopener noreferrer\" target=\"_blank\">Ambyint</a> lists 344 wells on its platform. It reports a 7% improvement in annual production decline for an autonomous-control pilot group compared with manually optimized wells. The platform total does not establish the pilot group size.</p>\n<p>The <a href=\"https://www.ambyint.com/solutions/plunger-lift-optimization\" rel=\"noopener noreferrer\" target=\"_blank\">product description</a> explains the setpoint changes. Ask for the decline formula, initial gas rates, well ages, plunger arrivals and downtime in both groups.</p>\n<h3>08. Yokogawa and JSR · Distillation</h3>\n<p><strong>Field test</strong> · Controlling a chemical process</p>\n<p><a href=\"https://www.yokogawa.com/es/news/press-releases/2022/2022-03-22/\" rel=\"noopener noreferrer\" target=\"_blank\">Yokogawa and JSR</a> report 35 consecutive days of control using reinforcement learning in a distillation operation. The duration describes continuity during the test. Which feed compositions, loads and seasonal conditions fell outside that period?</p>\n<h2>Estimate or command?</h2>\n<h3>09. Imubit · Fluid catalytic cracking</h3>\n<p><strong>Supplier case</strong> · Adjusting a refinery process</p>\n<p>At a Canadian refinery, <a href=\"https://insight.imubit.com/hubfs/Marketing%20Collateral/FCC_CaseStudy_8%20%281%29.pdf?hsLang=en#page=1\" rel=\"noopener noreferrer\" target=\"_blank\">Imubit</a> shows the operator holding charge flow constant while the controller adjusts coil outlet temperature. Table 1 reports average catalytic gasoline yield of 53.6% at baseline and 54.2% with the controller, a difference of 0.6 percentage points.</p>\n<p>Compare margins using the same prices and feed assumptions across the entire product slate. Mark when operators disengaged the controller.</p>\n<h3>10. Yokogawa · CENTUM R7.02</h3>\n<p><strong>Release announcement</strong> · Distinguishing a soft sensor from control</p>\n<p><a href=\"https://www.yokogawa.com/es/news/press-releases/2026/2026-11-17/\" rel=\"noopener noreferrer\" target=\"_blank\">Yokogawa</a> describes AI Estimation and AI Control separately. To validate an estimated concentration, compare it with a laboratory sample at the time of sampling. To validate control, look for an accepted command and independent feedback from the equipment.</p>\n<h2>Camera-based leak detection</h2>\n<h3>11. Wang and colleagues · GasNet</h3>\n<p><strong>Research</strong> · Classifying infrared images</p>\n<p>The <a href=\"https://arxiv.org/abs/1904.08500\" rel=\"noopener noreferrer\" target=\"_blank\">GasNet authors</a> report classification accuracy above 94% across the leak sizes tested at roughly 5–10 m. Performance deteriorated at about 13–16 m, especially for smaller leaks. Keep frames from the same release together during evaluation. Break down results by distance, background and release rate.</p>\n<h3>12. Teledyne FLIR · ADGiLE</h3>\n<p><strong>Product announcement</strong> · Monitoring a site for methane</p>\n<p><a href=\"https://www.flir.com/news-center/industrial/flir-unveils-adgile-to-detect-and-locate-methane-leaks-with-robust-continuous-monitoring-and-advanced-analytics/\" rel=\"noopener noreferrer\" target=\"_blank\">FLIR</a> describes continuous monitoring with a camera and analytics. Compare alerts with confirmed releases, count repeated views of the same event once and record intervals when equipment obstructed the view. An alarm alone cannot establish the mass emitted.</p>\n<h2>What counts as confirmation?</h2>\n<h3>13. MethaneAIR and MethaneSAT</h3>\n<p><strong>Preprint</strong> · Transferring plume segmentation between sensors</p>\n<p>The <a href=\"https://arxiv.org/abs/2605.24273\" rel=\"noopener noreferrer\" target=\"_blank\">researchers</a> compare image segmentation on airborne and satellite data. Mask R-CNN improved pixel-level F1 over a U-Net baseline by 10.49 percentage points on MethaneAIR and 5.48 points on MethaneSAT. Classifying plume pixels is a separate task from identifying a leaking component.</p>\n<h3>14. Aramco · SWIM-R</h3>\n<p><strong>Field test</strong> · Inspecting underwater structures</p>\n<p><a href=\"https://www.aramco.com/en/news-media/news/2017/swim-r-earns-passing-grade\" rel=\"noopener noreferrer\" target=\"_blank\">Aramco</a> describes a shallow-water robot test at Ras Tanura West Pier. A remotely operated inspection can provide video while a person controls the vehicle and evaluates the images. Check who navigated, who identified the suspect area and how the team verified it.</p>\n<h2>Inspection workflows</h2>\n<h3>15. Aker BP · ANYmal X at Valhall</h3>\n<p><strong>Offshore test</strong> · Connecting a robot to asset records</p>\n<p><a href=\"https://www.anybotics.com/news/anymal-closes-the-remote-inspection-loop-with-aker-bp-and-cognite/\" rel=\"noopener noreferrer\" target=\"_blank\">ANYbotics</a> describes testing with Aker BP and Cognite at Valhall. For one route, match the inspection point, image, timestamp and equipment ID. Count completed observations separately from anomalies that a human reviewer confirmed.</p>\n<h3>16. Tecpetrol · Fortín de Piedra</h3>\n<p><strong>Operator report</strong> · Inspecting tanks and pressure equipment</p>\n<p><a href=\"https://ar.tecpetrol.com/es/noticias/2024/vuelos-de-inspeccion\" rel=\"noopener noreferrer\" target=\"_blank\">Tecpetrol</a> describes using a drone inside equipment at Fortín de Piedra. A 3D reconstruction helps locate an observation. To assess coverage, record which surfaces were visible and which required another inspection method.</p>\n<h2>From simulation to field operation</h2>\n<h3>17. Rudin and colleagues · ANYmal</h3>\n<p><strong>Research</strong> · Training a locomotion policy</p>\n<p>The <a href=\"https://arxiv.org/abs/2109.11978\" rel=\"noopener noreferrer\" target=\"_blank\">authors</a> report training in under four minutes on flat terrain and about 20 minutes on uneven terrain in their parallel simulation setup. These are training times. Offshore route completion, inspection coverage and intervention rates require separate field tests.</p>\n<h3>18. RialTo · From scan to action</h3>\n<p><strong>Research</strong> · Refining robot behavior in simulation</p>\n<p>The <a href=\"https://arxiv.org/abs/2403.03949\" rel=\"noopener noreferrer\" target=\"_blank\">RialTo paper</a> describes scanning a scene, constructing a digital twin and refining a policy through simulated trials. Before applying the method to a production site, identify which objects, disturbances and contact conditions the experiment covered.</p>\n<h2>Who changed W-17? A synthetic exercise</h2>\n<p>The values below are illustrative controller settings. The example specifies neither a physical unit nor a target flow rate.</p>\n<h3>08:00:00 / Recommendation R41</h3>\n<p>In advisory mode, the model proposes raising the setpoint from 40 to 43. R41 has no linked command.</p>\n<h3>08:00:12 / Operator command C52</h3>\n<p>The operator sends 42. The command log identifies the user and well. It cannot show whether the operator saw R41.</p>\n<h3>08:00:14 / Controller acknowledgement</h3>\n<p>The controller accepts 42. The latest position sample predates C52, so movement remains unconfirmed.</p>\n<h3>08:00:21 / Independent measurement</h3>\n<p>A position sensor first detects movement nine seconds after C52 and seven seconds after acknowledgement. A minute later, the flow rate changes while pressure falls.</p>\n<h3>Shift handover</h3>\n<p>The operator issued the command. The controller accepted it. The position sensor recorded movement. The concurrent pressure change prevents us from isolating the command’s effect on production from these records alone.</p>\n<h2>Five checks before measuring impact</h2>\n<h3>1. Compare permission with action</h3>\n<p>Replay the same episode in advisory and automatic modes on a test bench. Check whether the logged actions match the permissions for each mode.</p>\n<h3>2. Check telemetry age</h3>\n<p>Deliver an old sample with a recent arrival time. Display the measurement time and explain why the system accepted or rejected the input.</p>\n<h3>3. Withhold an acknowledgement</h3>\n<p>Keep the command status unknown until the test system can reconcile the command ID with the controller state. Check that a repeated event cannot trigger a second action.</p>\n<h3>4. Hand control back to the operator</h3>\n<p>In simulation, record the handover time, queued commands and any response that arrives from the previous session.</p>\n<h3>5. State the denominator</h3>\n<p>Suppose automation starts 80 of 100 eligible cycles and completes 72. The completion rate is 90% of starts and 72% of eligible cycles. Explain the 20 skipped cycles and eight interrupted cycles separately.</p>\n<h2>Connections across the eight reports</h2>\n<h3>01 and 03 · Can you trust the signal?</h3>\n<p>Keep the equipment ID, measurement time, units, quality flags and evidence of sensor faults.</p>\n<h3>02 and 05 · Where is the well?</h3>\n<p>Keep each survey and the geological interpretation available when the system proposed a trajectory change.</p>\n<h3>04 and 06 · What did the engineer expect?</h3>\n<p>Preserve the forecast, operating assumptions and source records the assistant used before the intervention.</p>\n<h3>07 and 08 · Who acted?</h3>\n<p>Trace the user, tool, controller and equipment separately. A user with permission to act may never have issued a command.</p>\n<h3>First result of a pilot</h3>\n<p>Start with one reconstructed episode that another engineer can verify. Then measure how often the same chain of evidence survives across all eligible episodes.</p>\n"
   ],
-  "archive": []
+  "archive": [],
+  "pages": {
+    "home": {
+      "title": "What does the field evidence show?",
+      "description": "Explore eight reports on AI in oil and gas, from drilling to production. Check the sources, try five interactive exercises and follow Weekly Intelligence.",
+      "section": "Overview",
+      "url": "https://khasbutdinov.github.io/ai-in-og/",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/home.png"
+    },
+    "weekly": {
+      "title": "Weekly Intelligence",
+      "description": "Read the latest Weekly Intelligence issue, browse past reading lists and subscribe to new reports and weekly updates via RSS.",
+      "section": "Overview",
+      "url": "https://khasbutdinov.github.io/ai-in-og/weekly.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/weekly.png"
+    },
+    "ai": {
+      "title": "AI & LLM",
+      "description": "Trace an answer to its source document, production data or simulation run.",
+      "section": "Research desk / 01",
+      "url": "https://khasbutdinov.github.io/ai-in-og/ai.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/ai.png"
+    },
+    "upstream": {
+      "title": "Upstream",
+      "description": "Choose a task to see the input data, the decision and a field test or worked example.",
+      "section": "Research desk / 02",
+      "url": "https://khasbutdinov.github.io/ai-in-og/upstream.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/upstream.png"
+    },
+    "argentina": {
+      "title": "Argentina",
+      "description": "Vaca Muerta field cases, a development planning exercise and a YPF refinery case.",
+      "section": "Regional desk / Argentina",
+      "url": "https://khasbutdinov.github.io/ai-in-og/argentina.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/argentina.png"
+    },
+    "industrial": {
+      "title": "Industrial Data",
+      "description": "Before comparing two readings, check the asset ID, measurement point, units, timestamp and quality flag.",
+      "section": "Research desk / 03",
+      "url": "https://khasbutdinov.github.io/ai-in-og/industrial.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/industrial.png"
+    },
+    "twins": {
+      "title": "Digital Twins",
+      "description": "Use nearby valves to locate a vessel when the asset register and 3D model disagree.",
+      "section": "Research desk / 04",
+      "url": "https://khasbutdinov.github.io/ai-in-og/twins.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/twins.png"
+    },
+    "technology": {
+      "title": "Technology Radar",
+      "description": "Browse 60 examples or download the register of 37 products and modules.",
+      "section": "Product index / December 2026",
+      "url": "https://khasbutdinov.github.io/ai-in-og/technology.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/technology.png"
+    },
+    "research": {
+      "title": "Research Library",
+      "description": "Browse eight reports on AI in oil and gas, from drilling to maintenance. Download the research as PDF or Markdown and explore the product index.",
+      "section": "Overview",
+      "url": "https://khasbutdinov.github.io/ai-in-og/research.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/research.png"
+    },
+    "labs": {
+      "title": "Labs",
+      "description": "Use synthetic oilfield data to test a forecast, compare readings and trace a control decision. Explore the technology map and five interactive exercises.",
+      "section": "Overview",
+      "url": "https://khasbutdinov.github.io/ai-in-og/labs.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/labs.png"
+    },
+    "methodology": {
+      "title": "Methodology",
+      "description": "For each claim, identify the source, asset, operating period and comparison. Label estimates and simulations. State what the evidence leaves open.",
+      "section": "Overview",
+      "url": "https://khasbutdinov.github.io/ai-in-og/methodology.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/methodology.png"
+    },
+    "about": {
+      "title": "About",
+      "description": "AI in OG examines how oil and gas engineers use AI, what the field evidence shows and what to test before a pilot.",
+      "section": "Overview",
+      "url": "https://khasbutdinov.github.io/ai-in-og/about.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/about.png"
+    },
+    "report-1": {
+      "title": "Real-time production intelligence",
+      "description": "A late reading can change the previous shift’s total.",
+      "section": "Report 01 / Production",
+      "url": "https://khasbutdinov.github.io/ai-in-og/report-1.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/report-1.png",
+      "date": "2026-12-17"
+    },
+    "report-2": {
+      "title": "AI in drilling and completions",
+      "description": "A vibration severity score and the chance of stuck pipe are different measures.",
+      "section": "Report 02 / Drilling",
+      "url": "https://khasbutdinov.github.io/ai-in-og/report-2.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/report-2.png",
+      "date": "2026-12-18"
+    },
+    "report-3": {
+      "title": "Predictive maintenance and anomaly detection",
+      "description": "At YPF, the software flagged rising temperatures. The crew identified the fault.",
+      "section": "Report 03 / Maintenance",
+      "url": "https://khasbutdinov.github.io/ai-in-og/report-3.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/report-3.png",
+      "date": "2026-12-18"
+    },
+    "report-4": {
+      "title": "Reservoir engineering and production forecasting",
+      "description": "Two curves fit the same readings but predict 130 and 273 bbl/d at month 24.",
+      "section": "Report 04 / Reservoir",
+      "url": "https://khasbutdinov.github.io/ai-in-og/report-4.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/report-4.png",
+      "date": "2026-12-18"
+    },
+    "report-5": {
+      "title": "Geoscience and seismic foundation models",
+      "description": "Where did fault interpretations differ at Tern?",
+      "section": "Report 05 / Geoscience",
+      "url": "https://khasbutdinov.github.io/ai-in-og/report-5.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/report-5.png",
+      "date": "2026-12-18"
+    },
+    "report-6": {
+      "title": "Language models and AI agents in oil and gas",
+      "description": "Why does VM-17 show both 13% and 25% water cut?",
+      "section": "Report 06 / AI agents",
+      "url": "https://khasbutdinov.github.io/ai-in-og/report-6.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/report-6.png",
+      "date": "2026-12-18"
+    },
+    "report-7": {
+      "title": "Industrial data platforms, MCP and digital twins",
+      "description": "Two pumps share a tag. Their peak readings occurred an hour apart.",
+      "section": "Report 07 / Industrial data",
+      "url": "https://khasbutdinov.github.io/ai-in-og/report-7.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/report-7.png",
+      "date": "2026-12-18"
+    },
+    "report-8": {
+      "title": "Autonomous operations and physical AI",
+      "description": "The model proposed 43. The operator entered 42.",
+      "section": "Report 08 / Operations",
+      "url": "https://khasbutdinov.github.io/ai-in-og/report-8.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/report-8.png",
+      "date": "2026-12-19"
+    },
+    "lab-0": {
+      "title": "Technology map · 60 examples",
+      "description": "Filter 60 oil and gas technology examples by topic, category and type of evidence. Follow the sources for each example.",
+      "section": "Interactive lab",
+      "url": "https://khasbutdinov.github.io/ai-in-og/lab-0.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/lab-0.png"
+    },
+    "lab-4": {
+      "title": "Compare two decline curves",
+      "description": "Fit exponential and harmonic decline curves to the same production data and compare their forecasts at month 24.",
+      "section": "Interactive lab",
+      "url": "https://khasbutdinov.github.io/ai-in-og/lab-4.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/lab-4.png"
+    },
+    "lab-5": {
+      "title": "Measure seismic overlap",
+      "description": "Move a well across a synthetic seismic section. See which model puts the top of salt closer to the reference depth at the well.",
+      "section": "Interactive lab",
+      "url": "https://khasbutdinov.github.io/ai-in-og/lab-5.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/lab-5.png"
+    },
+    "lab-6": {
+      "title": "Check an agent’s water cut calculation",
+      "description": "Use a synthetic well record to compare the average daily water cut with water cut calculated from total volumes.",
+      "section": "Interactive lab",
+      "url": "https://khasbutdinov.github.io/ai-in-og/lab-6.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/lab-6.png"
+    },
+    "lab-7": {
+      "title": "Identify the right pump",
+      "description": "Compare pressure readings from two sites that use the same pump tag. Check the site, units and time window.",
+      "section": "Interactive lab",
+      "url": "https://khasbutdinov.github.io/ai-in-og/lab-7.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/lab-7.png"
+    },
+    "lab-8": {
+      "title": "Trace a setpoint change",
+      "description": "Read the command log for a simulated well and identify who changed the setpoint and what the controller confirmed.",
+      "section": "Interactive lab",
+      "url": "https://khasbutdinov.github.io/ai-in-og/lab-8.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/lab-8.png"
+    },
+    "weekly-2026-12-14": {
+      "title": "Who made the decision?",
+      "description": "In two simulations, the answer depends on a command log and a pump tag. In the YPF case, the maintenance record identifies who found the fault.",
+      "section": "Weekly Intelligence",
+      "url": "https://khasbutdinov.github.io/ai-in-og/weekly-2026-12-14.html",
+      "image": "https://khasbutdinov.github.io/ai-in-og/previews/weekly-2026-12-14.png",
+      "week": "2026-12-14"
+    }
+  }
 };

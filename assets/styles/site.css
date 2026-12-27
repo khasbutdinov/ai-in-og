@@ -112,6 +112,7 @@ small {
   margin-right: 10px;
 }
 h1,
+.report-intro,
 h2,
 h3 {
   font-weight: normal;
@@ -119,7 +120,8 @@ h3 {
   letter-spacing: -0.045em;
   margin: 0;
 }
-h1 {
+h1,
+.report-intro {
   font-size: clamp(46px, 5.3vw, 74px);
   line-height: 1.01;
   margin: 23px 0 16px;
@@ -131,7 +133,20 @@ p {
   margin: 0 0 26px;
   max-width: 440px;
 }
+a.row,
+a.lab,
+a.cta,
+a.textlink {
+  text-decoration: none;
+}
+a.row {
+  color: inherit;
+}
+a.textlink:hover {
+  text-decoration: underline;
+}
 .cta {
+  display: inline-block;
   background: var(--ink);
   color: var(--bg);
   padding: 14px 20px;
@@ -164,8 +179,12 @@ canvas {
   padding: 31px 0 21px;
   border-bottom: 1px solid var(--rule);
 }
-h2 {
+h2,
+.bar h1 {
   font-size: 39px;
+}
+.bar h1 {
+  margin: 0;
 }
 sup {
   font: 13px monospace;
@@ -233,7 +252,8 @@ article {
   max-width: 720px;
   margin: 42px auto 100px;
 }
-article h1 {
+article h1,
+.report-intro {
   font-size: clamp(42px, 6vw, 68px);
 }
 article p {
@@ -276,7 +296,8 @@ article button {
     padding: 28px 0;
     gap: 24px;
   }
-  h1 {
+  h1,
+  .report-intro {
     margin: 15px 0;
     font-size: clamp(42px, 11vw, 60px);
   }
@@ -288,7 +309,8 @@ article button {
     display: block;
     padding: 24px 0 15px;
   }
-  h2 {
+  h2,
+  .bar h1 {
     font-size: 34px;
   }
   .tools {
@@ -389,7 +411,8 @@ article .brief {
   font: 18px/1.6 Arial;
   color: var(--mut);
 }
-article h1 {
+article h1,
+.report-intro {
   font-size: clamp(38px, 5vw, 61px);
 }
 .table {
@@ -1238,21 +1261,74 @@ footer {
 .profiles span {
   margin-left: 4px;
 }
-@media (min-width: 601px) {
+.footer-brand,
+.feed-link,
+.subscribe {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.feed-link {
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+  gap: 4px;
+}
+.feed-link svg {
+  width: 16px;
+  color: var(--accent);
+}
+.feed-link:hover,
+.subscribe a {
+  color: var(--active);
+}
+.subscribe {
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 24px 0;
+  padding: 12px 16px;
+  background: var(--panel);
+  font-size: 15px;
+}
+.subscribe a,
+.subscribe button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 3px;
+}
+.subscribe button {
+  padding: 0 12px;
+  border: 1px solid var(--mut);
+  border-radius: 4px;
+}
+.subscribe span {
+  overflow-wrap: anywhere;
+  color: var(--mut);
+}
+.subscribe span:empty {
+  display: none;
+}
+.subscribe span:not(:empty) {
+  user-select: all;
+}
+@media (min-width: 661px) {
   body:has(#up:not([hidden])) footer {
     padding-right: 48px;
   }
 }
-@media (max-width: 600px) {
+@media (max-width: 660px) {
   footer {
     flex-direction: column;
     font-size: 12px;
-    gap: 6px;
-    padding-top: 24px;
+    gap: 0;
+    padding-top: 12px;
   }
   body:has(#up:not([hidden])) footer {
     padding-bottom: 48px;
   }
+}
+@media (max-width: 600px) {
   header .logo {
     font-size: clamp(18px, 5.5vw, 22px);
   }
@@ -1268,10 +1344,17 @@ article.wide iframe:fullscreen {
   height: 100vh !important;
   overflow: auto;
 }
-article.wide > h2 {
+article.wide > h1 {
   font-size: clamp(33px, 4.1vw, 52px);
   line-height: 1.07;
   margin: 14px 0 18px;
+}
+#layout article .lab-summary {
+  font:
+    16px/1.5 Arial,
+    sans-serif;
+  color: var(--mut);
+  margin-bottom: 18px;
 }
 #layout article.wide .actions {
   margin: 0 0 16px;
@@ -1324,4 +1407,35 @@ article.wide .actions button:first-child:hover {
 }
 #hub .edition h2 {
   font-size: 1.2em;
+}
+@media (scripting: none) {
+  #dock,
+  header nav,
+  #trail,
+  .tools,
+  #hero figure,
+  #full details,
+  #layout button {
+    display: none;
+  }
+  #hero {
+    display: block;
+  }
+  header .logo {
+    cursor: auto;
+  }
+  body {
+    padding-bottom: 0;
+  }
+}
+@media (scripting: none) and (max-width: 1050px) {
+  #layout {
+    display: flex;
+    flex-direction: column;
+  }
+  #side {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    order: 1;
+  }
 }
