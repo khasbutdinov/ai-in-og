@@ -1,13 +1,20 @@
 {
+  "url": "https://khasbutdinov.github.io/ai-in-og/",
+  "name": "AI in oil & gas",
+  "author": "Nayil Khasbutdinov",
+  "overview": "What does the field evidence show?",
+  "feed": "New research reports and weekly reading lists on AI in oil and gas, with links to field evidence, simulations and software releases.",
   "navigation": [
     {
       "key": "home",
       "label": "Overview",
+      "summary": "Explore eight reports on AI in oil and gas, from drilling to production. Check the sources, try five interactive exercises and follow Weekly Intelligence.",
       "description": "Highlights and recent research"
     },
     {
       "key": "weekly",
       "label": "Weekly Intelligence",
+      "summary": "Read the latest Weekly Intelligence issue, browse past reading lists and subscribe to new reports and weekly updates via RSS.",
       "description": "Weekly reading list and key findings"
     },
     {
@@ -43,11 +50,13 @@
     {
       "key": "research",
       "label": "Research Library",
+      "summary": "Browse eight reports on AI in oil and gas, from drilling to maintenance. Download the research as PDF or Markdown and explore the product index.",
       "description": "All eight reports and downloads"
     },
     {
       "key": "labs",
       "label": "Labs",
+      "summary": "Use synthetic oilfield data to test a forecast, compare readings and trace a control decision. Explore the technology map and five interactive exercises.",
       "description": "Five exercises and a technology map"
     },
     {
@@ -68,6 +77,14 @@
     "6": "Check an agent’s water cut calculation",
     "7": "Identify the right pump",
     "8": "Trace a setpoint change"
+  },
+  "labSummaries": {
+    "0": "Filter 60 oil and gas technology examples by topic, category and type of evidence. Follow the sources for each example.",
+    "4": "Fit exponential and harmonic decline curves to the same production data and compare their forecasts at month 24.",
+    "5": "Move a well across a synthetic seismic section. See which model puts the top of salt closer to the reference depth at the well.",
+    "6": "Use a synthetic well record to compare the average daily water cut with water cut calculated from total volumes.",
+    "7": "Compare pressure readings from two sites that use the same pump tag. Check the site, units and time window.",
+    "8": "Read the command log for a simulated well and identify who changed the setpoint and what the controller confirmed."
   },
   "about": "AI in OG examines how oil and gas engineers use AI, what the field evidence shows and what to test before a pilot.",
   "featured": {

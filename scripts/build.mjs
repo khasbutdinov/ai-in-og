@@ -3,6 +3,7 @@ import { pathToFileURL } from "node:url";
 import { marked, Renderer } from "marked";
 import { compileIssues } from "./editions.mjs";
 import { renderMap } from "./map.mjs";
+import { catalog } from "./publication.mjs";
 
 export const read = (path) => readFileSync(path, "utf8");
 export const content = (name) => JSON.parse(read("content/" + name + ".json"));
@@ -83,7 +84,8 @@ export function compile() {
         throw Error("Missing chapter for report " + report);
     }
   }
-  return { site, cards, topics, reports, archive };
+  const library = { site, cards, topics, reports, archive };
+  return { ...library, pages: catalog(library) };
 }
 export function outputs() {
   const data = compile();

@@ -6,10 +6,13 @@ import {
   mkdtempSync,
   renameSync,
   rmSync,
+  writeFileSync,
 } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { compile } from "./build.mjs";
+import { feed, sitemap } from "./publication.mjs";
+import { prerender } from "./prerender.mjs";
 
 export function manifest() {
   const { cards, site } = compile();
@@ -21,6 +24,7 @@ export function manifest() {
     "assets/styles/site.css",
     "assets/styles/lab-theme.css",
     "assets/scripts/site.js",
+    "assets/scripts/pages.js",
     "assets/scripts/lab-frame.js",
     "generated/library.js",
     ...[6, 7, 8].map((id) => "generated/lab-" + id + ".js"),
@@ -37,7 +41,7 @@ export function manifest() {
   ];
 }
 
-export function stage() {
+export async function stage() {
   const files = manifest();
   const out = resolve("dist");
   if (
@@ -58,12 +62,20 @@ export function stage() {
       mkdirSync(dirname(tmp + "/" + file), { recursive: true });
       copyFileSync(file, tmp + "/" + file);
     }
+    const data = compile();
+    await prerender(tmp, files, data);
+    writeFileSync(tmp + "/rss.xml", feed(data));
+    writeFileSync(tmp + "/sitemap.xml", sitemap(data.pages));
     if (existsSync(out)) rmSync(out, { recursive: true });
     renameSync(tmp, out);
-    console.log("Staged " + files.length + " public files");
+    console.log(
+      "Staged " +
+        Object.keys(data.pages).length +
+        " HTML pages with previews, RSS and sitemap",
+    );
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
 }
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url)
-  stage();
+  await stage();

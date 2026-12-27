@@ -9,6 +9,7 @@
     <title>AI in OG — Research library</title>
     <link rel="stylesheet" href="assets/styles/site.css" />
     <script defer src="generated/library.js"></script>
+    <script defer src="assets/scripts/pages.js"></script>
     <script defer src="assets/scripts/site.js"></script>
   </head>
   <body>
@@ -64,9 +65,9 @@
               <small><i class="dot"></i><span id="feature-label"></span></small>
               <h1></h1>
               <p></p>
-              <button id="read-feature" class="cta">
+              <a id="read-feature" class="cta">
                 Read research <span>→</span>
-              </button>
+              </a>
             </div>
             <figure>
               <canvas
@@ -78,9 +79,10 @@
               </div>
             </figure>
           </section>
+          <section id="latest"></section>
           <section id="archive">
             <div class="bar">
-              <h2>Research library<sup id="count" aria-live="polite"></sup></h2>
+              <h1>Research library<sup id="count" aria-live="polite"></sup></h1>
               <div class="tools">
                 <label
                   ><svg
@@ -111,7 +113,22 @@
       </div>
     </div>
     <footer>
-      <span>Artificial intelligence in oil &amp; gas</span>
+      <div class="footer-brand">
+        <span>Artificial intelligence in oil &amp; gas</span>
+        <a
+          class="feed-link"
+          aria-label="Subscribe via RSS"
+          title="Subscribe via RSS"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="5" cy="19" r="2.4" />
+            <path
+              d="M3 10a11 11 0 0 1 11 11h-3a8 8 0 0 0-8-8zm0-7a18 18 0 0 1 18 18h-3A15 15 0 0 0 3 6z"
+            />
+          </svg>
+          RSS
+        </a>
+      </div>
       <nav class="profiles" aria-label="Social profiles">
         <!-- Simple Icons 11.15.0 (CC0-1.0) -->
         <a
