@@ -1,16 +1,10 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { extractRuns, readSpec } from "./experiments.mjs";
+import { experimentSource, extractRuns, readSpec } from "./experiments.mjs";
 
 async function verify(key, write = false) {
   const spec = readSpec(key);
-  const { repository, revision } = spec.source;
-  const url =
-    "https://raw.githubusercontent.com/" +
-    repository +
-    "/" +
-    revision +
-    "/results.json";
+  const { raw: url } = experimentSource(spec.source);
   const response = await fetch(url, {
     redirect: "error",
     signal: AbortSignal.timeout(20000),

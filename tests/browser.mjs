@@ -14,6 +14,15 @@ const routes = [
 const root = process.env.SITE_ROOT || ".";
 const staged = existsSync(root + "/sitemap.xml");
 const base = "https://example.test/ai-in-og/";
+async function checkExperimentLinks(page, experiment) {
+  const { results, code, readme } = experiment.links;
+  const links = page.locator(".exp-sources a:not([download])");
+  assert.deepEqual(
+    await links.evaluateAll((items) => items.map((a) => a.href)),
+    [results, code, readme],
+  );
+}
+
 async function serve(page) {
   await page.route(base + "**", (route) => {
     const path = new URL(route.request().url()).pathname.slice(
@@ -240,6 +249,10 @@ async function checkViewport(width, height, hosted) {
       }
     } else if (route === "exp-001") {
       await screenshot(route);
+      await checkExperimentLinks(
+        page,
+        experiments.find((e) => e.key === route),
+      );
       const plot = page.locator(".exp-plot");
       const values = () => plot.locator(".exp-bar strong").allTextContents();
       assert.deepEqual(await values(), ["156,736", "22,683"]);
@@ -405,11 +418,7 @@ async function checkPublication() {
         await attr(".exp-detail a[download]", "href"),
         "generated/" + key + ".csv",
       );
-      assert.ok(
-        (await attr('.exp-detail a[href$="results.json"]', "href")).includes(
-          e.source.revision,
-        ),
-      );
+      await checkExperimentLinks(page, e);
       assert.equal(
         await page.locator(".exp-runs table").count(),
         e.stats.count,

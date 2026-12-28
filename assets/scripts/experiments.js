@@ -134,8 +134,7 @@ function renderExperiments(hub, e) {
       <p>${pages.experiments.description}</p>${library.experiments.map(expCard).join("")}`;
     return;
   }
-  const { repository, revision } = e.source;
-  const github = "https://github.com/" + repository;
+  const { links } = e;
   const scenarios = Object.entries(e.scenarios);
   const options = scenarios
     .map(([key, label]) => `<option value="${key}">${label}</option>`)
@@ -160,7 +159,7 @@ function renderExperiments(hub, e) {
     <div class="exp-results" aria-live="polite" aria-atomic="false"></div>
     <div class="exp-sources">
       <a download href="generated/${e.key}.csv">Download all runs · CSV ↓</a>
-      <a href="${github}/blob/${revision}/results.json">Source data ↗</a>
+      <a href="${links.results}">Source data ↗</a>
     </div>
     <div class="exp-story">
       <h2>What changed</h2>${e.findings.map((text) => `<p>${text}</p>`).join("")}
@@ -170,8 +169,8 @@ function renderExperiments(hub, e) {
       <h2>What to test upstream</h2><p>${e.upstream}</p>
       <h2>Reproduce the experiment</h2><p>${e.reproduce}</p>
       <div class="exp-sources">
-        <a href="${github}/tree/${revision}">Source code · ${revision.slice(0, 7)} ↗</a>
-        <a href="${github}/blob/${revision}/README.md">Run instructions ↗</a>
+        <a href="${links.code}">Source code · ${e.source.revision.slice(0, 7)} ↗</a>
+        <a href="${links.readme}">Run instructions ↗</a>
       </div>
     </div>
   </div>`;
