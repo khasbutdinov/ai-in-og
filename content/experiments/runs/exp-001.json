@@ -1,7 +1,8 @@
 {
   "source": {
-    "repository": "khasbutdinov/MCP-vs-CodeMode",
-    "revision": "51cf3fa0d9d3d93a17de6bcc3e7a0d415d290e87",
+    "repository": "khasbutdinov/agent-experiments",
+    "revision": "a6e52b7eeea7880d5adefc2a06a2fa22de91e7c5",
+    "directory": "experiments/exp-001",
     "format": "mcp-code-v1"
   },
   "provider": "openai",

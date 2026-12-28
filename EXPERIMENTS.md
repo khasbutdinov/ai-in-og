@@ -4,8 +4,8 @@ Each experiment compares two methods on the same tasks with one model. The first
 
 ## Add a study
 
-1. Save the benchmark code, reproduction instructions in `README.md` and a public `results.json` at the root of the benchmark repository. Remove confidential inputs, credentials, logs and private answers before you make any source public. Record the full commit ID in lowercase hexadecimal (40 or 64 characters).
-2. On a new branch, copy [the first brief](content/experiments/exp-001.json) to `content/experiments/exp-002.json`. Use the next free identifier, such as `EXP-002`. Replace every study-specific field. Set the date to the editorial date in Buenos Aires, on or after the last run. Set the source repository to a public repository under `khasbutdinov`, pin its commit and use `paired-v1`. The `mcp-code-v1` adapter reads the original EXP-001 capture.
+1. In [Agent Experiments](https://github.com/khasbutdinov/agent-experiments), put the code, reproduction instructions in `README.md` and the public `results.json` together in the study folder, for example `experiments/exp-002/`. Remove confidential inputs, credentials, logs and private answers before publishing. Record the full commit ID that contains the reviewed results.
+2. On a new site branch, copy [the first brief](content/experiments/exp-001.json) to `content/experiments/exp-002.json`. Match the ID to the study folder. Replace every study-specific field, including the [source](#pin-the-source). Set the date to the editorial date in Buenos Aires, on or after the last run.
 3. Define two method keys and name each scenario. Match the keys in the capture exactly. Write a question, summary, setup, observations, limits, a concrete upstream follow-up and instructions to rerun the study. Identify which variables changed, how answers were scored and which costs the measurements cover. Keep the copy in plain English.
 4. Run the commands below from the site repository. The first command imports the measurements. The second reads the same public commit and verifies the saved snapshot without writing to it. Both require network access. The build works offline with installed dependencies.
 
@@ -20,6 +20,21 @@ SITE_ROOT=dist npm run test:browser
 5. Review the scenario totals, paired rows, CSV, source links, limitations and preview. Include the brief, `content/experiments/runs/exp-002.json`, `generated/exp-002.csv` and `generated/library.js` in the pull request. The publication gate compares changed studies with their pinned sources. A failed fetch or mismatch stops the check. Wait for owner approval before merging.
 
 The build creates `experiments.html`, the individual page (for example, `exp-002.html`), the preview, CSV, sitemap and RSS entry. Search includes the ID, model, scenario names and article text. The latest comparison appears on the home page. The next eligible Weekly Intelligence draft includes a link once. Previously reviewed issues keep their selections.
+
+## Pin the source
+
+For EXP-002, set these fields in the brief's `source` object.
+
+| Field | Value |
+| --- | --- |
+| `repository` | `khasbutdinov/agent-experiments` or another public repository under `khasbutdinov` |
+| `revision` | The full commit ID in lowercase hexadecimal (40 or 64 characters) |
+| `directory` | `experiments/exp-002` for EXP-002. Use the corresponding lowercase ID for every other study. |
+| `format` | `paired-v1` for new studies. EXP-001 uses `mcp-code-v1` for its original data format. |
+
+The importer reads only `results.json` in the specified directory. The reader links point to the same file, folder and README at that commit. If the file is missing, import fails. Changing the directory requires a fresh snapshot. Adding a folder to the benchmark repository alone does not publish a study.
+
+For a commit that stores one study at the repository root, omit `directory` entirely. The [original EXP-001 capture](https://github.com/khasbutdinov/agent-experiments/blob/51cf3fa0d9d3d93a17de6bcc3e7a0d415d290e87/results.json) used this layout.
 
 ## Paired capture format
 

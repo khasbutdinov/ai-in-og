@@ -7,6 +7,7 @@ import { createIssue } from "../scripts/weekly.mjs";
 import {
   readSpec,
   validateSpec,
+  experimentSource,
   extractRuns,
   validateRuns,
   summarize,
@@ -17,6 +18,58 @@ const { experiments, reports } = compile();
 const study = experiments.find((e) => e.key === "exp-001");
 const spec = readSpec("exp-001");
 const snapshot = content("experiments/runs/exp-001");
+
+test("The importer and the three reader links use the same pinned study folder", () => {
+  const path = spec.source.revision + "/experiments/exp-001";
+  const github = "https://github.com/khasbutdinov/agent-experiments";
+  const urls = experimentSource(spec.source);
+  assert.equal(
+    urls.raw,
+    `https://raw.githubusercontent.com/khasbutdinov/agent-experiments/${path}/results.json`,
+  );
+  assert.deepEqual(urls.links, {
+    results: `${github}/blob/${path}/results.json`,
+    code: `${github}/tree/${path}`,
+    readme: `${github}/blob/${path}/README.md`,
+  });
+  assert.deepEqual(study.links, urls.links);
+});
+
+test("Omitting the folder supports root captures but invalidates a nested snapshot", () => {
+  const legacy = structuredClone(spec);
+  delete legacy.source.directory;
+  validateSpec("exp-001", legacy);
+  const { repository, revision } = legacy.source;
+  const github = "https://github.com/" + repository;
+  assert.deepEqual(experimentSource(legacy.source), {
+    raw: `https://raw.githubusercontent.com/${repository}/${revision}/results.json`,
+    links: {
+      results: `${github}/blob/${revision}/results.json`,
+      code: `${github}/tree/${revision}`,
+      readme: `${github}/blob/${revision}/README.md`,
+    },
+  });
+  assert.throws(() => validateRuns(legacy, snapshot), /stale snapshot/);
+});
+
+test("A source folder must identify only its own study", () => {
+  for (const directory of [
+    "",
+    null,
+    ["experiments/exp-001"],
+    "experiments/exp-002",
+    "/experiments/exp-001",
+    "experiments/exp-001/",
+    "experiments/exp-001/pilot",
+    "experiments/../exp-001",
+    "experiments/%2e%2e",
+    "experiments/exp-001?other",
+  ]) {
+    const invalid = { ...spec, source: { ...spec.source, directory } };
+    assert.throws(() => validateSpec("exp-001", invalid), /source directory/);
+  }
+});
+
 test("EXP-001 reconciles billed input and output, reference matches and paired times", () => {
   assert.equal(study.stats.count, 8);
   assert.deepEqual(study.stats.sides, [
@@ -119,6 +172,7 @@ test("A second paired study can name its methods, include ties and omit private 
       repository: "khasbutdinov/example",
       format: "paired-v1",
       revision: "a".repeat(64),
+      directory: "experiments/exp-002",
     },
     scenarios: { sample: "Example" },
     methods: [
@@ -126,6 +180,10 @@ test("A second paired study can name its methods, include ties and omit private 
       { key: "relay", name: "Relay", setup: "Two agents." },
     ],
   });
+  assert.match(
+    experimentSource(future.source).raw,
+    /\/experiments\/exp-002\/results\.json$/,
+  );
   const direct = arm({ input: 8, output: 2, ms: 333, match: true });
   const data = {
     provider: future.provider,

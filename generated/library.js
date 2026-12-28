@@ -446,14 +446,15 @@ const library = {
     {
       "id": "EXP-001",
       "date": "2026-12-26",
-      "title": "MCP-style tool calling vs. Code Mode",
+      "title": "Classic Tool Calling vs Code Mode",
       "summary": "Code Mode used fewer tokens in all eight pairs and finished first in four. Only the account health task showed a difference in accuracy.",
       "question": "Does running tool calls as a short program save tokens, and what happens to accuracy and response time?",
       "model": "gpt-5.4-mini",
       "provider": "openai",
       "source": {
-        "repository": "khasbutdinov/MCP-vs-CodeMode",
-        "revision": "51cf3fa0d9d3d93a17de6bcc3e7a0d415d290e87",
+        "repository": "khasbutdinov/agent-experiments",
+        "revision": "a6e52b7eeea7880d5adefc2a06a2fa22de91e7c5",
+        "directory": "experiments/exp-001",
         "format": "mcp-code-v1"
       },
       "methods": [
@@ -482,8 +483,13 @@ const library = {
       ],
       "limits": "Eight paired runs with one model and a fixed dataset give an initial comparison. Tool discovery and execution strategy changed together. The benchmark uses local tool handlers. It measures how the model calls tools and leaves out the network overhead of MCP. Billed tokens include all input and output tokens, including cached input. Actual cost depends on pricing and cache hits.",
       "upstream": "To test this on a production task, give both approaches the same well records. Ask each to identify the well, reconcile timestamps and calculate water cut from total volumes. Check the well ID, units and result independently. The current test covers software operations only.",
-      "reproduce": "Check out the linked revision in a fresh directory and start the benchmark server. Follow the live capture instructions to run all four scenarios twice with the same model. Live calls require a provider key and may incur charges. Compare the new results.json with the archived data. Model responses and elapsed time can vary.",
+      "reproduce": "Check out the linked revision in a fresh directory. Start the benchmark server from experiments/exp-001. Follow the live capture instructions for OpenAI. The default eight runs cover each of the four scenarios twice. Live calls require a provider key and may incur charges. Compare the new results.json with the archived data. Model responses and elapsed time can vary.",
       "key": "exp-001",
+      "links": {
+        "results": "https://github.com/khasbutdinov/agent-experiments/blob/a6e52b7eeea7880d5adefc2a06a2fa22de91e7c5/experiments/exp-001/results.json",
+        "code": "https://github.com/khasbutdinov/agent-experiments/tree/a6e52b7eeea7880d5adefc2a06a2fa22de91e7c5/experiments/exp-001",
+        "readme": "https://github.com/khasbutdinov/agent-experiments/blob/a6e52b7eeea7880d5adefc2a06a2fa22de91e7c5/experiments/exp-001/README.md"
+      },
       "runs": [
         {
           "scenario": "q4-churn-refund-audit",
@@ -837,7 +843,7 @@ const library = {
       "image": "https://khasbutdinov.github.io/ai-in-og/previews/about.png"
     },
     "exp-001": {
-      "title": "MCP-style tool calling vs. Code Mode",
+      "title": "Classic Tool Calling vs Code Mode",
       "description": "Code Mode used fewer tokens in all eight pairs and finished first in four. Only the account health task showed a difference in accuracy.",
       "section": "EXP-001 / Experiments",
       "url": "https://khasbutdinov.github.io/ai-in-og/exp-001.html",

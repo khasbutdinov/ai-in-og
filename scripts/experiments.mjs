@@ -59,7 +59,18 @@ export function validateSpec(key, spec) {
     "invalid ID or date",
   );
   const { source, methods, scenarios } = spec;
-  shape(source, ["repository", "revision", "format"]);
+  const nested = source && Object.hasOwn(source, "directory");
+  shape(source, [
+    "repository",
+    "revision",
+    "format",
+    ...(nested ? ["directory"] : []),
+  ]);
+  if (nested)
+    ensure(
+      source.directory === "experiments/" + key,
+      "source directory must match the experiment ID",
+    );
   ensure(
     typeof source.repository === "string" &&
       typeof source.revision === "string" &&
@@ -116,6 +127,25 @@ export function validateSpec(key, spec) {
     "expected plain English copy",
   );
   return spec;
+}
+
+// Older commits store a single study at the repository root.
+export function experimentSource({ repository, revision, directory }) {
+  const path = revision + (directory ? "/" + directory : "");
+  const github = "https://github.com/" + repository;
+  return {
+    raw:
+      "https://raw.githubusercontent.com/" +
+      repository +
+      "/" +
+      path +
+      "/results.json",
+    links: {
+      results: github + "/blob/" + path + "/results.json",
+      code: github + "/tree/" + path,
+      readme: github + "/blob/" + path + "/README.md",
+    },
+  };
 }
 
 function provenance({ source, provider, model, methods }) {
@@ -267,7 +297,8 @@ export function readExperiments() {
           summarize(runs.filter((r) => r.scenario === s)),
         ]),
       );
-      return { ...spec, key, runs, stats, breakdown };
+      const { links } = experimentSource(spec.source);
+      return { ...spec, key, links, runs, stats, breakdown };
     })
     .sort((a, b) => b.date.localeCompare(a.date) || b.key.localeCompare(a.key));
 }
