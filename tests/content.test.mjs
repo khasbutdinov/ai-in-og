@@ -60,7 +60,7 @@ test("The map and product index have unique IDs and complete evidence", () => {
   const map = content("technology"),
     guide = register();
   assert.equal(map.length, 60);
-  assert.equal(guide.length, 49);
+  assert.equal(guide.length, 55);
   for (const rows of [map, guide]) {
     assert.equal(new Set(rows.map((row) => row.id)).size, rows.length);
     for (const r of rows) {
