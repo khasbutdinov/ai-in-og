@@ -36,7 +36,7 @@ The build compiles Markdown, checks topic targets and writes the data files and 
 | `content/experiments/`, `content/experiments/runs/` | Experiment briefs and validated measurements |
 | `content/weekly/`, `content/weekly-plan.json` | Weekly editions and the rotation of editorial themes |
 | `content/technology.json`, `content/labs/taxonomy.json` | Technology records, sources and classification rules |
-| `content/register.json` | The 37 product entries in the software guide. A `mapId` reuses the map record and its sources |
+| `content/register.json` | The 49 product entries in the software guide. A `mapId` reuses the map record and its sources |
 | `content/labs/6.json` through `8.json` | Water cut records, pressure readings and the setpoint event log |
 | `index.html`, `labs/4.html` through `8.html`, `content/labs/map.html` | Page structure and controls |
 | `assets/styles/` | Site, shared lab theme, individual exercise layouts and print styles |
