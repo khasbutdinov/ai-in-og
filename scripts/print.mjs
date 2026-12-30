@@ -112,7 +112,7 @@ try {
   await print(
     guideFile,
     "Software guide",
-    "<h1>Software and models in oil and gas</h1><p>17 December 2026 edition · The 37 entries use the same IDs as the product index. Each entry identifies what the sources describe and what an engineering team can check.</p>" +
+    "<h1>Software and models in oil and gas</h1><p>17 December 2026 edition · The 49 entries use the same IDs as the product index. Each entry identifies what the sources describe and what an engineering team can check.</p>" +
       guide,
     "guide",
   );
