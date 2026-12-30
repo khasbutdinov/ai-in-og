@@ -569,8 +569,8 @@
     "delivery": "Product",
     "team": "Waverity",
     "method": "AI seismic inversion",
-    "task": "Predicting log property volumes between wells",
-    "summary": "Waverity describes Log Cube, which learns relationships between seismic and well logs to predict property volumes beyond well control.",
+    "task": "Seismic-based · Predicting log property volumes between wells",
+    "summary": "Seismic-based: this entry concerns predicting gamma ray or other properties from seismic, not a gamma-ray cube built from well data. Waverity describes Log Cube, which learns relationships between seismic and well logs to predict property volumes beyond well control.",
     "evidence": "The page names gamma ray and density as example properties and says each prediction comes with an uncertainty estimate. It reports no accuracy figures.",
     "check": "Compare the predicted gamma-ray cube with logs from wells excluded from training.",
     "sources": ["https://waverity.ai/what-we-do/log-cube/"]
@@ -583,8 +583,8 @@
     "delivery": "Product",
     "team": "Waverity",
     "method": "Seismic-derived gamma-ray prediction",
-    "task": "Predicting gamma ray ahead of the bit",
-    "summary": "Waverity describes PLWD, which extracts gamma ray along a planned well trajectory from a seismic-derived 3D gamma-ray prediction volume and refines it with offset wells and the acquired log.",
+    "task": "Seismic-based · Predicting gamma ray ahead of the bit",
+    "summary": "Seismic-based: this entry concerns predicting gamma ray or other properties from seismic, not a gamma-ray cube built from well data. Waverity describes PLWD, which extracts gamma ray along a planned well trajectory from a seismic-derived 3D gamma-ray prediction volume and refines it with offset wells and the acquired log.",
     "evidence": "The page states that gamma-ray prediction ahead of the bit is the target and that an uncertainty component accompanies the prediction. It names no field application.",
     "check": "Compare the ahead-of-bit gamma-ray forecast with the log recorded while drilling.",
     "sources": [
@@ -599,8 +599,8 @@
     "delivery": "Product",
     "team": "GeoSoftware",
     "method": "Multi-attribute and neural network prediction",
-    "task": "Predicting reservoir property volumes from seismic attributes",
-    "summary": "GeoSoftware describes Emerge as machine-learning multi-attribute prediction of reservoir properties from well logs and seismic attributes.",
+    "task": "Seismic-based · Predicting reservoir property volumes from seismic attributes",
+    "summary": "Seismic-based: this entry concerns predicting gamma ray or other properties from seismic, not a gamma-ray cube built from well data. GeoSoftware describes Emerge as machine-learning multi-attribute prediction of reservoir properties from well logs and seismic attributes.",
     "evidence": "The module description says the predicted properties can be any available log type, such as porosity, velocity, density, gamma ray, lithology and water saturation. It gives no accuracy figures.",
     "check": "Hold out a well and compare the predicted gamma-ray volume with its log.",
     "sources": ["https://www.geosoftware.com/hampsonrussell"]
@@ -613,8 +613,8 @@
     "delivery": "Product",
     "team": "Earth Science Analytics",
     "method": "Deep neural networks",
-    "task": "Predicting reservoir property cubes from seismic",
-    "summary": "Earth Science Analytics describes EarthNET AI Seismic Properties, which trains deep learning models to predict 3D reservoir property cubes from seismic and well logs.",
+    "task": "Seismic-based · Predicting reservoir property cubes from seismic",
+    "summary": "Seismic-based: this entry concerns predicting gamma ray or other properties from seismic, not a gamma-ray cube built from well data. Earth Science Analytics describes EarthNET AI Seismic Properties, which trains deep learning models to predict 3D reservoir property cubes from seismic and well logs.",
     "evidence": "The page lists lithology, porosity, vclay, permeability and water saturation and says any property available as a well log can be the target. It does not name gamma ray. A standard-deviation uncertainty cube is part of the workflow.",
     "check": "Ask whether a gamma-ray cube has been trained, and compare predictions with held-out wells.",
     "sources": ["https://www.earthanalytics.ai/earthnet-ai-seismic-properties"]
@@ -627,8 +627,8 @@
     "delivery": "Product",
     "team": "PetroChina",
     "method": "Neural network inversion",
-    "task": "Predicting natural gamma ray from seismic",
-    "summary": "A 2022 paper in Oil Geophysical Prospecting applies the neural network inversion module of GeoEast to sandy debris-flow reservoirs in the West Sag of Well Pen-1, Junggar Basin.",
+    "task": "Seismic-based · Predicting natural gamma ray from seismic",
+    "summary": "Seismic-based: this entry concerns predicting gamma ray or other properties from seismic, not a gamma-ray cube built from well data. A 2022 paper in Oil Geophysical Prospecting applies the neural network inversion module of GeoEast to sandy debris-flow reservoirs in the West Sag of Well Pen-1, Junggar Basin.",
     "evidence": "The paper shows a neural network natural gamma-ray inversion section and reports six sand bodies on the inversion result. A later well, QS2, drilled a sandy debris-flow body thicker than 14 m. No numerical error for the gamma-ray inversion is given.",
     "check": "Compare inverted and measured gamma ray on wells excluded from training.",
     "sources": ["https://html.rhhz.net/SYDQWLKT/2022-s1-154.htm"]
@@ -641,8 +641,8 @@
     "delivery": "Product",
     "team": "SLB",
     "method": "Machine learning and geostatistics",
-    "task": "Modeling reservoir properties",
-    "summary": "SLB announced machine learning for on-premise Petrel 2022.9 and 2023.3, including property modeling with the embedded model estimator EMBER.",
+    "task": "Seismic-based · Modeling reservoir properties",
+    "summary": "Seismic-based: this entry concerns predicting gamma ray or other properties from seismic, not a gamma-ray cube built from well data. SLB announced machine learning for on-premise Petrel 2022.9 and 2023.3, including property modeling with the embedded model estimator EMBER.",
     "evidence": "EMBER accepts 3D inputs such as seismic-derived attributes and outputs property estimates, stochastic simulations and uncertainty volumes. The release note does not name gamma ray.",
     "check": "Check whether a gamma-ray or shale-volume model can be built from the seismic attributes and tested on a blind well.",
     "sources": [
@@ -657,8 +657,8 @@
     "delivery": "Product",
     "team": "AspenTech",
     "method": "Convolutional neural network",
-    "task": "Predicting log property volumes from seismic attributes",
-    "summary": "AspenTech describes Neural Network Inversion in Aspen SeisEarth, a supervised workflow that trains a convolutional neural network at wells and propagates the prediction across the survey.",
+    "task": "Seismic-based · Predicting log property volumes from seismic attributes",
+    "summary": "Seismic-based: this entry concerns predicting gamma ray or other properties from seismic, not a gamma-ray cube built from well data. AspenTech describes Neural Network Inversion in Aspen SeisEarth, a supervised workflow that trains a convolutional neural network at wells and propagates the prediction across the survey.",
     "evidence": "The linked datasheet says the method predicts any volume of log properties from seismic attribute volumes and well logs. It does not name gamma ray.",
     "check": "Request a gamma-ray volume from the workflow and the error on test wells.",
     "sources": [
@@ -674,8 +674,8 @@
     "delivery": "Product",
     "team": "Ikon Science",
     "method": "Seismic inversion and rock physics",
-    "task": "Predicting rock properties from seismic",
-    "summary": "Ikon Science describes the RokDoc Reservoir Characterization module for seismic data conditioning, seismic inversion, facies classification and joint impedance and facies inversion.",
+    "task": "Seismic-based · Predicting rock properties from seismic",
+    "summary": "Seismic-based: this entry concerns predicting gamma ray or other properties from seismic, not a gamma-ray cube built from well data. Ikon Science describes the RokDoc Reservoir Characterization module for seismic data conditioning, seismic inversion, facies classification and joint impedance and facies inversion.",
     "evidence": "The page describes predictions of rock properties and subsurface architecture from seismic. It does not name gamma ray, shale volume or machine learning.",
     "check": "Ask whether RokDoc can produce a gamma-ray or shale-volume cube and how it is checked at wells.",
     "sources": [
@@ -690,8 +690,8 @@
     "delivery": "Product",
     "team": "Rock Flow Dynamics",
     "method": "Seismic inversion and machine learning",
-    "task": "Interpreting seismic data and running inversion",
-    "summary": "Rock Flow Dynamics describes the tNavigator Seismic module for 2D, 3D and 4D seismic interpretation, attributes, inversion and AVO within its modelling platform.",
+    "task": "Seismic-based · Interpreting seismic data and running inversion",
+    "summary": "Seismic-based: this entry concerns predicting gamma ray or other properties from seismic, not a gamma-ray cube built from well data. Rock Flow Dynamics describes the tNavigator Seismic module for 2D, 3D and 4D seismic interpretation, attributes, inversion and AVO within its modelling platform.",
     "evidence": "The page lists machine learning-based seismic inversion among its techniques. It does not state that the module predicts a gamma-ray or reservoir-property volume.",
     "check": "Identify the output of the machine-learning inversion and whether it can be a gamma-ray cube.",
     "sources": ["https://www.rfdyn.com/module/seismic/"]
@@ -704,8 +704,8 @@
     "delivery": "Product",
     "team": "dGB Earth Sciences",
     "method": "Gradient boosting and Bayesian inversion",
-    "task": "Predicting 3D rock property cubes",
-    "summary": "dGB describes an OpendTect workflow that builds a low-frequency model, inverts acoustic impedance and uses extreme gradient boosting to predict a 3D rock property cube.",
+    "task": "Seismic-based · Predicting 3D rock property cubes",
+    "summary": "Seismic-based: this entry concerns predicting gamma ray or other properties from seismic, not a gamma-ray cube built from well data. dGB describes an OpendTect workflow that builds a low-frequency model, inverts acoustic impedance and uses extreme gradient boosting to predict a 3D rock property cube.",
     "evidence": "The example predicts porosity in the F3 field and reports a good match with the blind well, without a numeric error. Gamma ray is not named.",
     "check": "Repeat the workflow for gamma ray and compare it with the blind well.",
     "sources": [
@@ -720,8 +720,8 @@
     "delivery": "Product",
     "team": "Priezzhev Laboratory",
     "method": "Neural networks and seismic inversion",
-    "task": "Predicting reservoir properties from seismic",
-    "summary": "The Priezzhev Laboratory describes IP_Seismic for qualitative and quantitative seismic interpretation and prediction of reservoir parameters.",
+    "task": "Seismic-based · Predicting reservoir properties from seismic",
+    "summary": "Seismic-based: this entry concerns predicting gamma ray or other properties from seismic, not a gamma-ray cube built from well data. The Priezzhev Laboratory describes IP_Seismic for qualitative and quantitative seismic interpretation and prediction of reservoir parameters.",
     "evidence": "The feature list includes neural network prediction of reservoir properties. The page does not name gamma-ray volume prediction.",
     "check": "Ask whether IP_Seismic predicts a continuous gamma-ray or shale-volume cube, and compare it with new wells.",
     "sources": ["https://ivanplab.ru/"]
@@ -734,12 +734,109 @@
     "delivery": "Product",
     "team": "Novosibirsk State University",
     "method": "Computer vision and seismic inversion",
-    "task": "Extracting geological structure from seismic data",
-    "summary": "Novosibirsk State University describes LithoQB, a program developed by its students and postgraduates to extract geological structure from processed seismic data.",
+    "task": "Seismic-based · Extracting geological structure from seismic data",
+    "summary": "Seismic-based: this entry concerns predicting gamma ray or other properties from seismic, not a gamma-ray cube built from well data. Novosibirsk State University describes LithoQB, a program developed by its students and postgraduates to extract geological structure from processed seismic data.",
     "evidence": "The article describes fault and geobody detection with computer vision, plus seismic inversion and spectral analysis. It does not claim gamma-ray or lithology volume prediction. Pilot field trials are planned.",
     "check": "Ask whether LithoQB builds lithology or gamma-ray cubes, and review results of the planned field trials.",
     "sources": [
       "https://www.nsu.ru/n/media/news/nauka/startap-molodykh-uchenykh-iz-ngu-pomozhet-uskorit-analiz-seysmicheskikh-dannykh/"
+    ]
+  },
+  {
+    "id": "50",
+    "name": "SMART4D",
+    "stage": "Supplier report",
+    "domain": "Geosteering",
+    "delivery": "Product",
+    "team": "United Oil & Gas Consulting",
+    "method": "3D property model section",
+    "task": "Well-based · Showing a 3D property model, including gamma ray, along the well path",
+    "summary": "Well-based gamma-ray model for geosteering. United Oil & Gas Consulting describes SMART4D, whose dynamic profile shows a vertical cut through the property model (gamma, porosity and others) along the well path.",
+    "evidence": "The page says the profile predicts the expected property values, for example API gamma, at any point along the path, and that several offset reference wells can be used for one horizontal well.",
+    "check": "Ask how the property model is built from wells and compare the predicted gamma ray with the LWD log on drilled wells.",
+    "sources": [
+      "https://uogc.com/geosteering-software/"
+    ]
+  },
+  {
+    "id": "51",
+    "name": "StarSteer AI Geosteering",
+    "stage": "Supplier report",
+    "domain": "Geosteering",
+    "delivery": "Product",
+    "team": "ROGII",
+    "method": "Computer vision",
+    "task": "Well-based · Interpreting a horizontal well with computer vision",
+    "summary": "Well-based geosteering. ROGII describes model-based geosteering with synthetic and real-time logs and stratigraphy-based geosteering against a type well in TVT.",
+    "evidence": "AI Geosteering uses computer vision to interpret the well, continues after StarSteer is closed and updates every 5 minutes as data arrives. It is enabled on request. A separate gamma-ray cube is not claimed.",
+    "check": "Ask whether AI Geosteering uses a 3D gamma-ray model from offset wells or only correlation with a type well.",
+    "sources": [
+      "https://rogii.com/products/starsteer-features"
+    ]
+  },
+  {
+    "id": "52",
+    "name": "tNavigator Geosteering",
+    "stage": "Supplier report",
+    "domain": "Geosteering",
+    "delivery": "Product",
+    "team": "Rock Flow Dynamics",
+    "method": "Synthetic and real log comparison",
+    "task": "Well-based · Comparing synthetic and actual logs while drilling",
+    "summary": "Well-based geosteering. Rock Flow Dynamics describes tNavigator Geosteering, which brings drilling data in over WITSML and combines geological models with drilling data.",
+    "evidence": "The page lists comparison of synthetic and real-time logs, typically gamma ray, and flexing of horizons and faults to match log correlation.",
+    "check": "Ask whether the synthetic gamma ray comes from a 3D property model or from one offset well.",
+    "sources": [
+      "https://rfdyn.com/module/geosteering/"
+    ]
+  },
+  {
+    "id": "53",
+    "name": "Petrel Well Correlation and Geosteering",
+    "stage": "Supplier report",
+    "domain": "Geosteering",
+    "delivery": "Product",
+    "team": "SLB",
+    "method": "Real-time geosteering on 3D grid properties",
+    "task": "Well-based · Geosteering horizontal wells against 3D grid properties",
+    "summary": "Well-based geosteering. SLB describes real-time geosteering of horizontal and highly deviated wells in Petrel.",
+    "evidence": "The page says deviated wells can be displayed overlain on seismic or 3D grid properties, and that 3D reservoir modeled properties can be checked against well data.",
+    "check": "Ask whether a synthetic gamma ray along the trajectory is extracted from the 3D property grid.",
+    "sources": [
+      "https://www.slb.com/products-and-services/delivering-digital-at-scale/software/petrel-subsurface-software/petrel/petrel-geology-and-modeling/petrel-well-correlation"
+    ]
+  },
+  {
+    "id": "54",
+    "name": "Petrel Petrophysical Modeling",
+    "stage": "Supplier report",
+    "domain": "Geology",
+    "delivery": "Product",
+    "team": "SLB",
+    "method": "Kriging and stochastic simulation",
+    "task": "Well-based · Filling a 3D grid with continuous properties from well logs",
+    "summary": "Well-based property cube. SLB describes petrophysical modeling in Petrel, which fills a 3D grid with continuous data tied to wells and facies.",
+    "evidence": "The workflow covers kriging, moving average, sequential Gaussian simulation, Gaussian random function simulation and log upscaling. Gamma ray is not named, but the workflow is general for continuous properties. The Alberta Geological Survey report OFR 2018-10 used Petrel GRFS for a gamma-ray model from 6,513 wells.",
+    "check": "Build a gamma-ray model from wells and compare it with wells left out of the modeling.",
+    "sources": [
+      "https://www.slb.com/products-and-services/delivering-digital-at-scale/software/petrel-subsurface-software/petrel/petrel-geology-and-modeling/petrel-petrophysical-modeling",
+      "https://ags.aer.ca/document/OFR/OFR_2018_10.pdf"
+    ]
+  },
+  {
+    "id": "55",
+    "name": "tNavigator Geology Designer",
+    "stage": "Supplier report",
+    "domain": "Geology",
+    "delivery": "Product",
+    "team": "Rock Flow Dynamics",
+    "method": "Geostatistics and interpolation",
+    "task": "Well-based · Modeling reservoir properties in a geological grid",
+    "summary": "Well-based property cube. Rock Flow Dynamics describes tNavigator Geology Designer for faults, horizons, geological frameworks and property modeling.",
+    "evidence": "The page lists advanced property modeling that applies geostatistics and interpolation to porosity, permeability and facies. Gamma ray is not named.",
+    "check": "Ask whether gamma ray or shale volume can be modeled and sampled along a horizontal well.",
+    "sources": [
+      "https://rfdyn.com/module/geology-designer/"
     ]
   }
 ]
