@@ -73,3 +73,13 @@ This example uses synthetic values to illustrate one pair. Only measured results
 - A match means that a structured answer passed the benchmark's reference check. The median uses the elapsed times for one method. The faster method gets one win for a pair. Ties give neither method a win. The CSV preserves the original pair order and millisecond values.
 
 For a different source layout, add an adapter and tests in [experiments.mjs](scripts/experiments.mjs) and [experiments.test.mjs](tests/experiments.test.mjs). A study with different metrics or more than two methods needs a new comparison design.
+
+## Archived live batches
+
+The three reviewed study layouts use fixed adapter formats, not arbitrary input paths.
+
+- EXP-002: `delegation-medium-v1` reads `medium/pairs.json`; only the 16 live medium pairs enter the site.
+- EXP-003: `discovery-v2` reads `v2/study.json`; the 48 consecutive live attempts are grouped by catalog size and task, with both arms required. Per-task charts pool the six catalog sizes, and the raw linked study retains the size of every attempt.
+- EXP-004: `cache-v2` reads `v2/study.json`; the 48 consecutive live attempts are grouped by their recorded pair, task and round. Receipt input and output totals include cache traffic; the token chart is not a cost chart. Estimated costs in the brief come from the linked source. All failed attempts remain in the comparison.
+
+V2 pair timestamps are the first real arm timestamps and fractional milliseconds are preserved. All raw captures remain in the public benchmark repository; the portal stores numeric measurements and reference booleans only. Controls and older pilot batches remain available in the source repository but are not pooled with these live results.

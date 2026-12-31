@@ -279,6 +279,36 @@ async function checkViewport(width, height, hosted) {
       await page.locator("#theme").click();
       await overflow(page, "dark results");
       await page.locator("#theme").click();
+    } else if (experiments.some((e) => e.key === route)) {
+      const e = experiments.find((e) => e.key === route);
+      await checkExperimentLinks(page, e);
+      const plot = page.locator(".exp-plot");
+      const values = () => plot.locator(".exp-bar strong").allTextContents();
+      assert.deepEqual(
+        await values(),
+        e.stats.sides.map((s) => s.tokens.toLocaleString("en-US")),
+      );
+      assert.equal(
+        await page.locator(".exp-runs table").count(),
+        e.stats.count,
+      );
+      await page.locator(".exp-runs summary").click();
+      await overflow(page, route + " paired runs");
+      const scenario = Object.keys(e.scenarios)[0];
+      await page.locator(".exp-controls select").selectOption(scenario);
+      await page.locator("[data-metric=matches]").click();
+      const filtered = e.breakdown[scenario];
+      assert.deepEqual(
+        await values(),
+        filtered.sides.map((s) => s.matches + " / " + filtered.count),
+      );
+      assert.equal(
+        await page.locator(".exp-runs[open] table").count(),
+        filtered.count,
+      );
+      await page.locator(".exp-controls select").selectOption("");
+      await page.locator("[data-metric=tokens]").click();
+      await screenshot(route);
     } else if (
       ["home", "research", "report-2", "weekly", "experiments"].includes(route)
     )

@@ -1,0 +1,448 @@
+{
+  "source": {
+    "repository": "khasbutdinov/agent-experiments",
+    "revision": "3f081e4eeb81e54ba962f4ba486c97f842a45f77",
+    "directory": "experiments/exp-004",
+    "format": "cache-v2"
+  },
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "methods": [
+    "off",
+    "on"
+  ],
+  "runs": [
+    {
+      "scenario": "q4-churn-refund-audit",
+      "at": "2026-12-28T20:22:23.330Z",
+      "measurements": [
+        {
+          "input": 90990,
+          "output": 539,
+          "ms": 12185.716,
+          "match": false
+        },
+        {
+          "input": 29134,
+          "output": 664,
+          "ms": 6577.622,
+          "match": false
+        }
+      ]
+    },
+    {
+      "scenario": "pr-velocity-stale-triage",
+      "at": "2026-12-28T20:22:42.134Z",
+      "measurements": [
+        {
+          "input": 10567,
+          "output": 403,
+          "ms": 4042.11,
+          "match": true
+        },
+        {
+          "input": 10382,
+          "output": 380,
+          "ms": 3420.32,
+          "match": true
+        }
+      ]
+    },
+    {
+      "scenario": "incident-root-cause",
+      "at": "2026-12-28T20:22:49.631Z",
+      "measurements": [
+        {
+          "input": 9026,
+          "output": 315,
+          "ms": 3390.974,
+          "match": true
+        },
+        {
+          "input": 9206,
+          "output": 333,
+          "ms": 4009.24,
+          "match": true
+        }
+      ]
+    },
+    {
+      "scenario": "enterprise-health-scoring",
+      "at": "2026-12-28T20:22:57.053Z",
+      "measurements": [
+        {
+          "input": 23355,
+          "output": 306,
+          "ms": 5292.284,
+          "match": false
+        },
+        {
+          "input": 20266,
+          "output": 310,
+          "ms": 3787.207,
+          "match": false
+        }
+      ]
+    },
+    {
+      "scenario": "pr-velocity-stale-triage",
+      "at": "2026-12-28T20:23:06.184Z",
+      "measurements": [
+        {
+          "input": 10567,
+          "output": 403,
+          "ms": 3864.18,
+          "match": true
+        },
+        {
+          "input": 11779,
+          "output": 339,
+          "ms": 3398.094,
+          "match": true
+        }
+      ]
+    },
+    {
+      "scenario": "incident-root-cause",
+      "at": "2026-12-28T20:23:13.482Z",
+      "measurements": [
+        {
+          "input": 12594,
+          "output": 345,
+          "ms": 4323.695,
+          "match": true
+        },
+        {
+          "input": 9234,
+          "output": 359,
+          "ms": 4280.53,
+          "match": true
+        }
+      ]
+    },
+    {
+      "scenario": "enterprise-health-scoring",
+      "at": "2026-12-28T20:23:22.130Z",
+      "measurements": [
+        {
+          "input": 20266,
+          "output": 312,
+          "ms": 5636.852,
+          "match": false
+        },
+        {
+          "input": 64400,
+          "output": 474,
+          "ms": 7191.185,
+          "match": false
+        }
+      ]
+    },
+    {
+      "scenario": "q4-churn-refund-audit",
+      "at": "2026-12-28T20:23:35.013Z",
+      "measurements": [
+        {
+          "input": 45925,
+          "output": 631,
+          "ms": 9974,
+          "match": false
+        },
+        {
+          "input": 30151,
+          "output": 514,
+          "ms": 5939.475,
+          "match": false
+        }
+      ]
+    },
+    {
+      "scenario": "incident-root-cause",
+      "at": "2026-12-28T20:23:51.002Z",
+      "measurements": [
+        {
+          "input": 9112,
+          "output": 333,
+          "ms": 4819.469,
+          "match": true
+        },
+        {
+          "input": 12976,
+          "output": 364,
+          "ms": 4812.839,
+          "match": true
+        }
+      ]
+    },
+    {
+      "scenario": "enterprise-health-scoring",
+      "at": "2026-12-28T20:24:00.677Z",
+      "measurements": [
+        {
+          "input": 44904,
+          "output": 352,
+          "ms": 5474.216,
+          "match": false
+        },
+        {
+          "input": 61853,
+          "output": 423,
+          "ms": 6598.637,
+          "match": false
+        }
+      ]
+    },
+    {
+      "scenario": "q4-churn-refund-audit",
+      "at": "2026-12-28T20:24:12.811Z",
+      "measurements": [
+        {
+          "input": 23764,
+          "output": 625,
+          "ms": 4762.615,
+          "match": false
+        },
+        {
+          "input": 39385,
+          "output": 796,
+          "ms": 9622.499,
+          "match": true
+        }
+      ]
+    },
+    {
+      "scenario": "pr-velocity-stale-triage",
+      "at": "2026-12-28T20:24:27.258Z",
+      "measurements": [
+        {
+          "input": 9715,
+          "output": 438,
+          "ms": 3510.127,
+          "match": true
+        },
+        {
+          "input": 10567,
+          "output": 411,
+          "ms": 4105.882,
+          "match": true
+        }
+      ]
+    },
+    {
+      "scenario": "enterprise-health-scoring",
+      "at": "2026-12-28T20:24:34.918Z",
+      "measurements": [
+        {
+          "input": 26682,
+          "output": 352,
+          "ms": 3575.284,
+          "match": false
+        },
+        {
+          "input": 44849,
+          "output": 413,
+          "ms": 5564.852,
+          "match": false
+        }
+      ]
+    },
+    {
+      "scenario": "q4-churn-refund-audit",
+      "at": "2026-12-28T20:24:44.128Z",
+      "measurements": [
+        {
+          "input": 19274,
+          "output": 857,
+          "ms": 7241.996,
+          "match": false
+        },
+        {
+          "input": 45900,
+          "output": 646,
+          "ms": 7680.984,
+          "match": false
+        }
+      ]
+    },
+    {
+      "scenario": "pr-velocity-stale-triage",
+      "at": "2026-12-28T20:24:59.108Z",
+      "measurements": [
+        {
+          "input": 9715,
+          "output": 438,
+          "ms": 3925.851,
+          "match": true
+        },
+        {
+          "input": 10567,
+          "output": 411,
+          "ms": 4095.18,
+          "match": true
+        }
+      ]
+    },
+    {
+      "scenario": "incident-root-cause",
+      "at": "2026-12-28T20:25:07.186Z",
+      "measurements": [
+        {
+          "input": 16661,
+          "output": 438,
+          "ms": 5295.966,
+          "match": true
+        },
+        {
+          "input": 8918,
+          "output": 303,
+          "ms": 4189.042,
+          "match": true
+        }
+      ]
+    },
+    {
+      "scenario": "q4-churn-refund-audit",
+      "at": "2026-12-28T20:25:16.728Z",
+      "measurements": [
+        {
+          "input": 19888,
+          "output": 666,
+          "ms": 5830.21,
+          "match": false
+        },
+        {
+          "input": 24961,
+          "output": 805,
+          "ms": 9002.151,
+          "match": false
+        }
+      ]
+    },
+    {
+      "scenario": "pr-velocity-stale-triage",
+      "at": "2026-12-28T20:25:31.619Z",
+      "measurements": [
+        {
+          "input": 10567,
+          "output": 411,
+          "ms": 3673.599,
+          "match": true
+        },
+        {
+          "input": 10567,
+          "output": 411,
+          "ms": 4184.941,
+          "match": true
+        }
+      ]
+    },
+    {
+      "scenario": "incident-root-cause",
+      "at": "2026-12-28T20:25:39.519Z",
+      "measurements": [
+        {
+          "input": 12550,
+          "output": 364,
+          "ms": 4067.543,
+          "match": true
+        },
+        {
+          "input": 12400,
+          "output": 308,
+          "ms": 5286.676,
+          "match": true
+        }
+      ]
+    },
+    {
+      "scenario": "enterprise-health-scoring",
+      "at": "2026-12-28T20:25:48.905Z",
+      "measurements": [
+        {
+          "input": 64574,
+          "output": 420,
+          "ms": 6569.364,
+          "match": false
+        },
+        {
+          "input": 39744,
+          "output": 310,
+          "ms": 4442.048,
+          "match": false
+        }
+      ]
+    },
+    {
+      "scenario": "incident-root-cause",
+      "at": "2026-12-28T20:25:59.980Z",
+      "measurements": [
+        {
+          "input": 13081,
+          "output": 426,
+          "ms": 4069.211,
+          "match": true
+        },
+        {
+          "input": 15028,
+          "output": 278,
+          "ms": 7779.26,
+          "match": true
+        }
+      ]
+    },
+    {
+      "scenario": "enterprise-health-scoring",
+      "at": "2026-12-28T20:26:11.885Z",
+      "measurements": [
+        {
+          "input": 22207,
+          "output": 364,
+          "ms": 4087.646,
+          "match": false
+        },
+        {
+          "input": 28810,
+          "output": 337,
+          "ms": 3574.836,
+          "match": false
+        }
+      ]
+    },
+    {
+      "scenario": "q4-churn-refund-audit",
+      "at": "2026-12-28T20:26:19.610Z",
+      "measurements": [
+        {
+          "input": 19888,
+          "output": 651,
+          "ms": 5389.062,
+          "match": false
+        },
+        {
+          "input": 26309,
+          "output": 783,
+          "ms": 10834.345,
+          "match": true
+        }
+      ]
+    },
+    {
+      "scenario": "pr-velocity-stale-triage",
+      "at": "2026-12-28T20:26:35.886Z",
+      "measurements": [
+        {
+          "input": 10567,
+          "output": 403,
+          "ms": 3767.477,
+          "match": true
+        },
+        {
+          "input": 10567,
+          "output": 411,
+          "ms": 4011.673,
+          "match": true
+        }
+      ]
+    }
+  ]
+}

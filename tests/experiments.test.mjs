@@ -289,3 +289,48 @@ test("Weekly drafts pick up a merged study once, including late arrivals", () =>
   );
   assert.deepEqual(first, readIssues()[0]);
 });
+
+test("Pinned newer captures reconcile all recorded paired measurements", () => {
+  const expected = {
+    "exp-002": {
+      count: 16,
+      input: [326577, 337797],
+      output: [10605, 34804],
+      matches: [3, 6],
+      faster: [15, 1],
+    },
+    "exp-003": {
+      count: 24,
+      input: [558256, 342797],
+      output: [18919, 13301],
+      matches: [12, 10],
+      faster: [14, 10],
+    },
+    "exp-004": {
+      count: 24,
+      input: [556439, 587953],
+      output: [10792, 10783],
+      matches: [12, 14],
+      faster: [14, 10],
+    },
+  };
+  for (const [key, exp] of Object.entries(expected)) {
+    const site = experiments.find((e) => e.key === key);
+    assert.equal(site.stats.count, exp.count);
+    for (const metric of ["input", "output", "matches", "faster"])
+      assert.deepEqual(
+        site.stats.sides.map((s) => s[metric]),
+        exp[metric],
+      );
+    assert.ok(manifest().includes("generated/" + key + ".csv"));
+    assert.ok(
+      experimentSource(site.source).raw.endsWith(
+        key === "exp-002" ? "/medium/pairs.json" : "/v2/study.json",
+      ),
+    );
+  }
+  assert.equal(
+    experiments.find((e) => e.key === "exp-004").stats.reduction.toFixed(1),
+    "-5.6",
+  );
+});
