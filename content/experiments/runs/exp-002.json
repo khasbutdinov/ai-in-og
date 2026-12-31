@@ -1,0 +1,304 @@
+{
+  "source": {
+    "repository": "khasbutdinov/agent-experiments",
+    "revision": "3f081e4eeb81e54ba962f4ba486c97f842a45f77",
+    "directory": "experiments/exp-002",
+    "format": "delegation-medium-v1"
+  },
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "methods": [
+    "directMcp",
+    "a2aMcp"
+  ],
+  "runs": [
+    {
+      "scenario": "medium-release-lists",
+      "at": "2026-12-27T18:14:33.821Z",
+      "measurements": [
+        {
+          "input": 10418,
+          "output": 342,
+          "ms": 7085,
+          "match": false
+        },
+        {
+          "input": 15406,
+          "output": 1044,
+          "ms": 7342,
+          "match": false
+        }
+      ]
+    },
+    {
+      "scenario": "medium-release-gaps",
+      "at": "2026-12-27T18:14:48.262Z",
+      "measurements": [
+        {
+          "input": 10855,
+          "output": 387,
+          "ms": 4375,
+          "match": true
+        },
+        {
+          "input": 23833,
+          "output": 1654,
+          "ms": 12007,
+          "match": true
+        }
+      ]
+    },
+    {
+      "scenario": "medium-renewal-lists",
+      "at": "2026-12-27T18:15:04.657Z",
+      "measurements": [
+        {
+          "input": 31901,
+          "output": 1126,
+          "ms": 9755,
+          "match": false
+        },
+        {
+          "input": 16166,
+          "output": 2455,
+          "ms": 9662,
+          "match": true
+        }
+      ]
+    },
+    {
+      "scenario": "medium-renewal-review",
+      "at": "2026-12-27T18:15:24.089Z",
+      "measurements": [
+        {
+          "input": 26005,
+          "output": 627,
+          "ms": 6099,
+          "match": false
+        },
+        {
+          "input": 28533,
+          "output": 3899,
+          "ms": 14072,
+          "match": false
+        }
+      ]
+    },
+    {
+      "scenario": "medium-release-gaps",
+      "at": "2026-12-27T18:15:44.276Z",
+      "measurements": [
+        {
+          "input": 11438,
+          "output": 459,
+          "ms": 6550,
+          "match": false
+        },
+        {
+          "input": 40146,
+          "output": 2153,
+          "ms": 12553,
+          "match": true
+        }
+      ]
+    },
+    {
+      "scenario": "medium-release-lists",
+      "at": "2026-12-27T18:16:03.395Z",
+      "measurements": [
+        {
+          "input": 10179,
+          "output": 502,
+          "ms": 4686,
+          "match": false
+        },
+        {
+          "input": 15348,
+          "output": 1096,
+          "ms": 6316,
+          "match": true
+        }
+      ]
+    },
+    {
+      "scenario": "medium-renewal-review",
+      "at": "2026-12-27T18:16:14.417Z",
+      "measurements": [
+        {
+          "input": 38875,
+          "output": 985,
+          "ms": 6958,
+          "match": false
+        },
+        {
+          "input": 13411,
+          "output": 1773,
+          "ms": 8658,
+          "match": false
+        }
+      ]
+    },
+    {
+      "scenario": "medium-renewal-lists",
+      "at": "2026-12-27T18:16:30.044Z",
+      "measurements": [
+        {
+          "input": 22649,
+          "output": 1223,
+          "ms": 6854,
+          "match": false
+        },
+        {
+          "input": 13542,
+          "output": 2458,
+          "ms": 8669,
+          "match": true
+        }
+      ]
+    },
+    {
+      "scenario": "medium-renewal-lists",
+      "at": "2026-12-27T18:16:45.591Z",
+      "measurements": [
+        {
+          "input": 21392,
+          "output": 837,
+          "ms": 5495,
+          "match": false
+        },
+        {
+          "input": 14232,
+          "output": 1601,
+          "ms": 7171,
+          "match": false
+        }
+      ]
+    },
+    {
+      "scenario": "medium-renewal-review",
+      "at": "2026-12-27T18:16:58.266Z",
+      "measurements": [
+        {
+          "input": 27876,
+          "output": 659,
+          "ms": 5102,
+          "match": false
+        },
+        {
+          "input": 27872,
+          "output": 3899,
+          "ms": 13498,
+          "match": false
+        }
+      ]
+    },
+    {
+      "scenario": "medium-release-lists",
+      "at": "2026-12-27T18:17:16.882Z",
+      "measurements": [
+        {
+          "input": 10551,
+          "output": 390,
+          "ms": 4208,
+          "match": false
+        },
+        {
+          "input": 15286,
+          "output": 1107,
+          "ms": 7217,
+          "match": true
+        }
+      ]
+    },
+    {
+      "scenario": "medium-release-gaps",
+      "at": "2026-12-27T18:17:28.330Z",
+      "measurements": [
+        {
+          "input": 15506,
+          "output": 571,
+          "ms": 5550,
+          "match": true
+        },
+        {
+          "input": 35765,
+          "output": 2308,
+          "ms": 12529,
+          "match": false
+        }
+      ]
+    },
+    {
+      "scenario": "medium-renewal-review",
+      "at": "2026-12-27T18:17:46.426Z",
+      "measurements": [
+        {
+          "input": 41978,
+          "output": 836,
+          "ms": 6795,
+          "match": false
+        },
+        {
+          "input": 17138,
+          "output": 2919,
+          "ms": 9691,
+          "match": false
+        }
+      ]
+    },
+    {
+      "scenario": "medium-renewal-lists",
+      "at": "2026-12-27T18:18:02.930Z",
+      "measurements": [
+        {
+          "input": 21326,
+          "output": 770,
+          "ms": 5845,
+          "match": false
+        },
+        {
+          "input": 19561,
+          "output": 2676,
+          "ms": 11485,
+          "match": false
+        }
+      ]
+    },
+    {
+      "scenario": "medium-release-gaps",
+      "at": "2026-12-27T18:18:20.279Z",
+      "measurements": [
+        {
+          "input": 15506,
+          "output": 571,
+          "ms": 5830,
+          "match": true
+        },
+        {
+          "input": 30906,
+          "output": 2700,
+          "ms": 16409,
+          "match": false
+        }
+      ]
+    },
+    {
+      "scenario": "medium-release-lists",
+      "at": "2026-12-27T18:18:42.543Z",
+      "measurements": [
+        {
+          "input": 10122,
+          "output": 320,
+          "ms": 3797,
+          "match": false
+        },
+        {
+          "input": 10652,
+          "output": 1062,
+          "ms": 7429,
+          "match": false
+        }
+      ]
+    }
+  ]
+}

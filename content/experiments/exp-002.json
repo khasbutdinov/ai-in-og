@@ -1,0 +1,42 @@
+{
+  "id": "EXP-002",
+  "date": "2026-12-31",
+  "title": "Direct MCP vs Agent Delegation",
+  "summary": "The medium batch returned 3 of 16 matches with Direct MCP and 6 with the team. Direct was faster in 15 pairs.",
+  "question": "Does delegating independent queries or joined decisions improve reference matches?",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "source": {
+    "repository": "khasbutdinov/agent-experiments",
+    "revision": "3f081e4eeb81e54ba962f4ba486c97f842a45f77",
+    "directory": "experiments/exp-002",
+    "format": "delegation-medium-v1"
+  },
+  "methods": [
+    {
+      "key": "directMcp",
+      "name": "Direct MCP",
+      "setup": "One agent sees all 32 local MCP tools."
+    },
+    {
+      "key": "a2aMcp",
+      "name": "A2A + MCP",
+      "setup": "A coordinator delegates to five specialists with restricted tool access."
+    }
+  ],
+  "scenarios": {
+    "medium-release-lists": "Release handoff",
+    "medium-release-gaps": "On-call gaps",
+    "medium-renewal-lists": "Renewal watchlists",
+    "medium-renewal-review": "Manual review"
+  },
+  "methodology": "Sixteen live pairs across four synthetic questions with two arm orders, four repeats per question, all attempts retained. This is the medium batch only. The frozen protocol and reference comparator are linked in the source README.",
+  "findings": [
+    "Independent list questions yielded four more team matches; joined decisions lost one match.",
+    "The team matched 6 of 16 references overall, compared with 3 of 16 for Direct MCP. Both missed 8 pairs.",
+    "Direct was faster in 15 of 16 pairs. Estimated uncached cost was $0.29266 versus $0.40997; cache-adjusted estimates differ."
+  ],
+  "limits": "Four repeated questions in two domains; controller, evidence format, context allocation, scheduling and transport changed together. No causal protocol-overhead estimate or production evidence. Historical pilots and hard batches are excluded.",
+  "upstream": "Compare separate well record lookups with joined engineering decisions requiring independent source checks.",
+  "reproduce": "Read the pinned medium README. Replay saved results offline; npm tests and build use the local synthetic tools. New live capture is not required."
+}

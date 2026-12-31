@@ -1,0 +1,42 @@
+{
+  "id": "EXP-003",
+  "date": "2026-12-31",
+  "title": "Static vs Dynamic Tool Discovery",
+  "summary": "Dynamic used 38.3% fewer tokens but matched 10 of 24 references versus 12 for Static in the V2 batch.",
+  "question": "At which catalog sizes does dynamic discovery preserve accuracy while reducing resources?",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "source": {
+    "repository": "khasbutdinov/agent-experiments",
+    "revision": "3f081e4eeb81e54ba962f4ba486c97f842a45f77",
+    "directory": "experiments/exp-003",
+    "format": "discovery-v2"
+  },
+  "methods": [
+    {
+      "key": "static",
+      "name": "Static",
+      "setup": "Every schema is visible on each tool-enabled request."
+    },
+    {
+      "key": "dynamic",
+      "name": "Dynamic",
+      "setup": "Keyword discovery returns up to six tools on the next turn."
+    }
+  ],
+  "scenarios": {
+    "q4-churn-refund-audit": "Refund audit",
+    "pr-velocity-stale-triage": "Pull request triage",
+    "incident-root-cause": "Incident diagnosis",
+    "enterprise-health-scoring": "Account health scoring"
+  },
+  "methodology": "V2 live batch on December 28: six catalog sizes from 12 to 96 crossed with four questions, one pair per combination and each arm first 12 times. The pair timestamp is the first attempted arm. The benchmark checks structured fields, citations and ordered results.",
+  "findings": [
+    "No tested size met the sustained improvement rule. At 32 tools both methods matched two references, and Dynamic used 32.9% fewer tokens.",
+    "Static matched 12 of 24 references; Dynamic matched 10. Dynamic omitted the incident fingerprint at both 64 and 96 tools.",
+    "The health task accounted for 122,614 tokens saved, with zero matches in either arm. Separate retrieval and calculation scores appear in the linked source."
+  ],
+  "limits": "Four synthetic questions, one model, six catalog sizes; all failures retained. The revised fixture and instructions prevent attributing changes between batches to one fix. Results are not a universal discovery threshold.",
+  "upstream": "Test equipment and production tools with missing or overlapping names; score exact tools, evidence completeness, calculation and a justified abstention separately.",
+  "reproduce": "Use the pinned V2 README, saved study, answers and offline replay. No new API calls needed to inspect captured results."
+}

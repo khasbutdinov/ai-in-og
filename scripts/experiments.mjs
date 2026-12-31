@@ -7,6 +7,12 @@ const readJSON = (file) => JSON.parse(readFileSync(root + file, "utf8"));
 const ensure = (ok, message) => {
   if (!ok) throw Error("Experiment: " + message);
 };
+// Fixed, study-specific capture paths; no arbitrary paths or executable inputs.
+const captureFormats = {
+  "delegation-medium-v1": ["exp-002", "medium", "pairs.json"],
+  "discovery-v2": ["exp-003", "v2", "study.json"],
+  "cache-v2": ["exp-004", "v2", "study.json"],
+};
 const idPattern = /^exp-\d{3,}$/;
 const validKey = (key) =>
   typeof key === "string" && /^[a-z][a-zA-Z0-9-]{0,63}$/.test(key);
@@ -76,7 +82,10 @@ export function validateSpec(key, spec) {
       typeof source.revision === "string" &&
       /^khasbutdinov\/[A-Za-z0-9][A-Za-z0-9_-]*$/.test(source.repository) &&
       /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(source.revision) &&
-      ["mcp-code-v1", "paired-v1"].includes(source.format),
+      (["mcp-code-v1", "paired-v1"].includes(source.format) ||
+        (Object.hasOwn(captureFormats, source.format) &&
+          nested &&
+          captureFormats[source.format][0] === key)),
     "expected a pinned public experiment",
   );
   ensure(
@@ -130,8 +139,13 @@ export function validateSpec(key, spec) {
 }
 
 // Older commits store a single study at the repository root.
-export function experimentSource({ repository, revision, directory }) {
-  const path = revision + (directory ? "/" + directory : "");
+export function experimentSource({ repository, revision, directory, format }) {
+  const layout = captureFormats[format];
+  const path =
+    revision +
+    (directory ? "/" + directory : "") +
+    (layout ? "/" + layout[1] : "");
+  const filename = layout ? layout[2] : "results.json";
   const github = "https://github.com/" + repository;
   return {
     raw:
@@ -139,9 +153,10 @@ export function experimentSource({ repository, revision, directory }) {
       repository +
       "/" +
       path +
-      "/results.json",
+      "/" +
+      filename,
     links: {
-      results: github + "/blob/" + path + "/results.json",
+      results: github + "/blob/" + path + "/" + filename,
       code: github + "/tree/" + path,
       readme: github + "/blob/" + path + "/README.md",
     },
@@ -154,7 +169,128 @@ function provenance({ source, provider, model, methods }) {
 
 // Treat external JSON as data only. Keep numeric measurements and a boolean
 // score for each declared arm. Never import answers, logs or prompts.
+function adaptCapture(spec, data) {
+  const format = spec.source.format;
+  if (!Object.hasOwn(captureFormats, format)) return data;
+  const keys = spec.methods.map((m) => m.key);
+  const expected = {
+    "delegation-medium-v1": ["directMcp", "a2aMcp"],
+    "discovery-v2": ["static", "dynamic"],
+    "cache-v2": ["off", "on"],
+  };
+  ensure(
+    isDeepStrictEqual(keys, expected[format]),
+    "unexpected capture arm order",
+  );
+  if (format === "delegation-medium-v1") {
+    ensure(
+      data.phase === "medium" &&
+        data.pairs?.length === 16 &&
+        data.slots?.length === 16,
+      "unexpected delegation batch",
+    );
+    const runs = data.pairs.map((row, i) => {
+      ensure(
+        row.scenarioId === data.slots[i].scenarioId &&
+          row.order === data.slots[i].order,
+        "delegation schedule mismatch",
+      );
+      for (const key of keys)
+        ensure(
+          row.measurements?.[key]?.mode === "live",
+          "non-live delegation row",
+        );
+      return row;
+    });
+    return { provider: data.provider, model: data.model, runs };
+  }
+  ensure(
+    data.kind === "live" &&
+      data.plan?.model === spec.model &&
+      data.runs?.length === 48,
+    "unexpected live batch",
+  );
+  ensure(
+    data.plan.study === spec.id && data.plan.version === "v2",
+    "unexpected study revision",
+  );
+  const runs = [];
+  const seen = new Set();
+  let previous = "";
+  for (let i = 0; i < data.runs.length; i += 2) {
+    const rows = data.runs.slice(i, i + 2);
+    const a = rows[0],
+      b = rows[1];
+    const cache = format === "cache-v2";
+    const pair = cache ? a.pair : a.size + "/" + a.id;
+    ensure(
+      !seen.has(pair) &&
+        a.id === b.id &&
+        a.size === b.size &&
+        (!cache || (a.pair === b.pair && a.round === b.round)),
+      "invalid paired schedule",
+    );
+    ensure(
+      utcStamp(a.startedAt) &&
+        utcStamp(b.startedAt) &&
+        a.startedAt > previous &&
+        b.startedAt > a.startedAt &&
+        (cache
+          ? a.pair === i / 2 + 1 &&
+            a.size === 32 &&
+            Number.isInteger(a.round) &&
+            a.round >= 1 &&
+            a.round <= 6
+          : [12, 16, 24, 32, 64, 96].includes(a.size)),
+      "invalid pair time or size",
+    );
+    previous = b.startedAt;
+    seen.add(pair);
+    const measurements = {};
+    for (const row of rows) {
+      const key = cache ? row.arm : row.mode;
+      ensure(
+        keys.includes(key) &&
+          !Object.hasOwn(measurements, key) &&
+          utcStamp(row.startedAt) &&
+          row.match === row.evaluation?.match,
+        "invalid arm or reference score",
+      );
+      let input, output;
+      if (cache) {
+        const receipts = row.trace.map((t) => t.request?.receipt);
+        ensure(
+          receipts.length &&
+            receipts.every(
+              (r) =>
+                r &&
+                Number.isSafeInteger(r.input) &&
+                Number.isSafeInteger(r.output) &&
+                r.input >= 0 &&
+                r.output >= 0,
+            ),
+          "missing usage receipt",
+        );
+        input = receipts.reduce((n, r) => n + r.input, 0);
+        output = receipts.reduce((n, r) => n + r.output, 0);
+      } else {
+        input = row.usage.input;
+        output = row.usage.output;
+      }
+      measurements[key] = {
+        billedInputTokens: input,
+        billedOutputTokens: output,
+        latencyMs: row.elapsedMs,
+        match: row.match,
+      };
+    }
+    // Pair time is the first actual attempt timestamp, regardless of arm order.
+    runs.push({ scenarioId: a.id, capturedAt: a.startedAt, measurements });
+  }
+  return { provider: "openai", model: data.plan.model, runs };
+}
 export function extractRuns(spec, data) {
+  data = adaptCapture(spec, data);
   ensure(
     data.provider === spec.provider && Array.isArray(data.runs),
     "missing runs or wrong provider",
@@ -232,9 +368,12 @@ export function validateRuns(spec, snapshot) {
     for (const m of measurements) {
       shape(m, ["input", "output", "ms", "match"]);
       ensure(
-        [m.input, m.output, m.ms].every(
+        [m.input, m.output].every(
           (n) => Number.isSafeInteger(n) && n >= 0 && n <= 1e10,
         ) &&
+          Number.isFinite(m.ms) &&
+          m.ms >= 0 &&
+          m.ms <= 1e10 &&
           m.input + m.output > 0 &&
           typeof m.match === "boolean",
         "invalid measurement",
