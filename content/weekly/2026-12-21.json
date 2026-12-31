@@ -1,0 +1,35 @@
+{
+  "week": "2026-12-21",
+  "title": "From a measurement to a decision",
+  "description": "Trace one reading from its original sensor to the screen or recommendation an engineer sees. Which timestamp and units survive each step?",
+  "items": [
+    {
+      "report": 1,
+      "heading": "01 · Connecting wells",
+      "title": "Connecting wells",
+      "summary": "Kellton reports that Optima collects data from 77 Oil India production wells on 46 well plinths."
+    },
+    {
+      "report": 7,
+      "heading": "01. Falkor · SiteCom and GM Hub",
+      "title": "Falkor · SiteCom and GM Hub",
+      "summary": "Product documentation · Matching channels across rigs"
+    },
+    {
+      "report": 6,
+      "heading": "01. Aramco · aramcoMETABRAIN",
+      "title": "Aramco · aramcoMETABRAIN",
+      "summary": "Operator account · Searching internal knowledge"
+    }
+  ],
+  "releases": [
+    {
+      "project": "petrobras/3W",
+      "tag": "v.1.115.0",
+      "date": "2026-12-22"
+    }
+  ],
+  "experiments": [
+    "exp-001"
+  ]
+}
